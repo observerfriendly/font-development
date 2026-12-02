@@ -47,7 +47,8 @@
       lessons: { 1: { read: [], labTouched: false, exOk: false, assessed: false, complete: false } },
       notes: { 1: '' }, scroll: { 1: 0 },
       lab: { letter: 'H', layers: { metrics: true, points: true, handles: false, ref: false }, size: 32, upm: 1000, x: 75, y: 700, base: 50 },
-      ex: { x: '', y: '' }, quiz: { answers: {}, results: null, attempts: 0 }
+      ex: { x: '', y: '' }, quiz: { answers: {}, results: null, attempts: 0 },
+      map: {}, review: { answers: {}, results: null, attempts: 0 }
     };
   }
   function load() {
@@ -451,17 +452,257 @@
     initQuiz(); updateOutlineMini();
   }
 
+  /* ---------- Reference page ---------- */
+  var TERMS = {
+    upm: { t: 'UPM', s: 's1', d: 'The number of grid units across the glyph square. Common values are 1,000 and 2,048.' },
+    origin: { t: 'Origin', s: 's1', d: 'The point (0, 0), where the baseline meets the left edge of the glyph.' },
+    baseline: { t: 'Baseline', s: 's1', d: 'The line letters sit on. It is y = 0; points above are positive, below are negative.' },
+    xh: { t: 'x-height', s: 's1', d: 'The height of a lowercase letter like “o” or “x”.' },
+    cap: { t: 'Cap height', s: 's1', d: 'The height of a capital letter like “H”.' },
+    adv: { t: 'Advance', s: 's2', d: 'How far the cursor moves forward after the glyph. It is wider than the ink so letters do not touch.' },
+    lsb: { t: 'Left side bearing', n: 'LSB', s: 's2', d: 'The empty space between the origin and the left edge of the ink.' },
+    rsb: { t: 'Right side bearing', n: 'RSB', s: 's2', d: 'The empty space between the right edge of the ink and the end of the advance.' },
+    ink: { t: 'Ink bounds', s: 's2', d: 'The smallest box that fits around the drawn shape.' },
+    pt: { t: 'On-curve point', s: 's3', d: 'A point the outline passes through. On round letters these sit at the extremes.' },
+    handle: { t: 'Handle', s: 's3', d: 'A control that sets how a curve bends as it leaves a point. About 55% of the radius for a circle-like curve.' },
+    over: { t: 'Overshoot', s: 's3', d: 'How far a round shape goes past a flat line so it does not look too small.' }
+  };
+  var MAP_POS = {
+    upm: [10, 12], xh: [38, 12], cap: [62, 12], over: [88, 12],
+    origin: [10, 50], baseline: [38, 50], ink: [62, 50], pt: [88, 50],
+    lsb: [12, 88], adv: [38, 88], rsb: [62, 88], handle: [88, 88]
+  };
+  var EDGES = [
+    ['upm', 'origin', 'sets the grid of'], ['origin', 'baseline', 'starts on'], ['baseline', 'xh', 'measured up to'],
+    ['baseline', 'cap', 'measured up to'], ['xh', 'over', 'round shapes pass'], ['pt', 'over', 'extremes cause'],
+    ['pt', 'handle', 'controlled by'], ['upm', 'adv', 'counted in'], ['adv', 'lsb', 'includes'], ['adv', 'rsb', 'includes'],
+    ['lsb', 'ink', 'space before'], ['ink', 'rsb', 'space after']
+  ];
+  var ref = { ready: false, sel: null, dragging: null, justDragged: false };
+  function tl(k) { return TERMS[k].n || TERMS[k].t; }
+  function mpos(id) { return S.map[id] || MAP_POS[id]; }
+  function canDrag() { return window.matchMedia('(min-width:761px) and (hover:hover)').matches; }
+  function drawEdges() {
+    var st = ref.stage, w = st.clientWidth, h = st.clientHeight, svg = ref.edges;
+    if (!w) return;
+    clear(svg); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    EDGES.forEach(function (e) {
+      var a = mpos(e[0]), b = mpos(e[1]);
+      var x1 = a[0] * w / 100, y1 = a[1] * h / 100, x2 = b[0] * w / 100, y2 = b[1] * h / 100;
+      svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2 }));
+      svg.appendChild(el('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 5, 'text-anchor': 'middle', class: 'edge' }, e[2]));
+    });
+  }
+  function selectTerm(id) {
+    ref.sel = id;
+    Object.keys(ref.nodes).forEach(function (k) { ref.nodes[k].setAttribute('aria-pressed', k === id ? 'true' : 'false'); });
+    var T = TERMS[id];
+    var links = EDGES.filter(function (e) { return e[0] === id || e[1] === id; }).map(function (e) {
+      return e[0] === id ? e[2] + ' → ' + tl(e[1]) : tl(e[0]) + ' ' + e[2] + ' → this';
+    });
+    ref.detail.innerHTML = '<p class="lbl">Term</p><p><strong>' + T.t + '</strong>. ' + T.d + '</p><p class="muted small">Connections: ' + links.join(' · ') + '</p><p><a href="#lesson-1" data-jump="' + T.s + '">Open in the lesson ↗</a></p>';
+  }
+  function initMap() {
+    ref.stage = document.getElementById('mapStage'); ref.edges = document.getElementById('mapEdges'); ref.detail = document.getElementById('mapDetail');
+    ref.nodes = {};
+    Object.keys(TERMS).forEach(function (id) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'node';
+      var m = id === 'upm' || id === 'origin' || id === 'baseline' || id === 'xh' || id === 'cap' ? 0 : id === 'pt' || id === 'handle' || id === 'over' ? 2 : 1;
+      b.setAttribute('style', hueStyle(HUES[m === 0 ? 0 : m === 1 ? 1 : 2]));
+      b.textContent = tl(id); b.setAttribute('aria-pressed', 'false');
+      ref.stage.appendChild(b); ref.nodes[id] = b;
+      place(id);
+      b.addEventListener('click', function () { if (ref.justDragged) { ref.justDragged = false; return; } selectTerm(id); });
+      b.addEventListener('pointerdown', function (e) {
+        if (!canDrag()) return;
+        var p = mpos(id);
+        ref.dragging = { id: id, sx: e.clientX, sy: e.clientY, ox: p[0], oy: p[1], moved: false };
+        b.setPointerCapture(e.pointerId);
+      });
+      b.addEventListener('pointermove', function (e) {
+        var d = ref.dragging; if (!d || d.id !== id) return;
+        var dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+        if (!d.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+        d.moved = true; b.classList.add('dragging');
+        var w = ref.stage.clientWidth, h = ref.stage.clientHeight;
+        S.map[id] = [Math.max(5, Math.min(95, d.ox + dx / w * 100)), Math.max(7, Math.min(93, d.oy + dy / h * 100))];
+        place(id); drawEdges();
+      });
+      function end() { var d = ref.dragging; if (!d) return; b.classList.remove('dragging'); if (d.moved) { ref.justDragged = true; save(); setTimeout(function () { ref.justDragged = false; }, 50); } ref.dragging = null; }
+      b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+    });
+    ref.detail.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-jump]'); if (a) ref.jump = a.dataset.jump;
+    });
+    window.addEventListener('resize', function () { if (route() === 'reference') { applyDragMode(); drawEdges(); } });
+    selectTerm('baseline');
+  }
+  function place(id) { var p = mpos(id), n = ref.nodes[id]; n.style.left = p[0] + '%'; n.style.top = p[1] + '%'; }
+  function applyDragMode() {
+    var d = canDrag(); ref.stage.classList.toggle('drag', d);
+    document.getElementById('mapHint').textContent = d ? 'Drag any term to rearrange the map. Click a term to read it. Your layout is saved.' : 'Tap a term to read it. Scroll sideways to see the whole map.';
+  }
+
+  /* diagrams */
+  function svgBase() { var s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', '0 0 520 360'); s.setAttribute('role', 'img'); return s; }
+  function line(g, x1, y1, x2, y2, stroke, dash, w) { g.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: stroke || '#111', 'stroke-width': w || 1, 'stroke-dasharray': dash || '' })); }
+  function txt(g, x, y, s, anchor, cls) { g.appendChild(el('text', { x: x, y: y, class: cls || 'svgt', 'text-anchor': anchor || 'start' }, s)); }
+  function glyph(s, key) { s.appendChild(el('path', { d: pathPx(LETTERS[key].d), fill: '#e8e8e6', stroke: '#111', 'stroke-width': 1.5, 'fill-rule': 'evenodd' })); }
+  function bands(s) { s.appendChild(el('rect', { x: 20, y: py(510), width: 480, height: 10 * SC, fill: '#d4291d', opacity: .18 })); s.appendChild(el('rect', { x: 20, y: py(0), width: 480, height: 10 * SC, fill: '#d4291d', opacity: .18 })); }
+  function bezierMarks(s) {
+    var L = LETTERS.o;
+    L.handles.forEach(function (h) {
+      line(s, px(h[0][0]), py(h[0][1]), px(h[1][0]), py(h[1][1]));
+      s.appendChild(el('circle', { cx: px(h[1][0]), cy: py(h[1][1]), r: 3.2, fill: '#fff', stroke: '#111', 'stroke-width': 1.2 }));
+    });
+    L.pts.forEach(function (p) { s.appendChild(el('rect', { x: px(p[0]) - 5, y: py(p[1]) - 5, width: 10, height: 10, fill: '#111' })); });
+  }
+  function marker(s, n, X, Y) { s.appendChild(el('circle', { cx: px(X), cy: py(Y), r: 10, fill: '#d4291d' })); s.appendChild(el('text', { x: px(X), y: py(Y), class: 'svgm' }, String(n))); }
+  function guideLines(s, labeled) {
+    [['Ascender', 750], ['Cap height', 700], ['x-height', 500], ['Baseline', 0], ['Descender', -200]].forEach(function (l) {
+      var b = l[1] === 0; line(s, 20, py(l[1]), 500, py(l[1]), b ? '#d4291d' : '#bdbdbd', b ? '' : '3 3', b ? 1.5 : 1);
+      if (labeled) txt(s, 24, py(l[1]) - 4, l[0]);
+    });
+  }
+  function figAnatomy() {
+    var s = svgBase(); s.setAttribute('aria-label', 'The letter n with baseline, x-height, cap height, ascender and descender lines');
+    guideLines(s, true); glyph(s, 'n'); line(s, px(0), 40, px(0), 345); txt(s, px(0) + 3, 352, 'Origin'); return s;
+  }
+  function figAdvance() {
+    var s = svgBase(); s.setAttribute('aria-label', 'The letter H with origin, ink bounds, advance and side bearings marked');
+    line(s, 20, py(0), 500, py(0), '#d4291d', '', 1.5);
+    s.appendChild(el('rect', { x: px(80), y: py(700), width: 580 * SC, height: 700 * SC, fill: 'none', stroke: '#111', 'stroke-dasharray': '4 3' }));
+    glyph(s, 'H'); line(s, px(0), 40, px(0), 330); line(s, px(740), 40, px(740), 330, '#111', '2 3');
+    txt(s, px(0), 34, 'Origin', 'middle'); txt(s, px(740), 34, 'Advance 740', 'middle');
+    var y = py(-70);
+    [[0, 80, 'LSB'], [80, 660, 'Ink width'], [660, 740, 'RSB']].forEach(function (b) {
+      line(s, px(b[0]), y, px(b[1]), y); line(s, px(b[0]), y - 4, px(b[0]), y + 4); line(s, px(b[1]), y - 4, px(b[1]), y + 4);
+      txt(s, (px(b[0]) + px(b[1])) / 2, y + 16, b[2], 'middle');
+    });
+    txt(s, px(370), py(350) + 4, 'Ink bounds', 'middle'); return s;
+  }
+  function figBezier() {
+    var s = svgBase(); s.setAttribute('aria-label', 'The letter o with on-curve points, handles and overshoot bands');
+    bands(s); line(s, 20, py(0), 500, py(0), '#d4291d', '', 1.5); line(s, 20, py(500), 500, py(500), '#bdbdbd', '3 3');
+    glyph(s, 'o'); bezierMarks(s);
+    line(s, px(300), py(510), 330, 70); txt(s, 334, 68, 'On-curve point');
+    line(s, px(443.6), py(510), 400, 100); txt(s, 404, 104, 'Handle');
+    line(s, 60, py(505), 60, 60); txt(s, 64, 58, 'Overshoot band'); return s;
+  }
+  function renderFigs() {
+    var host = document.getElementById('figs');
+    var defs = [
+      [figAnatomy, 'Glyph anatomy', ['baseline', 'xh', 'cap', 'origin']],
+      [figAdvance, 'Advance and bearings', ['adv', 'lsb', 'rsb', 'ink']],
+      [figBezier, 'Points, handles and overshoot', ['pt', 'handle', 'over']]
+    ];
+    defs.forEach(function (d) {
+      var f = document.createElement('figure'); f.className = 'fig';
+      f.appendChild(d[0]());
+      var c = document.createElement('figcaption');
+      c.innerHTML = '<b>' + d[1] + '</b>' + d[2].map(function (k) { return '<p><strong>' + TERMS[k].t + '.</strong> ' + TERMS[k].d + '</p>'; }).join('');
+      f.appendChild(c); host.appendChild(f);
+    });
+  }
+
+  /* visual review */
+  var LABEL_OPTS = ['origin', 'baseline', 'cap', 'xh', 'adv', 'lsb', 'rsb', 'ink', 'pt', 'handle', 'over'];
+  var RV_LABELS = [
+    { id: 'a1', n: 1, k: 'origin' }, { id: 'a2', n: 2, k: 'lsb' }, { id: 'a3', n: 3, k: 'rsb' }, { id: 'a4', n: 4, k: 'cap' },
+    { id: 'b1', n: 1, k: 'pt' }, { id: 'b2', n: 2, k: 'handle' }, { id: 'b3', n: 3, k: 'over' }
+  ];
+  var RV_DEFS = [
+    ['handle', 'A control that sets how a curve bends leaving a point.'],
+    ['upm', 'The number of grid units across the glyph square.'],
+    ['over', 'How far a round shape goes past a flat line so it does not look too small.'],
+    ['adv', 'How far the cursor moves after the glyph.'],
+    ['baseline', 'The line letters sit on, at y = 0.']
+  ];
+  var RV_MATCH = ['upm', 'baseline', 'adv', 'over', 'handle'];
+  function letterOf(k) { return String.fromCharCode(65 + RV_DEFS.map(function (d) { return d[0]; }).indexOf(k)); }
+  function selHtml(id, opts) {
+    return '<select id="rv-' + id + '" aria-label="' + id + '"><option value="">Choose…</option>' + opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>';
+  }
+  function renderReview() {
+    var host = document.getElementById('reviewBody'), termOpts = LABEL_OPTS.map(function (k) { return [k, TERMS[k].t]; });
+    var gA = document.createElement('div'); gA.className = 'rv-group';
+    var gB = document.createElement('div'); gB.className = 'rv-group';
+    function labelGroup(g, title, svg, items) {
+      g.innerHTML = '<p class="lbl">' + title + '</p><div class="rv-fig"><div class="svgwrap"></div><ol class="rv-list">' + items.map(function (it) {
+        return '<li class="rv-item" id="ri-' + it.id + '"><span class="n">' + it.n + '</span>' + selHtml(it.id, termOpts) + '<p class="fb" id="fb-' + it.id + '"></p></li>';
+      }).join('') + '</ol></div>';
+      g.querySelector('.svgwrap').appendChild(svg);
+    }
+    var sA = svgBase(); sA.setAttribute('aria-label', 'Letter H with four numbered markers');
+    line(sA, 20, py(0), 500, py(0), '#d4291d', '', 1.5); line(sA, 20, py(700), 500, py(700), '#bdbdbd', '3 3');
+    glyph(sA, 'H'); line(sA, px(0), 40, px(0), 330); line(sA, px(740), 40, px(740), 330, '#111', '2 3');
+    marker(sA, 1, 0, 0); marker(sA, 2, 40, 350); marker(sA, 3, 700, 350); marker(sA, 4, 370, 700);
+    var sB = svgBase(); sB.setAttribute('aria-label', 'Letter o with three numbered markers');
+    bands(sB); line(sB, 20, py(0), 500, py(0), '#d4291d', '', 1.5); glyph(sB, 'o'); bezierMarks(sB);
+    marker(sB, 1, 300, 510); marker(sB, 2, 443.6, 510); marker(sB, 3, 30, 505);
+    labelGroup(gA, 'A · Label the diagram: letter H', sA, RV_LABELS.slice(0, 4));
+    labelGroup(gB, 'B · Label the diagram: letter o', sB, RV_LABELS.slice(4));
+    var gM = document.createElement('div'); gM.className = 'rv-group';
+    var letters = RV_DEFS.map(function (d, i) { var c = String.fromCharCode(65 + i); return [c, c]; });
+    gM.innerHTML = '<p class="lbl">C · Match each term to its meaning</p><ul class="rv-defs">' + RV_DEFS.map(function (d, i) { return '<li><b>' + String.fromCharCode(65 + i) + '</b>' + d[1] + '</li>'; }).join('') + '</ul><ol class="rv-list">' +
+      RV_MATCH.map(function (k) { return '<li class="rv-item rv-match" id="ri-m_' + k + '"><span class="term">' + TERMS[k].t + '</span>' + selHtml('m_' + k, letters) + '<p class="fb" id="fb-m_' + k + '"></p></li>'; }).join('') + '</ol>';
+    host.appendChild(gA); host.appendChild(gB); host.appendChild(gM);
+  }
+  function reviewItems() {
+    return RV_LABELS.map(function (l) { return { id: l.id, ans: l.k, show: TERMS[l.k].t }; })
+      .concat(RV_MATCH.map(function (k) { return { id: 'm_' + k, ans: letterOf(k), show: letterOf(k) }; }));
+  }
+  function initReview() {
+    renderReview();
+    var items = reviewItems(), msg = document.getElementById('reviewMsg');
+    items.forEach(function (it) {
+      var sel = document.getElementById('rv-' + it.id);
+      if (S.review.answers[it.id]) sel.value = S.review.answers[it.id];
+      sel.addEventListener('change', function () { S.review.answers[it.id] = sel.value; save(); });
+    });
+    function paint() {
+      var r = S.review.results; if (!r) return;
+      items.forEach(function (it) {
+        var li = document.getElementById('ri-' + it.id), fb = document.getElementById('fb-' + it.id);
+        li.className = 'rv-item ' + (r[it.id] ? 'ok' : 'bad');
+        fb.textContent = r[it.id] ? 'Correct.' : 'Not quite. Answer: ' + it.show + '.';
+      });
+      var n = items.filter(function (it) { return r[it.id]; }).length;
+      msg.textContent = 'Score: ' + n + ' of ' + items.length + ' · attempt ' + S.review.attempts;
+    }
+    document.getElementById('review').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (items.some(function (it) { return !S.review.answers[it.id]; })) { msg.textContent = 'Answer every item, then submit.'; return; }
+      var r = {}; items.forEach(function (it) { r[it.id] = S.review.answers[it.id] === it.ans; });
+      S.review.results = r; S.review.attempts++; paint(); save();
+    });
+    document.getElementById('reviewReset').addEventListener('click', function () {
+      S.review.answers = {}; S.review.results = null; msg.textContent = '';
+      items.forEach(function (it) { document.getElementById('rv-' + it.id).value = ''; var li = document.getElementById('ri-' + it.id); li.className = 'rv-item'; document.getElementById('fb-' + it.id).textContent = ''; });
+      save();
+    });
+    paint();
+  }
+  function initReference() {
+    ref.ready = true; initMap(); renderFigs(); initReview();
+  }
+
   /* ---------- Routing ---------- */
-  function route() { return /^#lesson-1/.test(location.hash) ? 'lesson' : 'dashboard'; }
+  function route() { return /^#lesson-1/.test(location.hash) ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : 'dashboard'; }
   var lessonReady = false;
   function show() {
     var r = route();
     document.getElementById('view-dashboard').hidden = r !== 'dashboard';
     document.getElementById('view-lesson').hidden = r !== 'lesson';
+    document.getElementById('view-reference').hidden = r !== 'reference';
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === r ? 'page' : 'false'); });
     stopObserving();
     if (r === 'dashboard') {
       renderDashboard(); document.title = 'Font Development'; window.scrollTo(0, 0);
+    } else if (r === 'reference') {
+      if (!lessonReady && !ref.ready) { /* lesson init not needed */ }
+      if (!ref.ready) initReference();
+      applyDragMode(); drawEdges(); document.title = 'Reference · Font Development'; window.scrollTo(0, 0);
     } else {
       if (!lessonReady) {
         lessonReady = true;
@@ -472,6 +713,7 @@
       document.title = 'Lesson 01 · Font Development';
       window.scrollTo(0, S.scroll[1] || 0);
       startObserving();
+      if (ref.jump) { var j = ref.jump; ref.jump = null; setTimeout(function () { var t = document.getElementById(j); if (t) t.scrollIntoView(); }, 30); }
     }
   }
 
