@@ -105,7 +105,7 @@
     STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; });
     var desc = ['Finished reading every part', 'Lab used and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
     document.getElementById('stages').innerHTML = STAGE_NAMES.map(function (n, i) {
-      return '<div class="stage"><b>' + counts[i] + '</b><span>' + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
+      return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
     }).join('');
     document.getElementById('studyLine').textContent = 'Study time so far: ' + Math.round(S.minutes) + ' min.';
     var started = S.lessons[1].read.length > 0 || S.lessons[1].labTouched;
@@ -233,7 +233,7 @@
     var btns = document.querySelectorAll('[data-letter]');
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-checked', btns[i].dataset.letter === S.lab.letter ? 'true' : 'false');
     document.getElementById('labTitle').textContent = 'Template for the letter ' + S.lab.letter;
-    updateMarker();
+    updateMarker(); buildPtTable();
   }
   function pathPx(d) {
     // convert design-space path to svg px
@@ -275,7 +275,7 @@
     Object.keys(ids).forEach(function (k) {
       var inp = document.getElementById(ids[k]);
       inp.value = S.lab[k];
-      inp.addEventListener('input', function () { S.lab[k] = inp.value === '' ? '' : inp.value; S.lessons[1].labTouched = true; updateMarker(); save(); updateOutlineMini(); });
+      inp.addEventListener('input', function () { S.lab[k] = inp.value === '' ? '' : inp.value; S.lessons[1].labTouched = true; updateMarker(); refreshPtTable(); save(); updateOutlineMini(); });
     });
     document.querySelectorAll('[data-layer]').forEach(function (cb) {
       cb.addEventListener('change', function () { S.lab.layers[cb.dataset.layer] = cb.checked; S.lessons[1].labTouched = true; applyLayers(); save(); updateOutlineMini(); });
@@ -509,7 +509,7 @@
       var b = document.createElement('button'); b.type = 'button'; b.className = 'node';
       var m = id === 'upm' || id === 'origin' || id === 'baseline' || id === 'xh' || id === 'cap' ? 0 : id === 'pt' || id === 'handle' || id === 'over' ? 2 : 1;
       b.setAttribute('style', hueStyle(HUES[m === 0 ? 0 : m === 1 ? 1 : 2]));
-      b.textContent = tl(id); b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = icon(TERM_ICON[id]) + '<span>' + tl(id) + '</span>'; b.setAttribute('aria-pressed', 'false');
       ref.stage.appendChild(b); ref.nodes[id] = b;
       place(id);
       b.addEventListener('click', function () { if (ref.justDragged) { ref.justDragged = false; return; } selectTerm(id); });
@@ -687,6 +687,237 @@
     ref.ready = true; initMap(); renderFigs(); initReview();
   }
 
+  /* ---------- Icons ---------- */
+  var ICON = {
+    grid: 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',
+    bounds: 'M6 6h12v12H6zM3 6h3M18 6h3M3 18h3M18 18h3M6 3v3M18 3v3M6 18v3M18 18v3',
+    pen: 'M4 20l4-1 11-11-3-3L5 16zM14 7l3 3',
+    crosshair: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 3v3M12 18v3M3 12h3M18 12h3',
+    play: 'M8 5v14l11-7z',
+    check: 'M5 12l5 5 9-10',
+    note: 'M6 3h9l3 3v15H6zM9 11h6M9 15h6',
+    book: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',
+    hand: 'M9 11V5a1.5 1.5 0 0 1 3 0v5M12 9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3.5a1.5 1.5 0 0 1 2.5-1.5L9 14',
+    list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+    flag: 'M5 21V4M5 4h12l-2 4 2 4H5',
+    base: 'M3 19h18M7 19V9M12 19V6M17 19v-8',
+    xheight: 'M3 19h18M8 19v-7M8 12a4 4 0 0 1 8 0v7',
+    cap: 'M3 19h18M7 19V5M17 19V5M7 12h10',
+    stamp: 'M4 19h16M8 19v-5h8v5M10 14V8a2 2 0 1 1 4 0v6',
+    lsb: 'M4 5v14M4 12h8M8 8l-4 4 4 4',
+    rsb: 'M20 5v14M20 12h-8M16 8l4 4-4 4',
+    dot: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+    lever: 'M4 20L14 10M14 8a3 3 0 1 0 0 .01',
+    arc: 'M4 16a8 8 0 0 1 16 0M2 20h20'
+  };
+  var TERM_ICON = { upm: 'grid', origin: 'crosshair', baseline: 'base', xh: 'xheight', cap: 'cap', adv: 'stamp', lsb: 'lsb', rsb: 'rsb', ink: 'bounds', pt: 'dot', handle: 'lever', over: 'arc' };
+  function icon(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICON[n] || ICON.dot) + '"/></svg>'; }
+  var SEC_ICONS = ['grid', 'bounds', 'pen', 'crosshair', 'play', 'check', 'note'];
+  function decorateIcons() {
+    document.querySelectorAll('[data-sec] > h2 .num').forEach(function (n, i) {
+      if (n.nextElementSibling && n.nextElementSibling.classList.contains('ic')) return;
+      n.insertAdjacentHTML('afterend', icon(SEC_ICONS[i]));
+    });
+    var refIcons = ['grid', 'pen', 'check'];
+    document.querySelectorAll('#view-reference .sec-h .num').forEach(function (n, i) {
+      if (n.nextElementSibling && n.nextElementSibling.classList.contains('ic')) return;
+      n.insertAdjacentHTML('afterend', icon(refIcons[i]));
+    });
+  }
+
+  /* ---------- Animated explainers ---------- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
+  function seg(t, a, b) { return ease((t - a) / (b - a)); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function gpath(key, tx, ty, sc, extra) {
+    var p = el('path', { d: LETTERS[key].d, transform: 'translate(' + tx + ' ' + ty + ') scale(' + sc + ' ' + (-sc) + ')', 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke' });
+    for (var k in extra) p.setAttribute(k, extra[k]);
+    return p;
+  }
+  function T(svg, x, y, s, o) {
+    var t = el('text', { x: x, y: y, class: (o && o.cls) || 'svgt', 'text-anchor': (o && o.a) || 'start' }, s);
+    if (o && o.fill) t.setAttribute('fill', o.fill);
+    if (o && o.size) t.setAttribute('style', 'font-size:' + o.size + 'px');
+    svg.appendChild(t); return t;
+  }
+  var ANIMS = {
+    upm: { dur: 9000, start: 0.2, render: function (svg, t) {
+      clear(svg);
+      var ox = 40, oy = 30, sz = 240, sc = sz / 1000 * 0.9;
+      svg.appendChild(el('rect', { x: ox, y: oy, width: sz, height: sz, fill: '#fff', stroke: '#111', 'stroke-width': 1.5 }));
+      var k = seg(t, 0.42, 0.58), a = 1 - k, n1 = 20, n2 = 32;
+      function grid(n, op) { var g = el('g', { opacity: op }); for (var i = 1; i < n; i++) { var p = i / n * sz; g.appendChild(el('line', { x1: ox + p, y1: oy, x2: ox + p, y2: oy + sz, stroke: '#cfcfcf', 'stroke-width': .8 })); g.appendChild(el('line', { x1: ox, y1: oy + p, x2: ox + sz, y2: oy + p, stroke: '#cfcfcf', 'stroke-width': .8 })); } svg.appendChild(g); }
+      grid(n1, a); grid(n2, k);
+      svg.appendChild(gpath('H', ox + 20, oy + sz - 20, sc * 0.85, { fill: '#e8e8e6', stroke: '#111', 'stroke-width': 1.2 }));
+      var dx = ox + sz * 0.25, dy = oy + sz * 0.5;
+      svg.appendChild(el('circle', { cx: dx, cy: dy, r: 7, fill: '#d4291d' }));
+      svg.appendChild(el('line', { x1: ox, y1: dy, x2: dx, y2: dy, stroke: '#d4291d', 'stroke-dasharray': '3 3' }));
+      svg.appendChild(el('line', { x1: dx, y1: dy, x2: dx, y2: oy + sz, stroke: '#d4291d', 'stroke-dasharray': '3 3' }));
+      var x1 = 300;
+      T(svg, x1, 50, 'UPM', { cls: 'svgt', size: 12 });
+      var big = T(svg, x1, 100, k < 0.5 ? '1,000' : '2,048', { cls: 'svgbig' });
+      T(svg, x1, 140, 'Red point, from the origin:', { size: 12 });
+      T(svg, x1, 170, k < 0.5 ? 'x = 250,  y = 500' : 'x = 512,  y = 1,024', { cls: 'svgmono' });
+      T(svg, x1, 205, 'Same place on the letter.', { size: 13, cls: 'svgt', fill: '#111' });
+      T(svg, x1, 225, 'A finer grid needs', { size: 13, cls: 'svgt', fill: '#111' });
+      T(svg, x1, 243, 'bigger numbers.', { size: 13, cls: 'svgt', fill: '#111' });
+      return k < 0.5 ? 'UPM 1,000: point (250, 500)' : 'UPM 2,048: point (512, 1,024)';
+    } },
+    advance: { dur: 9000, start: 0.35, render: function (svg, t) {
+      clear(svg);
+      var keys = ['H', 'o', 'n'], adv = [740, 600, 580], sc = 0.16, x0 = 50, by = 215, cum = [0, 740, 1340, 1920];
+      var f = Math.min(3, t * 3.4), i = Math.min(2, Math.floor(f)), cx;
+      cx = lerp(cum[i], cum[i + 1], ease(f - i)); if (t * 3.4 >= 3) cx = 1920;
+      svg.appendChild(el('line', { x1: 30, y1: by, x2: 500, y2: by, stroke: '#d4291d', 'stroke-width': 1.5 }));
+      keys.forEach(function (k, n) {
+        var gx = x0 + cum[n] * sc;
+        var done = cx >= cum[n + 1] - 0.5, active = cx > cum[n] && !done;
+        svg.appendChild(el('rect', { x: gx, y: by - 125, width: adv[n] * sc, height: 160, fill: active ? '#fbe6e4' : '#f5f5f4', stroke: '#d4d4d4' }));
+        svg.appendChild(gpath(k, gx, by, sc, { fill: cx >= cum[n] ? '#111' : '#d4d4d4' }));
+        T(svg, gx + adv[n] * sc / 2, by + 30, 'advance ' + adv[n], { a: 'middle', size: 11 });
+      });
+      var lx = x0 + cx * sc;
+      svg.appendChild(el('line', { x1: lx, y1: by - 135, x2: lx, y2: by + 40, stroke: '#d4291d', 'stroke-width': 2 }));
+      svg.appendChild(el('path', { d: 'M' + (lx - 6) + ' ' + (by - 135) + 'L' + (lx + 6) + ' ' + (by - 135) + 'L' + lx + ' ' + (by - 124) + 'Z', fill: '#d4291d' }));
+      T(svg, x0, 28, 'Cursor position: ' + Math.round(cx) + ' units from the first origin', { size: 13, fill: '#111' });
+      T(svg, x0, 48, 'Each glyph moves the cursor by its own advance.', { size: 12 });
+      var by2 = by + 52;
+      svg.appendChild(el('line', { x1: x0, y1: by2, x2: x0 + 80 * sc, y2: by2, stroke: '#111' })); T(svg, x0 + 40 * sc, by2 + 14, 'LSB', { a: 'middle', size: 10 });
+      svg.appendChild(el('line', { x1: x0 + 660 * sc, y1: by2, x2: x0 + 740 * sc, y2: by2, stroke: '#111' })); T(svg, x0 + 700 * sc, by2 + 14, 'RSB', { a: 'middle', size: 10 });
+      return 'Cursor at ' + Math.round(cx) + ' units';
+    } },
+    handles: { dur: 10000, start: 0.5, render: function (svg, t) {
+      clear(svg);
+      var cx = 150, cy = 150, r = 100, f = 0.15 + 0.85 * (0.5 - 0.5 * Math.cos(t * Math.PI * 2)) * 0.9 + 0.0;
+      f = 0.18 + 0.72 * (0.5 - 0.5 * Math.cos(t * Math.PI * 2));
+      svg.appendChild(el('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: '#bdbdbd', 'stroke-dasharray': '4 4' }));
+      var kk = 0.5523 * r, d = 'M' + (cx - r) + ' ' + cy + ' C' + (cx - r) + ' ' + (cy - f * r) + ' ' + (cx - f * r) + ' ' + (cy - r) + ' ' + cx + ' ' + (cy - r) +
+        ' C' + (cx + kk) + ' ' + (cy - r) + ' ' + (cx + r) + ' ' + (cy - kk) + ' ' + (cx + r) + ' ' + cy +
+        ' C' + (cx + r) + ' ' + (cy + kk) + ' ' + (cx + kk) + ' ' + (cy + r) + ' ' + cx + ' ' + (cy + r) +
+        ' C' + (cx - kk) + ' ' + (cy + r) + ' ' + (cx - r) + ' ' + (cy + kk) + ' ' + (cx - r) + ' ' + cy + ' Z';
+      svg.appendChild(el('path', { d: d, fill: '#e8e8e6', stroke: '#111', 'stroke-width': 2 }));
+      var p1 = [cx - r, cy - f * r], p2 = [cx - f * r, cy - r];
+      line(svg, cx - r, cy, p1[0], p1[1]); line(svg, cx, cy - r, p2[0], p2[1]);
+      [p1, p2].forEach(function (p) { svg.appendChild(el('circle', { cx: p[0], cy: p[1], r: 5, fill: '#fff', stroke: '#d4291d', 'stroke-width': 2 })); });
+      [[cx - r, cy], [cx, cy - r]].forEach(function (p) { svg.appendChild(el('rect', { x: p[0] - 5, y: p[1] - 5, width: 10, height: 10, fill: '#111' })); });
+      var pct = Math.round(f * 100), lab = f < 0.45 ? 'Too short: the corner pinches in' : f > 0.66 ? 'Too long: the curve bulges out' : 'About right: a round curve';
+      T(svg, 285, 80, 'Handle length', { size: 12 });
+      T(svg, 285, 120, pct + '% of the radius', { cls: 'svgbig', size: 24 });
+      T(svg, 285, 160, lab.split(': ')[0] + ':', { size: 14, fill: '#111' });
+      T(svg, 285, 180, lab.split(': ')[1], { size: 14, fill: '#111' });
+      T(svg, 285, 220, 'Dashed circle = the target.', { size: 12 });
+      T(svg, 285, 238, 'Red dots = handles you pull.', { size: 12 });
+      return pct + '% · ' + lab;
+    } },
+    overshoot: { dur: 8000, start: 0.6, render: function (svg, t) {
+      clear(svg);
+      var by = 220, r = 70, d = 13 * ease(0.5 - 0.5 * Math.cos(t * Math.PI * 2)), sx = 90, ox2 = 300;
+      svg.appendChild(el('line', { x1: 30, y1: by, x2: 500, y2: by, stroke: '#d4291d', 'stroke-width': 1.5 }));
+      svg.appendChild(el('line', { x1: 30, y1: by - 2 * r, x2: 500, y2: by - 2 * r, stroke: '#bdbdbd', 'stroke-dasharray': '4 4' }));
+      svg.appendChild(el('rect', { x: sx, y: by - 2 * r, width: 2 * r, height: 2 * r, fill: '#e8e8e6', stroke: '#111', 'stroke-width': 2 }));
+      svg.appendChild(el('ellipse', { cx: ox2 + r, cy: by - r, rx: r, ry: r + d, fill: '#e8e8e6', stroke: '#111', 'stroke-width': 2 }));
+      T(svg, sx + r, by + 22, 'Flat shape', { a: 'middle', size: 13, fill: '#111' });
+      T(svg, ox2 + r, by + 22, 'Round shape', { a: 'middle', size: 13, fill: '#111' });
+      T(svg, 30, 40, d < 2 ? 'Touching the line only at one point, the circle looks too small.' : 'Passing the line a little, it looks the same size as the square.', { size: 13, fill: '#111' });
+      T(svg, 30, 62, 'Overshoot: ' + d.toFixed(0) + ' units past each line (real fonts: about 10 of 1,000).', { size: 12 });
+      return 'Overshoot ' + d.toFixed(0);
+    } },
+    pixel: { dur: 11000, start: 0.95, render: function (svg, t) {
+      clear(svg);
+      var lx = 30, ly = 40, ls = 190, rx = 290, ry = 40, k = 3.2, rw = 40 * k, rh = 64 * k;
+      svg.appendChild(el('rect', { x: lx, y: ly, width: ls, height: ls, fill: '#fff', stroke: '#111', 'stroke-width': 1.5 }));
+      T(svg, lx, ly - 10, 'Font grid · 1,000 UPM', { size: 12 });
+      svg.appendChild(el('rect', { x: rx, y: ry, width: rw, height: rh, fill: '#fff', stroke: '#111', 'stroke-width': 1.5 }));
+      for (var i = 1; i < 40; i += 4) svg.appendChild(el('line', { x1: rx + i * k, y1: ry, x2: rx + i * k, y2: ry + rh, stroke: '#e3e3e3' }));
+      for (var j = 1; j < 64; j += 4) svg.appendChild(el('line', { x1: rx, y1: ry + j * k, x2: rx + rw, y2: ry + j * k, stroke: '#e3e3e3' }));
+      T(svg, rx, ry - 10, 'Screen · 32 px text (zoomed)', { size: 12 });
+      var base = ry + 50 * k; svg.appendChild(el('line', { x1: rx - 8, y1: base, x2: rx + rw + 8, y2: base, stroke: '#d4291d', 'stroke-width': 1.5 }));
+      T(svg, rx + rw + 12, base + 4, 'baseline 50 px', { size: 11 });
+      svg.appendChild(gpath('H', lx, ly + ls, ls / 1000, { fill: '#f0f0ee', stroke: '#bdbdbd', 'stroke-width': 1 }));
+      var p1 = [lx + 75 / 1000 * ls, ly + ls - 700 / 1000 * ls], p2 = [rx + 2.4 * k, ry + 27.6 * k];
+      svg.appendChild(el('circle', { cx: p1[0], cy: p1[1], r: 6, fill: '#fff', stroke: '#d4291d', 'stroke-width': 1.5 }));
+      var m = seg(t, 0.45, 0.75), px_ = lerp(p1[0], p2[0], m), py_ = lerp(p1[1], p2[1], m);
+      svg.appendChild(el('circle', { cx: px_, cy: py_, r: 6, fill: '#d4291d' }));
+      T(svg, 30, 262, t < 0.2 ? 'Start: the point is (75, 700) on the font grid.' : t < 0.5 ? 'x = 75 × 32 ÷ 1000 = 2.40 px' : t < 0.8 ? 'Moving onto the screen…' : 'y = 50 − 700 × 32 ÷ 1000 = 27.60 px', { size: 14, fill: '#111' });
+      if (t >= 0.8) T(svg, 30, 284, 'Result: (2.40, 27.60) px. y counts down from the top, so we subtract.', { size: 12 });
+      return t < 0.5 ? 'Step 1: x' : t < 0.8 ? 'Step 2: move' : 'Step 3: y';
+    } }
+  };
+  var live = [];
+  function setupAnim(fig) {
+    var key = fig.dataset.anim, A = ANIMS[key], svg = fig.querySelector('svg'), btn = fig.querySelector('.play'), sl = fig.querySelector('.scrub'), cap = fig.querySelector('.anim-cap');
+    var st = { t: A.start, playing: false, last: 0 };
+    function draw() { var c = A.render(svg, st.t); cap.textContent = c || ''; sl.value = Math.round(st.t * 1000); }
+    function frame(ts) {
+      if (!st.playing) return;
+      if (!fig.offsetParent) { st.playing = false; btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); return; }
+      if (st.last) st.t = (st.t + (ts - st.last) / A.dur) % 1;
+      st.last = ts; draw(); requestAnimationFrame(frame);
+    }
+    function setPlay(on) {
+      st.playing = on; st.last = 0; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) requestAnimationFrame(frame);
+    }
+    btn.addEventListener('click', function () { setPlay(!st.playing); });
+    sl.addEventListener('input', function () { setPlay(false); st.t = sl.value / 1000; draw(); });
+    if (reduceMotion) { btn.disabled = true; btn.textContent = 'Motion off'; btn.title = 'Motion is turned off in your system settings. Use the slider.'; }
+    draw(); live.push({ pause: function () { setPlay(false); } });
+  }
+  function initAnims() { document.querySelectorAll('.anim').forEach(setupAnim); }
+  function pauseAnims() { live.forEach(function (a) { a.pause(); }); }
+
+  /* ---------- Video facade ---------- */
+  function initVideo() {
+    var box = document.getElementById('videoBox'); if (!box) return;
+    var b = box.querySelector('.video-btn');
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + box.dataset.yt + '?autoplay=1&rel=0';
+      f.title = 'Character to glyph, Unicode Technology Workshop';
+      f.allow = 'autoplay; accelerometer; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin'; f.setAttribute('allowfullscreen', '');
+      box.innerHTML = ''; box.appendChild(f);
+    });
+  }
+
+  /* ---------- Point table ---------- */
+  var ptSel = -1;
+  function typeOf(letter, i) {
+    if (letter === 'H') return 'Corner';
+    if (letter === 'o') return i < 4 ? 'Curve extreme (outer)' : 'Curve extreme (inner)';
+    return [3, 4, 8, 9].indexOf(i) >= 0 ? 'Curve point' : 'Corner';
+  }
+  function buildPtTable() {
+    var L = LETTERS[S.lab.letter], body = document.querySelector('#ptTable tbody'); if (!body) return;
+    body.innerHTML = '';
+    L.pts.forEach(function (p, i) {
+      var tr = document.createElement('tr'); tr.dataset.i = i;
+      tr.innerHTML = '<th scope="row"><button type="button" class="rowbtn" aria-label="Plot point ' + (i + 1) + '">' + (i + 1) + '</button></th><td>' + p[0] + '</td><td>' + p[1] + '</td><td class="px"></td><td class="py"></td><td>' + typeOf(S.lab.letter, i) + '</td>';
+      tr.querySelector('button').addEventListener('click', function () { plotPoint(i); });
+      body.appendChild(tr);
+    });
+    document.getElementById('ptTitle').textContent = 'Point table · ' + S.lab.letter;
+    ptSel = -1; refreshPtTable();
+  }
+  function refreshPtTable() {
+    var L = LETTERS[S.lab.letter], size = num(S.lab.size), upm = num(S.lab.upm), base = num(S.lab.base), ok = isFinite(size) && isFinite(upm) && isFinite(base) && upm !== 0;
+    document.querySelectorAll('#ptTable tbody tr').forEach(function (tr, i) {
+      var p = L.pts[i];
+      tr.querySelector('.px').textContent = ok ? (p[0] * size / upm).toFixed(2) : '–';
+      tr.querySelector('.py').textContent = ok ? (base - p[1] * size / upm).toFixed(2) : '–';
+      tr.classList.toggle('sel', i === ptSel);
+    });
+    var rects = document.querySelectorAll('#gPoints rect');
+    rects.forEach(function (r, i) { r.setAttribute('fill', i === ptSel ? '#d4291d' : '#111'); });
+  }
+  function plotPoint(i) {
+    var p = LETTERS[S.lab.letter].pts[i]; ptSel = i;
+    S.lab.x = p[0]; S.lab.y = p[1]; S.lessons[1].labTouched = true;
+    document.getElementById('fX').value = p[0]; document.getElementById('fY').value = p[1];
+    updateMarker(); refreshPtTable(); save(); updateOutlineMini();
+  }
+
   /* ---------- Routing ---------- */
   function route() { return /^#lesson-1/.test(location.hash) ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : 'dashboard'; }
   var lessonReady = false;
@@ -696,18 +927,18 @@
     document.getElementById('view-lesson').hidden = r !== 'lesson';
     document.getElementById('view-reference').hidden = r !== 'reference';
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === r ? 'page' : 'false'); });
-    stopObserving();
+    stopObserving(); pauseAnims();
     if (r === 'dashboard') {
       renderDashboard(); document.title = 'Font Development'; window.scrollTo(0, 0);
     } else if (r === 'reference') {
       if (!lessonReady && !ref.ready) { /* lesson init not needed */ }
-      if (!ref.ready) initReference();
+      if (!ref.ready) { initReference(); decorateIcons(); }
       applyDragMode(); drawEdges(); document.title = 'Reference · Font Development'; window.scrollTo(0, 0);
     } else {
       if (!lessonReady) {
         lessonReady = true;
         document.getElementById('lessonEyebrow').textContent = 'Module 01 · Typographic architecture · Lesson 01';
-        buildOutline(); initLab(); initExercise(); initQuiz(); initNotes();
+        buildOutline(); initLab(); initExercise(); initQuiz(); initNotes(); initAnims(); initVideo(); decorateIcons();
       }
       updateOutlineMini(); setCurrent(1);
       document.title = 'Lesson 01 · Font Development';

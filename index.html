@@ -79,13 +79,19 @@
             <p>Each glyph is drawn on an invisible square grid. The size of that grid is called the <strong>UPM</strong>, short for units per em. Common values are 1,000 and 2,048. Every point on the glyph is a pair of whole numbers on that grid: <code>(x, y)</code>.</p>
             <p>The grid has fixed reference lines. The <strong>baseline</strong> is where letters sit, at <code>y = 0</code>. Points above it are positive, points below are negative. The <strong>origin</strong> is where the baseline meets the left edge of the glyph, at <code>(0, 0)</code>.</p>
             <p>Other lines mark heights: the <strong>x-height</strong> (top of a letter like “o”), the <strong>cap height</strong> (top of “H”), the <strong>ascender</strong> (top of “d”) and the <strong>descender</strong> (bottom of “p”).</p>
+            <figure class="anim" data-anim="upm"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="Same point on a 1,000 and a 2,048 grid"></svg></div><div class="anim-ctl"><button class="btn btn-s play" type="button" aria-pressed="false">Play</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through: Same point on a 1,000 and a 2,048 grid"><span class="anim-cap" aria-live="off"></span></div><figcaption>The shape does not change. Only the size of the numbers does.</figcaption></figure>
+
           </div>
           <aside class="note" aria-label="Definitions">
             <p class="lbl">UPM</p>
             <p>The number of grid units across the glyph square. Bigger UPM means finer detail.</p>
             <details><summary>More</summary><p>Changing UPM does not change how a font looks. It only changes the size of the numbers used to describe it. A 2,048 UPM font simply uses finer steps than a 1,000 UPM font.</p></details>
+            <p class="lbl">Think of it as</p>
+            <p><em>Analogy:</em> graph paper. UPM is how many squares fit across one letter’s page. Exact meaning: the count of grid units across the em square.</p>
+            <p class="lbl">Worked example</p>
+            <p>A point at x = 250 on a 1,000 grid is a quarter of the way across. On a 2,048 grid the same spot is x = 512.</p>
             <p class="lbl">Baseline</p>
-            <p>The line letters sit on. y = 0.</p>
+            <p><em>Analogy:</em> the printed line in a notebook. Letters sit on it. Exact meaning: y = 0.</p>
             <p class="lbl">Related</p>
             <p class="links">Used in <a href="#s3">03 Letter template</a><br>Try next <a href="#s4">04 Plot a point</a></p>
           </aside>
@@ -104,12 +110,18 @@
               <p><code>RSB = advance − (LSB + ink width)</code></p>
             </figure>
             <p>Example: advance 500, ink starts at x = 40 and ends at x = 470. LSB is 40. RSB is 500 − 470 = 30.</p>
+            <figure class="anim" data-anim="advance"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="Cursor stepping through H, o, n"></svg></div><div class="anim-ctl"><button class="btn btn-s play" type="button" aria-pressed="false">Play</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through: Cursor stepping through H, o, n"><span class="anim-cap" aria-live="off"></span></div><figcaption>The cursor moves by each glyph’s advance, so spacing comes from the advances and bearings together.</figcaption></figure>
+
           </div>
           <aside class="note" aria-label="Definitions">
             <p class="lbl">Ink bounds</p>
             <p>The tight box around the visible shape.</p>
             <p class="lbl">Advance</p>
             <p>The distance the cursor moves forward after this glyph.</p>
+            <p class="lbl">Think of it as</p>
+            <p><em>Analogy:</em> a rubber stamp on a page. The stamp plus its margin is the advance; the margin on each side is a bearing. Exact meaning: advance = LSB + ink width + RSB.</p>
+            <p class="lbl">Worked example</p>
+            <p>Advance 600, ink from 60 to 540. LSB = 60. RSB = 600 − 540 = 60.</p>
             <details><summary>More</summary><p>Advance is stored per glyph in the font’s <code>hmtx</code> table, together with the LSB.</p></details>
             <p class="lbl">Builds on</p>
             <p class="links"><a href="#s1">01 Glyph position</a></p>
@@ -122,13 +134,22 @@
         <h2 class="sec-h"><span class="num">03</span> The letter template</h2>
         <div class="with-note">
           <div>
-            <p>This is a working template for three letters. Turn layers on and off to see where each point belongs. Then change the numbers and watch the marker move. Nothing here resets when you change a control.</p>
+            <p>Two short animations first, then the working template. Press Play or drag the slider.</p>
+            <figure class="anim" data-anim="handles"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="A curve as its handle length changes"></svg></div><div class="anim-ctl"><button class="btn btn-s play" type="button" aria-pressed="false">Play</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through: A curve as its handle length changes"><span class="anim-cap" aria-live="off"></span></div><figcaption>A handle that is too short pinches the curve. Too long and it bulges. About 55% of the radius is round.</figcaption></figure>
+            <figure class="anim" data-anim="overshoot"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="Round shape against a flat line"></svg></div><div class="anim-ctl"><button class="btn btn-s play" type="button" aria-pressed="false">Play</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through: Round shape against a flat line"><span class="anim-cap" aria-live="off"></span></div><figcaption>Round shapes go slightly past the line so they look the same size as flat ones.</figcaption></figure>
+            <p>Now the working template. Turn layers on and off to see where each point belongs, then change the numbers and watch the marker move. Nothing resets when you change a control.</p>
           </div>
           <aside class="note" aria-label="Definitions">
             <p class="lbl">On-curve point</p>
             <p>A point the outline passes through.</p>
             <p class="lbl">Handle</p>
             <p>A control that sets how a curve bends leaving a point.</p>
+            <p class="lbl">Think of it as</p>
+            <p><em>Analogy:</em> a bendy ruler you hold by one end. The harder you push, the more it bulges. Exact meaning: the handle length sets how far the curve heads in that direction before turning.</p>
+            <p class="lbl">Overshoot</p>
+            <p><em>Analogy:</em> a ball on a table looks level with a box only if it sinks a little. Exact meaning: round tops and bottoms pass the flat line by about 1–2%.</p>
+            <p class="lbl">Worked example</p>
+            <p>The “o” top is at y = 510. The x-height is 500. Overshoot = 510 − 500 = 10 units.</p>
             <details><summary>More</summary><p>For a circle-like curve, each handle is about 55% of the radius long (exactly 0.5523). Put handles only at the extremes: leftmost, rightmost, top and bottom.</p></details>
           </aside>
         </div>
@@ -171,6 +192,12 @@
             </div>
           </div>
 
+          <div class="ptable-wrap">
+            <p class="lbl" id="ptTitle">Point table</p>
+            <p class="muted small">Click a row to plot that point. The pixel columns use your size, UPM and baseline above.</p>
+            <div class="tscroll"><table class="ptable" id="ptTable"><thead><tr><th scope="col">#</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">x px</th><th scope="col">y px</th><th scope="col">Type</th></tr></thead><tbody></tbody></table></div>
+          </div>
+
           <div class="rules">
             <p class="lbl" id="rulesTitle"></p>
             <ol id="rulesList"></ol>
@@ -183,6 +210,8 @@
         <h2 class="sec-h"><span class="num">04</span> Plot a point</h2>
         <div class="with-note">
           <div>
+            <p>Watch how a point on the font grid lands on screen. Then try it yourself.</p>
+            <figure class="anim" data-anim="pixel"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="A font point turned into screen pixels"></svg></div><div class="anim-ctl"><button class="btn btn-s play" type="button" aria-pressed="false">Play</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through: A font point turned into screen pixels"><span class="anim-cap" aria-live="off"></span></div><figcaption>Multiply by size, divide by UPM. For y, subtract from the baseline.</figcaption></figure>
             <p>Work out where the point <code>(75, 700)</code> lands on screen. The font has 1,000 UPM, is shown at 32 px, and the baseline sits 50 px from the top. Give both answers to two decimal places.</p>
             <div class="fields">
               <label class="field">x (px)<input type="number" id="exX" inputmode="decimal" step="any"></label>
@@ -196,6 +225,10 @@
             </details>
           </div>
           <aside class="note" aria-label="Related">
+            <p class="lbl">Think of it as</p>
+            <p><em>Analogy:</em> a map scale. 1 cm on the map is a fixed number of metres. Here the scale is size ÷ UPM. Exact meaning: pixels per font unit.</p>
+            <p class="lbl">Worked example</p>
+            <p>Point (500, 250), 40 px, UPM 1000, baseline 60. x = 500 × 40 ÷ 1000 = 20. y = 60 − 250 × 40 ÷ 1000 = 50.</p>
             <p class="lbl">Builds on</p>
             <p class="links"><a href="#s1">01 Glyph position</a></p>
             <p class="lbl">Try next</p>
@@ -210,8 +243,8 @@
         <div class="with-note">
           <div>
             <p>A character is an idea (“the letter A”). A glyph is a drawing of it. One character can have many glyphs, and one glyph can serve several characters. A short talk from the Unicode Technology Workshop explains how software goes from one to the other.</p>
-            <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PBLHxH5iPkU" title="Character to glyph, Unicode Technology Workshop" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-            <p class="muted small">Video not loading? <a href="https://www.youtube.com/watch?v=PBLHxH5iPkU" target="_blank" rel="noopener">Open it on YouTube ↗</a></p>
+            <div class="video" id="videoBox" data-yt="PBLHxH5iPkU"><button class="video-btn" type="button" aria-label="Play video: Character to glyph, Unicode Technology Workshop"><img src="https://i.ytimg.com/vi/PBLHxH5iPkU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="video-title">Character to glyph · Unicode Technology Workshop</span><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+            <p class="small">Video blank or blocked? <a href="https://www.youtube.com/watch?v=PBLHxH5iPkU" target="_blank" rel="noopener">Open it on YouTube ↗</a></p>
             <p class="muted small">Further reading: <a href="https://rsheeter.github.io/font101/" target="_blank" rel="noopener">Font Eng 101 ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/" target="_blank" rel="noopener">OpenType specification ↗</a></p>
           </div>
           <aside class="note" aria-label="Related">
