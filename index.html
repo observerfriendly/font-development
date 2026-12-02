@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font Development</title>
+<meta name="description" content="A course on how fonts are built: glyph anatomy, coordinates, outlines, metrics and production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#dashboard" aria-label="Font Development, dashboard"><span class="brand-mark" aria-hidden="true">F</span>Font Development</a>
+  <nav aria-label="Main">
+    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+    <a href="#lesson-1" data-nav="lesson">Lesson 01</a>
+  </nav>
+  <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
+</header>
+
+<main id="main">
+
+<!-- ============ DASHBOARD ============ -->
+<section id="view-dashboard" class="view" hidden>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Course · 30 lessons · 10 modules</p>
+        <h1>Learn to read, edit and release font files.</h1>
+        <p class="lede">You do not need to know anything about fonts to start. Each lesson explains one idea, lets you try it, then checks that it stuck.</p>
+        <p><a class="btn btn-p" href="#lesson-1" id="resumeBtn">Start Lesson 01</a></p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true">
+        <g stroke="#d4d4d4" stroke-width="1"><path d="M0 40H240M0 80H240M0 120H240M0 160H240M0 200H240M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240"/></g>
+        <path d="M60 200V50h28v54h64V50h28v150h-28v-70H88v70z" fill="#111"/>
+        <g fill="#d4291d"><rect x="56" y="196" width="8" height="8"/><rect x="56" y="46" width="8" height="8"/></g>
+        <path d="M0 200H240" stroke="#d4291d" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <h2 class="sec-h"><span class="num">01</span> Your progress</h2>
+    <div class="stages" id="stages"></div>
+    <p class="muted small" id="studyLine"></p>
+
+    <h2 class="sec-h"><span class="num">02</span> Curriculum</h2>
+    <div id="curriculum"></div>
+
+    <h2 class="sec-h"><span class="num">03</span> Backup</h2>
+    <p class="muted">Your progress is saved in this browser only. Export a file to keep a copy or move to another device.</p>
+    <div class="row">
+      <button class="btn btn-s" id="exportBtn" type="button">Export backup</button>
+      <label class="btn btn-s" for="importFile">Import backup</label>
+      <input id="importFile" type="file" accept="application/json" class="sr">
+      <span class="muted small" id="backupMsg" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON 01 ============ -->
+<section id="view-lesson" class="view" hidden>
+  <div class="wrap lesson-grid">
+    <article class="lesson" id="lessonBody">
+      <p class="eyebrow" id="lessonEyebrow"></p>
+      <h1>Glyph anatomy and coordinate systems</h1>
+      <p class="lede">By the end you will be able to point at any spot on a letter and give it a pair of numbers, and turn those numbers into a position on screen.</p>
+      <div class="meta"><span id="metaStages"></span></div>
+
+      <!-- 01 -->
+      <section id="s1" data-sec="1">
+        <h2 class="sec-h"><span class="num">01</span> Glyph position and metrics</h2>
+        <div class="with-note">
+          <div>
+            <p>A <strong>glyph</strong> is one drawn shape in a font: the letter “H”, the digit “7”, a comma. A font file is mostly a big collection of glyphs plus numbers that say how to place them.</p>
+            <p>Each glyph is drawn on an invisible square grid. The size of that grid is called the <strong>UPM</strong>, short for units per em. Common values are 1,000 and 2,048. Every point on the glyph is a pair of whole numbers on that grid: <code>(x, y)</code>.</p>
+            <p>The grid has fixed reference lines. The <strong>baseline</strong> is where letters sit, at <code>y = 0</code>. Points above it are positive, points below are negative. The <strong>origin</strong> is where the baseline meets the left edge of the glyph, at <code>(0, 0)</code>.</p>
+            <p>Other lines mark heights: the <strong>x-height</strong> (top of a letter like “o”), the <strong>cap height</strong> (top of “H”), the <strong>ascender</strong> (top of “d”) and the <strong>descender</strong> (bottom of “p”).</p>
+          </div>
+          <aside class="note" aria-label="Definitions">
+            <p class="lbl">UPM</p>
+            <p>The number of grid units across the glyph square. Bigger UPM means finer detail.</p>
+            <details><summary>More</summary><p>Changing UPM does not change how a font looks. It only changes the size of the numbers used to describe it. A 2,048 UPM font simply uses finer steps than a 1,000 UPM font.</p></details>
+            <p class="lbl">Baseline</p>
+            <p>The line letters sit on. y = 0.</p>
+            <p class="lbl">Related</p>
+            <p class="links">Used in <a href="#s3">03 Letter template</a><br>Try next <a href="#s4">04 Plot a point</a></p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section id="s2" data-sec="2">
+        <h2 class="sec-h"><span class="num">02</span> Ink bounds and advance</h2>
+        <div class="with-note">
+          <div>
+            <p>The <strong>ink bounds</strong> are the smallest box that fits around the drawn shape. The <strong>advance</strong> is how far the cursor moves after the glyph. It is usually wider than the ink, so letters do not touch.</p>
+            <p>The gap on the left is the <strong>left side bearing</strong> (LSB). The gap on the right is the <strong>right side bearing</strong> (RSB). They are the spaces on each side of the ink.</p>
+            <figure class="formula">
+              <p><code>advance = LSB + ink width + RSB</code></p>
+              <p><code>RSB = advance − (LSB + ink width)</code></p>
+            </figure>
+            <p>Example: advance 500, ink starts at x = 40 and ends at x = 470. LSB is 40. RSB is 500 − 470 = 30.</p>
+          </div>
+          <aside class="note" aria-label="Definitions">
+            <p class="lbl">Ink bounds</p>
+            <p>The tight box around the visible shape.</p>
+            <p class="lbl">Advance</p>
+            <p>The distance the cursor moves forward after this glyph.</p>
+            <details><summary>More</summary><p>Advance is stored per glyph in the font’s <code>hmtx</code> table, together with the LSB.</p></details>
+            <p class="lbl">Builds on</p>
+            <p class="links"><a href="#s1">01 Glyph position</a></p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section id="s3" data-sec="3">
+        <h2 class="sec-h"><span class="num">03</span> The letter template</h2>
+        <div class="with-note">
+          <div>
+            <p>This is a working template for three letters. Turn layers on and off to see where each point belongs. Then change the numbers and watch the marker move. Nothing here resets when you change a control.</p>
+          </div>
+          <aside class="note" aria-label="Definitions">
+            <p class="lbl">On-curve point</p>
+            <p>A point the outline passes through.</p>
+            <p class="lbl">Handle</p>
+            <p>A control that sets how a curve bends leaving a point.</p>
+            <details><summary>More</summary><p>For a circle-like curve, each handle is about 55% of the radius long (exactly 0.5523). Put handles only at the extremes: leftmost, rightmost, top and bottom.</p></details>
+          </aside>
+        </div>
+
+        <div class="lab" id="lab">
+          <div class="lab-bar">
+            <div class="seg" role="radiogroup" aria-label="Letter">
+              <button type="button" role="radio" data-letter="H">H</button>
+              <button type="button" role="radio" data-letter="o">o</button>
+              <button type="button" role="radio" data-letter="n">n</button>
+            </div>
+            <fieldset class="layers">
+              <legend class="sr">Layers</legend>
+              <label><input type="checkbox" data-layer="metrics"> Metrics</label>
+              <label><input type="checkbox" data-layer="points"> Target points</label>
+              <label><input type="checkbox" data-layer="handles"> Handles</label>
+              <label><input type="checkbox" data-layer="ref"> Reference outline</label>
+            </fieldset>
+          </div>
+
+          <div class="lab-main">
+            <svg id="labSvg" viewBox="0 0 520 360" role="img" aria-labelledby="labTitle">
+              <title id="labTitle">Letter template</title>
+              <g id="gRef"></g>
+              <g id="gMetrics"></g>
+              <g id="gHandles"></g>
+              <g id="gPoints"></g>
+              <g id="gMarker"><circle id="mk" r="6" fill="#d4291d"/><path id="mkx" stroke="#d4291d" stroke-width="1" d=""/></g>
+            </svg>
+            <div class="lab-side">
+              <div class="fields">
+                <label class="field">Size (px)<input type="number" id="fSize" inputmode="decimal" step="any"></label>
+                <label class="field">UPM<input type="number" id="fUpm" inputmode="numeric" step="any"></label>
+                <label class="field">X<input type="number" id="fX" inputmode="decimal" step="any"></label>
+                <label class="field">Y<input type="number" id="fY" inputmode="decimal" step="any"></label>
+                <label class="field">Baseline (px)<input type="number" id="fBase" inputmode="decimal" step="any"></label>
+              </div>
+              <p class="readout" id="readout" aria-live="polite"></p>
+              <p class="muted small"><code>x_px = X × size ÷ UPM</code><br><code>y_px = baseline − Y × size ÷ UPM</code></p>
+            </div>
+          </div>
+
+          <div class="rules">
+            <p class="lbl" id="rulesTitle"></p>
+            <ol id="rulesList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section id="s4" data-sec="4">
+        <h2 class="sec-h"><span class="num">04</span> Plot a point</h2>
+        <div class="with-note">
+          <div>
+            <p>Work out where the point <code>(75, 700)</code> lands on screen. The font has 1,000 UPM, is shown at 32 px, and the baseline sits 50 px from the top. Give both answers to two decimal places.</p>
+            <div class="fields">
+              <label class="field">x (px)<input type="number" id="exX" inputmode="decimal" step="any"></label>
+              <label class="field">y (px)<input type="number" id="exY" inputmode="decimal" step="any"></label>
+            </div>
+            <p class="row"><button class="btn btn-p" type="button" id="exCheck">Check answer</button><span id="exMsg" role="status" aria-live="polite"></span></p>
+            <details><summary>Show the working</summary>
+              <p><code>x = 75 × 32 ÷ 1000 = 2.40</code></p>
+              <p><code>y = 50 − 700 × 32 ÷ 1000 = 50 − 22.40 = 27.60</code></p>
+              <p>y is subtracted because screen y counts down from the top, while font y counts up from the baseline.</p>
+            </details>
+          </div>
+          <aside class="note" aria-label="Related">
+            <p class="lbl">Builds on</p>
+            <p class="links"><a href="#s1">01 Glyph position</a></p>
+            <p class="lbl">Try next</p>
+            <p class="links"><a href="#s6">06 Quiz</a></p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section id="s5" data-sec="5">
+        <h2 class="sec-h"><span class="num">05</span> Character to glyph</h2>
+        <div class="with-note">
+          <div>
+            <p>A character is an idea (“the letter A”). A glyph is a drawing of it. One character can have many glyphs, and one glyph can serve several characters. A short talk from the Unicode Technology Workshop explains how software goes from one to the other.</p>
+            <p><a class="btn btn-s" href="https://www.youtube.com/watch?v=PBLHxH5iPkU" target="_blank" rel="noopener">Watch the talk (YouTube) ↗</a></p>
+            <p class="muted small">Further reading: <a href="https://rsheeter.github.io/font101/" target="_blank" rel="noopener">Font Eng 101 ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/" target="_blank" rel="noopener">OpenType specification ↗</a></p>
+          </div>
+          <aside class="note" aria-label="Related">
+            <p class="lbl">Used in</p>
+            <p>Lessons 07 and 08, where characters and codepoints get their own deep dive.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section id="s6" data-sec="6">
+        <h2 class="sec-h"><span class="num">06</span> Quiz</h2>
+        <p>Five questions. Your answers are saved as you type; they are graded only when you press Submit.</p>
+        <form id="quiz" novalidate>
+          <ol class="qs" id="qs"></ol>
+          <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s" type="button" id="quizReset">Clear answers</button><span id="quizMsg" role="status" aria-live="polite"></span></p>
+        </form>
+      </section>
+
+      <!-- 07 -->
+      <section id="s7" data-sec="7">
+        <h2 class="sec-h"><span class="num">07</span> Your notes</h2>
+        <label class="sr" for="notes">Notes for this lesson</label>
+        <textarea id="notes" rows="6" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+        <p class="row"><button class="btn btn-p" type="button" id="completeBtn" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
+      </section>
+
+      <section class="related" aria-label="Related lessons">
+        <p class="lbl">Related lessons</p>
+        <p><a href="#lesson-1">01 Glyph anatomy and coordinate systems</a> · 02 Bézier geometry and contours <em class="muted">(not yet available)</em> · 03 Spacing, metrics and optical correction <em class="muted">(not yet available)</em></p>
+      </section>
+    </article>
+
+    <aside class="outline" aria-label="On this page">
+      <p class="lbl">On this page</p>
+      <ol id="outline"></ol>
+      <div class="mini" id="miniProgress"></div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
