@@ -390,8 +390,8 @@
   function updateOutlineMini() {
     var st = stages(1);
     document.getElementById('miniProgress').innerHTML = STAGE_KEYS.map(function (k, i) { return '<div class="' + (st[k] ? 'done' : '') + '"><span>' + STAGE_NAMES[i] + '</span><span>' + (st[k] ? 'Yes' : '–') + '</span></div>'; }).join('');
-    var done = STAGE_KEYS.filter(function (k) { return st[k]; }).length;
-    document.getElementById('metaStages').textContent = 'Progress: ' + (done ? STAGE_NAMES[done - 1] : 'Not started') + ' · ' + done + ' of 4 stages';
+    var got = STAGE_NAMES.filter(function (n, i) { return st[STAGE_KEYS[i]]; });
+    document.getElementById('metaStages').textContent = 'Progress: ' + (got.length ? got.join(', ') : 'Not started') + ' · ' + got.length + ' of 4 stages';
   }
   function startObserving() {
     stopObserving();
