@@ -430,7 +430,7 @@
       <li><b>Spacing</b><span>Choosing the empty space on each side of every glyph. It is different from kerning, which adjusts the gap between one particular pair.</span></li>
     </ul><p class="small muted">The three parts always add up: LSB + ink width + RSB = advance. Ink width is xMax minus xMin. In a real TrueType font the stored LSB is not always equal to xMin, and the right side bearing is not stored at all: it is worked out from the advance (OpenType hmtx table). We use the simple version.</p></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A letter cast in metal. The face is stamped on a small block, and the blank metal around it is the “shoulder”. The blank metal on each side is the side bearing. Blocks cannot overlap, so the blank metal sets the gap between letters.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>“In the amount of side-bearing lies the artistry in fitting type.” Joseph Blumenthal, <i>The Fitting of Type</i>, quoted in Google Fonts Knowledge. Spacing is where a font gets its rhythm.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Spacing is where a font gets its rhythm. Even gaps between letters make a line of text easy to read.</p></div></div>
     <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
       <ol class="do">
         <li>Shade the empty strip to the left of the H, from the first origin to the left stem. It is 1 square wide.</li>
