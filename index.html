@@ -490,13 +490,79 @@
       <li>The three parts add up: LSB + ink width + RSB = advance.</li>
     </ul></div></div>
     <div class="blk"><p class="lbl">Next</p><div class="bd">
-      <p>Lesson 03 covers the letter template, overshoot and the pixel formula. It is not built yet.</p>
+      <p>Lesson 03 covers curves and overshoot. <a href="#lesson-3">Go to Lesson 03 ↗</a></p>
       <p class="small muted">Adapted in part from <a href="https://fonts.google.com/knowledge" target="_blank" rel="noopener">Google Fonts Knowledge ↗</a>, licensed CC BY-SA 4.0. Overlap with the first draft’s ink bounds section is kept in the <a href="#lesson-o">Original draft ↗</a>.</p>
     </div></div>
     <div class="blk"><p class="lbl">Your notes</p><div class="bd">
       <textarea class="lnotes" data-notes="2" rows="4" aria-label="Notes for Lesson 02" placeholder="Write anything you want to remember. It saves as you type."></textarea>
       <p class="row"><button class="btn btn-p lcomplete" data-complete="2" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
     </div></div>
+  </section>
+</article>
+
+<article class="lsn" data-lesson="3" hidden>
+  <p class="eyebrow">Module 01 · Typographic architecture · Lesson 03</p>
+  <h1>Curves and overshoot</h1>
+  <p class="lede">By the end you will be able to draw a curve from a few points, the way a font stores it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a3s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Points and handles</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Contour</b><span>One closed loop of the outline. An H is one contour. An o is two.</span></li>
+      <li><b>On-curve point</b><span>A point the outline passes through.</span></li>
+      <li><b>Off-curve point (handle)</b><span>A point the outline does not pass through. It pulls the curve toward itself.</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A string pinned at two ends. A magnet off to one side pulls the middle toward it, but the string never reaches the magnet.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font does not store the curve as a picture. It stores a few points, and marks each one as on or off the curve. The curve is worked out from them.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>On your sheet, put a filled dot on the baseline 1 square across. Label it <b>A</b>.</li>
+        <li>Put a second filled dot on the baseline 6 squares across. Label it <b>B</b>.</li>
+        <li>Draw a small ring 3½ squares across and 7 squares above the baseline. Label it <b>C</b>.</li>
+        <li>Join A to C and C to B with thin dashed lines.</li>
+        <li>Draw a smooth arch from A to B. Leave A heading along the dashed line, and arrive at B along the other one. The top of the arch is 3½ squares up, halfway to C.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label>
+    </div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd">
+      <figure class="sfig" data-sfig="curve"><svg viewBox="0 0 440 300" role="img" aria-label="An arch from point A to point B on the baseline, pulled toward an off-curve point C above it, with dashed lines from A and B to C"></svg><figcaption>A and B are on the curve. C pulls the arch but is never touched.</figcaption></figure>
+      <p class="small muted">Source: <a href="https://developer.apple.com/fonts/TrueType-Reference-Manual/RM01/Chap1.html" target="_blank" rel="noopener">Apple TrueType Reference Manual ↗</a></p>
+    </div></div>
+  </section>
+  <section id="a3s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Quadratic curve</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Quadratic curve</b><span>A curve made from two on-curve ends and one handle.</span></li><li><b>Midpoint</b><span>The point halfway along a straight line.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Cutting corners. Halve both dashed lines, join the two halves, and halve again. That last spot is on the curve.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Use your arch from step 01.</li><li>Mark the midpoint of line A–C and the midpoint of line C–B.</li><li>Join the two midpoints with a straight line.</li><li>Mark the midpoint of that new line. Your arch should pass through it, 3½ squares up.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="quad"><svg viewBox="0 0 440 300" role="img" aria-label="A quadratic arch with its halving lines and a red dot at the top, height 350"></svg><figcaption>Halve, join, halve. The top is at 350, half the handle’s height of 700.</figcaption></figure><p class="small muted">Source: <a href="https://developer.apple.com/fonts/TrueType-Reference-Manual/RM01/Chap1.html" target="_blank" rel="noopener">Apple TrueType Reference Manual ↗</a></p></div></div>
+  </section>
+
+  <section id="a3s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Cubic curve</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Cubic curve</b><span>A curve made from two on-curve ends and two handles.</span></li><li><b>TrueType and CFF</b><span>Two ways a font stores outlines. TrueType (the glyf table) uses quadratic curves. CFF uses cubic curves.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Two magnets on one string, one steering the start and one steering the end.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>On a clean part of your sheet, mark A and B on the baseline at 1 and 6 squares across.</li><li>Draw one ring 6 squares above A, and another 6 squares above B.</li><li>Join A to the first ring, ring to ring, and the second ring to B, with dashed lines.</li><li>Halve all three lines and join the halves. Halve those two lines and join again. Halve once more: that spot is the top, 4½ squares up.</li><li>Draw a smooth arch from A through the top to B.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="cubic"><svg viewBox="0 0 440 300" role="img" aria-label="A cubic arch with two off-curve points, halving lines and a red dot at the top, height 450"></svg><figcaption>Three rounds of halving. The top is at 450, three quarters of the handles’ height of 600.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/en-gb/typography/OpenType/spec/glyphformatcomparison" target="_blank" rel="noopener">Microsoft: comparison of glyf and CFF ↗</a></p></div></div>
+  </section>
+
+  <section id="a3s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Joins, counters and overshoot</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Smooth join</b><span>Where two curves meet with no kink: the handle, the on-curve point and the next handle sit on one straight line.</span></li><li><b>Counter</b><span>The empty space inside a letter, such as the hole in an o.</span></li><li><b>Winding</b><span>The direction a contour runs. In TrueType the ink is on the right as you travel, so the inner loop of an o runs opposite to the outer one.</span></li><li><b>Overshoot</b><span>How far a round shape goes past a flat line so it does not look too small. For an O it is often about 1 to 3 percent of the height.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Walking the edge of a pond with the water always on your right. Around the outside you turn one way; around an island in the middle, the other.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a light line at cap height, 7 squares above the baseline.</li><li>Draw a tall oval that pokes a sliver above that line and a sliver below the baseline.</li><li>Draw a smaller oval inside it and shade only the ring between them.</li><li>Add an arrow on top of the outer oval pointing right, and on top of the inner oval pointing left.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p4"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="oshape"><svg viewBox="0 0 440 300" role="img" aria-label="An o made of two ovals, overshooting the cap height and baseline, with arrows showing opposite directions"></svg><figcaption>The ring is ink. The hole is the counter. The o passes both flat lines.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/typography/opentype/spec/ttch01" target="_blank" rel="noopener">Microsoft: TrueType fundamentals ↗</a> · <a href="https://en.wikipedia.org/wiki/Overshoot_(typography)" target="_blank" rel="noopener">Overshoot, Wikipedia ↗</a></p></div></div>
+  </section>
+
+  <section id="a3s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="3" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>On-curve points are touched; handles only pull.</li><li>Quadratic uses one handle, cubic uses two.</li><li>A smooth join keeps handle, point and handle in line.</li><li>Counters come from loops running opposite ways.</li><li>Round shapes overshoot flat lines.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Your notes</p><div class="bd"><textarea class="lnotes" data-notes="3" rows="4" aria-label="Notes for Lesson 03" placeholder="Write anything you want to remember. It saves as you type."></textarea><p class="row"><button class="btn btn-p lcomplete" data-complete="3" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
 

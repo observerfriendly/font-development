@@ -478,3 +478,17 @@ html{scroll-padding-top:120px}
 @keyframes tfill-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tfill-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.tfill{animation:none}}
+
+.stp-stage{perspective:900px;overflow:hidden}
+.stp-stage svg{transition:transform .6s ease}
+.angled .stp-stage svg{transform:rotateX(48deg) rotateZ(-28deg) scale(.86)}
+.stp-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--rule)}
+.stp-ctl span{font-size:14px;color:var(--muted)}
+.stp-ctl button:last-child{margin-left:auto}
+.stp-ctl button:disabled{opacity:.4;cursor:default}
+.stp-new{animation:stp-in .5s ease-out both}
+.stp-draw{stroke-dasharray:1;animation:stp-line .9s ease-out both}
+@keyframes stp-in{from{opacity:0}}
+@keyframes stp-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.stp-new,.stp-draw{animation:none}.stp-stage svg{transition:none}}
+.stp-ctl button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
