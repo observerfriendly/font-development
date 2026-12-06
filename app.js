@@ -32,7 +32,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   var WAITING = ['The letter template and pixels', 'Spacing, metrics and optical correction'];
   var SECTIONS = ['Glyph position and metrics', 'Ink bounds and advance', 'The letter template', 'Plot a point', 'Character to glyph', 'Quiz', 'Your notes'];
@@ -42,7 +42,7 @@
     '2': { label: 'Lesson 02', short: 'L02', title: 'Ink bounds, advance and side bearings', crumb: 'Module 01', sections: ['Ink bounds', 'Advance', 'Side bearings', 'Check it', 'Recap'], readMin: 3, paper: ['p1', 'p2', 'p3'], exReq: true, rowIcon: 'bounds', icons: ['bounds', 'crosshair', 'pen', 'check', 'note'] },
     '1': { label: 'Lesson 01', short: 'L01', title: 'Glyph anatomy and coordinate systems', crumb: 'Module 01', sections: ['Glyph', 'Em square and UPM', 'Origin and coordinates', 'The five lines', 'Check it', 'Recap'], readMin: 4, paper: ['p2', 'p3', 'p4'], exReq: true, rowIcon: 'crosshair', icons: ['bounds', 'grid', 'crosshair', 'base', 'check', 'note'] },
     '3': { label: 'Lesson 03', short: 'L03', title: LESSONS[2], crumb: 'Module 01', sections: ['Points and handles', 'Quadratic curve', 'Cubic curve', 'Joins, counters and overshoot', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'arc', icons: ['dot', 'arc', 'lever', 'pen', 'check'] },
-    '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['TrueType vs CFF', 'WOFF2 and compression', 'Choosing a format', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'note', icons: ['note', 'bounds', 'book', 'hand', 'check', 'note'] },
+    '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['Inside a font file', 'Two kinds of outline', 'TTF or OTF', 'WOFF2', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'note', icons: ['note', 'arc', 'book', 'bounds', 'check'] },
     '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['Tables overview', 'Required tables', 'Reading table data', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'book', 'hand', 'check', 'note'] },
     '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['What is TTX', 'Dumping a font', 'Reading the XML', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'pen', 'list', 'hand', 'check', 'note'] },
     '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check', 'note'] },
@@ -165,7 +165,7 @@
   }
   function renderDashboard() {
     var counts = [0, 0, 0, 0];
-    ['1', '2', '3'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
+    ['1', '2', '3', '4'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
     var desc = ['Finished reading every step', 'Paper steps done and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
     document.getElementById('stages').innerHTML = STAGE_NAMES.map(function (n, i) {
       return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
@@ -394,6 +394,13 @@
       { q: 'A cubic arch starts and ends at y = 0. Both handles are at y = 800. How high is the top of the curve?', a: 600, why: 'With both handles level, the top is three quarters of the way: 800 × 3 ÷ 4 = 600.' },
       { q: 'Flat letters reach 700. A round letter reaches 714. How many units is the overshoot?', a: 14, why: '714 − 700 = 14.' }
     ],
+    '4': [
+      { q: 'How many characters long is a table tag?', a: 4, why: 'Tags are four characters, such as glyf or cmap.' },
+      { q: 'A table starts at byte 400 and is 100 bytes long. If the next table starts right after it, at which byte is that?', a: 500, why: 'Offset + length = 400 + 100 = 500.' },
+      { q: 'A file is 1,000 bytes long. A table starts at byte 900 and is 80 bytes long. How many bytes are left after it?', a: 20, why: '1000 − (900 + 80) = 20.' },
+      { q: 'How many handles does one segment of a CFF curve use?', a: 2, why: 'CFF uses cubic curves: two handles.' },
+      { q: 'WOFF2 squeezes all the tables into how many compressed streams?', a: 1, why: 'The tables are compressed together as one Brotli stream.' }
+    ],
     'o': [
       { q: 'A font has 1,000 UPM and is shown at 30 px. A point has x = 500. How many pixels from the origin is it?', a: 15, why: '500 × 30 ÷ 1000 = 15 px.' },
       { q: 'A font has 2,048 UPM and is shown at 32 px. How many font units fit in one pixel?', a: 64, why: '2048 ÷ 32 = 64 units per pixel.' },
@@ -529,7 +536,7 @@
     curStepN = n; if (typeof updateSide === 'function') updateSide();
     document.querySelectorAll('#outline a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.o === String(n) ? 'true' : 'false'); });
     var C = LSN[curKey], parts = ['<b>' + C.crumb + '</b>'];
-    if (curKey === '1' || curKey === '2' || curKey === '3') parts.push('<span>Lesson 0' + curKey + '</span>');
+    if (curKey === '1' || curKey === '2' || curKey === '3' || curKey === '4') parts.push('<span>Lesson 0' + curKey + '</span>');
     parts.push('<span class="cur">' + (curKey === 'o' ? 'Section ' : 'Step ') + n + ' of ' + C.sections.length + ' · ' + C.sections[n - 1] + '</span>');
     document.getElementById('crumb').innerHTML = parts.join('<span class="sep">›</span>');
   }
@@ -1376,11 +1383,60 @@
     }
   }
   var FIG_STEPS = {
+    file: ['A font file is one long run of bytes.', 'The table directory comes first.', 'Each row gives a tag, a starting byte and a length. These are examples.', 'Jump to byte 400: the glyf table begins there.', 'The shaded run is the whole table: 400 up to 500.'],
+    flavor: ['Two arches, each with two on-curve ends.', 'glyf: one handle, a quadratic curve.', 'CFF: two handles, a cubic curve.', 'The curves reach the same height by different recipes.', 'The first four bytes of the file say which kind it is.'],
+    woff: ['A font: a directory and its tables.', 'glyf and loca can be rearranged first so they pack smaller.', 'All the tables are squeezed into one Brotli stream.', 'The packed file begins with the signature wOF2.', 'The browser unpacks it. The font works the same, though the bytes may differ.'],
     quad: ['Two on-curve points and one handle.', 'Join them with dashed lines.', 'Halve both lines and join the halves.', 'Halve the new line. That spot is the top, 350.', 'The curve passes through it.'],
     cubic: ['Two on-curve points and two handles.', 'Join them with three dashed lines.', 'Halve all three and join the halves.', 'Halve those two and join again.', 'Halve once more. That spot is the top, 450.', 'The curve passes through it.'],
     oshape: ['Start with the cap height line.', 'The outer loop passes slightly above and below the flat lines.', 'The inner loop cuts out the counter.', 'The two loops run in opposite directions.', 'The shaded slivers are the overshoot.']
   };
   var STEP_PTS = { quad: [[100, 0], [350, 700], [600, 0]], cubic: [[100, 0], [100, 600], [600, 600], [600, 0]] };
+  function figBox(svg, x, y, w, h, label, o, at, step) {
+    var e = el('rect', { x: x, y: y, width: w, height: h, fill: (o && o.fill) || '#fff', stroke: '#111', 'stroke-width': 1.8 });
+    if (at === step) e.setAttribute('class', 'stp-new');
+    svg.appendChild(e); if (label) T(svg, x + w / 2, y + h / 2 + 5, label, { a: 'middle', size: (o && o.size) || 14, fill: '#111' });
+  }
+  function figArrow(svg, x1, y1, x2, y2) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: COL.base, 'stroke-width': 2 }));
+    svg.appendChild(el('polygon', { points: [x2, y2, x2 - 10 * Math.cos(a - .4), y2 - 10 * Math.sin(a - .4), x2 - 10 * Math.cos(a + .4), y2 - 10 * Math.sin(a + .4)].join(' '), fill: COL.base, class: 'stp-new' }));
+  }
+  var FIG_DRAW = {
+    file: function (svg, step) {
+      figBox(svg, 30, 20, 170, 260, step === 1 ? 'font file' : '');
+      if (step < 2) return;
+      figBox(svg, 30, 20, 170, 84, step === 2 ? 'table directory' : '', { fill: '#efefec' }, 2, step);
+      if (step < 3) return;
+      ['cmap', 'glyf', 'loca'].forEach(function (t, i) { T(svg, 115, 44 + i * 24, t, { a: 'middle', size: 15, fill: i === 1 && step > 2 ? COL.base : '#111' }); });
+      [['cmap', 104, 66], ['glyf', 170, 66], ['loca', 236, 44]].forEach(function (b) { figBox(svg, 30, b[1], 170, b[2], b[0], { fill: b[0] === 'glyf' && step >= 5 ? '#f6c9c6' : '#fff' }, 3, step); });
+      T(svg, 225, 48, 'glyf row:', { size: 15, fill: '#111' }); T(svg, 225, 70, 'offset 400', { size: 15, fill: '#111' }); T(svg, 225, 92, 'length 100', { size: 15, fill: '#111' });
+      if (step >= 4) { figArrow(svg, 290, 172, 204, 172); T(svg, 298, 177, 'byte 400', { size: 14, fill: '#111' }); }
+      if (step >= 5) T(svg, 298, 240, 'byte 500', { size: 14, fill: '#111' });
+    },
+    flavor: function (svg, step) {
+      [[40, 'glyf'], [250, 'CFF']].forEach(function (p, i) {
+        var x = p[0], w = 150, y = 210, H = i ? 320 / 3 : 160;
+        var hs = i ? [[x, y - H], [x + w, y - H]] : [[x + w / 2, y - H]];
+        T(svg, x + w / 2, 24, p[1], { a: 'middle', size: 17, fill: '#111' });
+        if (step >= (i ? 3 : 2)) {
+          var pts = [[x, y]].concat(hs, [[x + w, y]]);
+          svg.appendChild(el('polyline', { points: pts.join(' '), fill: 'none', stroke: i ? COL.bear : COL.pt, 'stroke-width': 1.8, 'stroke-dasharray': '5 3', class: step === (i ? 3 : 2) ? 'stp-new' : '' }));
+          hs.forEach(function (q) { svg.appendChild(el('circle', { cx: q[0], cy: q[1], r: 6, fill: '#fff', stroke: i ? COL.bear : COL.pt, 'stroke-width': 2 })); });
+        }
+        if (step >= 4) svg.appendChild(el('path', { d: 'M' + x + ' ' + y + (i ? 'C' : 'Q') + hs.join(' ') + ' ' + (x + w) + ' ' + y, fill: 'none', stroke: '#111', 'stroke-width': 3, pathLength: 1, class: step === 4 ? 'stp-draw' : '' }));
+        [x, x + w].forEach(function (cx) { svg.appendChild(el('circle', { cx: cx, cy: y, r: 5, fill: '#111' })); });
+        if (step >= 5) figBox(svg, x, 238, w, 36, i ? 'OTTO' : '0x00010000', { fill: '#f6c9c6' }, 5, step);
+      });
+    },
+    woff: function (svg, step) {
+      var rows = ['directory', 'cmap', 'glyf', 'loca'];
+      function font(x) { rows.forEach(function (t, i) { figBox(svg, x, 60 + i * 44, 110, 44, t, { fill: step === 2 && i > 1 && x < 100 ? '#f6c9c6' : '#fff' }); }); }
+      font(20); T(svg, 75, 44, 'font', { a: 'middle', fill: '#111' });
+      if (step >= 3) { figArrow(svg, 136, 148, 172, 148); figBox(svg, 178, 116, 86, 64, 'one stream', { fill: '#efefec', size: 13 }, 3, step); T(svg, 221, 76, 'WOFF2', { a: 'middle', fill: '#111' }); }
+      if (step >= 4) figBox(svg, 178, 88, 86, 28, 'wOF2', { fill: '#f6c9c6', size: 13 }, 4, step);
+      if (step >= 5) { figArrow(svg, 270, 148, 304, 148); font(310); T(svg, 365, 44, 'unpacked', { a: 'middle', fill: '#111' }); }
+    }
+  };
   function initFigSteps() {
     document.querySelectorAll('figure[data-sfig]').forEach(function (f) {
       var k = f.dataset.sfig; if (!FIG_STEPS[k] || f.dataset.stepped) return; f.dataset.stepped = '1';
@@ -1391,7 +1447,7 @@
       f.appendChild(bar);
       var b = bar.querySelectorAll('button'), count = bar.querySelector('span');
       function paint() {
-        if (k === 'oshape') figO(svg, i); else figSteps(svg, STEP_PTS[k], i);
+        if (FIG_DRAW[k]) { clear(svg); FIG_DRAW[k](svg, i); } else if (k === 'oshape') figO(svg, i); else figSteps(svg, STEP_PTS[k], i);
         cap.textContent = FIG_STEPS[k][i - 1]; count.textContent = 'Step ' + i + ' of ' + n; b[0].disabled = i === 1; b[1].textContent = i === n ? 'Start again' : 'Next';
       }
       b[0].addEventListener('click', function () { i = Math.max(1, i - 1); paint(); });
@@ -1675,7 +1731,7 @@
     var host = document.getElementById('gathered'); if (!host) return;
     host.innerHTML = '';
     var seen = {};
-    ['0', '1', '2', '3'].forEach(function (k) {
+    ['0', '1', '2', '3', '4'].forEach(function (k) {
       var rows = [];
       document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec]').forEach(function (sec) {
         if (S.lessons[k].read.indexOf(+sec.dataset.sec) < 0) return;

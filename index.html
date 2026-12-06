@@ -559,6 +559,59 @@
   </section>
 </article>
 
+<article class="lsn" data-lesson="4" hidden>
+  <p class="eyebrow">Module 02 · Font file architecture · Lesson 04</p>
+  <h1>TTF, OTF and WOFF2</h1>
+  <p class="lede">By the end you will be able to say what is inside a font file, which kind of curves it stores, and what WOFF2 does to it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a4s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Inside a font file</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Table</b><span>A named block of data inside the font file. Each holds one kind of thing.</span></li><li><b>Table directory</b><span>The list at the start of the file that says which tables there are and where.</span></li><li><b>Tag</b><span>A table’s four-character name, such as glyf or cmap.</span></li><li><b>Offset and length</b><span>Where a table starts, counted in bytes from the start of the file, and how many bytes it runs.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A book with its contents page at the front. The page lists each chapter, where it starts and how long it is.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font is not one big drawing. Software reads the list first, then jumps straight to the table it needs.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a tall box. That is the whole file.</li><li>Shade a strip across the top and write “table directory”.</li><li>In the strip write three tags on separate rows: cmap, glyf, loca.</li><li>Divide the rest of the box into three blocks and label them the same way.</li><li>Draw an arrow from each row to its block.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="file"><svg viewBox="0 0 440 300" role="img" aria-label="A font file drawn as a column: a table directory on top, then the cmap, glyf and loca tables"></svg><figcaption>The directory points to each table. The numbers are examples.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otff" target="_blank" rel="noopener">Microsoft: OpenType font file ↗</a></p></div></div>
+  </section>
+
+  <section id="a4s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Two kinds of outline</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>glyf and loca</b><span>The TrueType outline tables. glyf holds the shapes; loca says where each glyph’s shape starts.</span></li><li><b>CFF and CFF2</b><span>The other outline tables. They use cubic curves. CFF2 is the newer version.</span></li><li><b>Version number</b><span>The first four bytes of the file. 0x00010000 means TrueType outlines. OTTO means CFF outlines.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Lesson 03’s magnets. One recipe steers each arch with one magnet, the other with two.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The outline kind decides which curves you are editing and which tables a tool has to read.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw two arches side by side, the same width and height.</li><li>Over the left one draw one ring, and label it glyf.</li><li>Over the right one draw two rings, and label it CFF.</li><li>Under the left write 0x00010000. Under the right write OTTO.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="flavor"><svg viewBox="0 0 440 300" role="img" aria-label="Two arches of the same height: a quadratic one with one handle, a cubic one with two"></svg><figcaption>Two recipes for an arch.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/en-gb/typography/OpenType/spec/glyphformatcomparison" target="_blank" rel="noopener">Microsoft: comparison of glyf and CFF ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otff" target="_blank" rel="noopener">Microsoft: OpenType font file ↗</a></p></div></div>
+  </section>
+
+  <section id="a4s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> TTF or OTF</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>.ttf and .otf</b><span>File endings used for a single OpenType font.</span></li><li><b>.ttc and .otc</b><span>File endings for a collection: several fonts in one file. .ttc for TrueType outlines, .otc for CFF or CFF2.</span></li><li><b>OpenType</b><span>The font format these files follow, with either kind of outline inside.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The label on a box. It is a good hint, but you open the box to be sure.</p></div></div>
+    <div class="blk"><p class="lbl">Check inside</p><div class="bd"><ul class="plain"><li><b>First four bytes:</b> 0x00010000 for TrueType outlines, OTTO for CFF.</li><li><b>Table list:</b> glyf and loca, or CFF / CFF2.</li><li><b>Renaming a file</b> changes the label only. The tables inside stay the same.</li></ul><p class="small muted">Source: <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otff" target="_blank" rel="noopener">Microsoft: OpenType font file ↗</a></p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Make a table with two columns: “file ending” and “what it holds”.</li><li>Add rows for .ttf, .otf, .ttc and .otc.</li><li>Under the table, write the two places to look to be sure of the outline kind.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a4s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> WOFF2</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>WOFF2</b><span>A packed form of a font made for web pages.</span></li><li><b>Brotli</b><span>The compression method WOFF2 uses. The tables are squeezed together as one stream.</span></li><li><b>Transform</b><span>An optional rearranging of the glyf and loca tables before squeezing, so they pack smaller.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A vacuum bag for a winter coat. It travels small. Open it and you have the same coat, perhaps folded a little differently.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A smaller file arrives sooner. The unpacked font works the same as the original, although its bytes may not match exactly. The curves stay the kind they were.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw your file box from step 01 again.</li><li>Beside it draw a much smaller box and label it wOF2.</li><li>Draw an arrow from big to small and write “pack”.</li><li>Draw an arrow back and write “unpack: same font”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p4"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="woff"><svg viewBox="0 0 440 300" role="img" aria-label="A font’s tables squeezed into one small stream and unpacked again"></svg><figcaption>Pack, send, unpack.</figcaption></figure><p class="small muted">Source: <a href="https://www.w3.org/TR/woff2/" target="_blank" rel="noopener">W3C: WOFF File Format 2.0 ↗</a></p></div></div>
+  </section>
+
+  <section id="a4s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="4" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A font file is a directory followed by tables.</li><li>glyf stores quadratic curves; CFF and CFF2 store cubic ones.</li><li>The file ending is a hint; the first bytes and table list tell you.</li><li>WOFF2 packs a font for the web without changing what it does.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="4" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
