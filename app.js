@@ -1545,6 +1545,40 @@
     renderAnnot();
   }
 
+  /* ---------- Quick note: click a line, write, send ---------- */
+  function initQuickNotes() {
+    var body = document.getElementById('lessonBody'), box = null;
+    var skip = 'a,button,input,textarea,select,label,summary,svg,figure,video,iframe,[role="button"],[role="application"],.postit,.side-notes';
+    function close() { if (box) { box.remove(); box = null; } }
+    body.addEventListener('click', function (e) {
+      if (e.target.closest(skip)) return;
+      var el = e.target.closest('li,p,tr,dt,dd,h2,h3');
+      var sel = window.getSelection();
+      if (!el || (sel && !sel.isCollapsed)) return;
+      close();
+      var quote = el.innerText.replace(/\s+/g, ' ').trim();
+      if (!quote) return;
+      if (quote.length > 280) quote = quote.slice(0, 277) + '\u2026';
+      var sec = secOf(el), lesson = lessonOf(el);
+      box = document.createElement('form'); box.className = 'qnote';
+      box.innerHTML = '<input type="text" placeholder="Add a note" aria-label="Add a note" autocomplete="off"><button type="submit" aria-label="Save note">\u2191</button>';
+      document.body.appendChild(box);
+      var w = box.offsetWidth, h = box.offsetHeight;
+      box.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX - 20)) + 'px';
+      box.style.top = Math.max(64, Math.min(window.innerHeight - h - 8, e.clientY + 12)) + window.scrollY + 'px';
+      var input = box.querySelector('input'); input.focus({ preventScroll: true });
+      box.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var text = input.value.trim(); if (!text) return;
+        S.annot.push({ id: 'n' + Date.now(), lesson: lesson || curKey, sec: sec, quote: quote, text: text, tag: 'Idea', at: new Date().toISOString() });
+        save(); renderAnnot(null); close();
+      });
+    });
+    document.addEventListener('mousedown', function (e) { if (box && !box.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    window.addEventListener('hashchange', close);
+  }
+
   /* ---------- Routing ---------- */
   function curLesson() {
     var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
@@ -1574,7 +1608,7 @@
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initQuickNotes();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
