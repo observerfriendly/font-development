@@ -681,6 +681,7 @@
       return e[0] === id ? e[2] + ' → ' + tl(e[1]) : tl(e[0]) + ' ' + e[2] + ' → this';
     });
     ref.detail.innerHTML = '<p class="lbl">Term</p><p><strong>' + T.t + '</strong>. ' + T.d + '</p><p class="muted small">Connections: ' + links.join(' · ') + '</p><p><a href="#lesson-' + T.l + '" data-jump="' + T.s + '">Open in the lesson ↗</a></p>';
+    if (REF_KEYS[id]) ref.detail.appendChild(termFig(REF_KEYS[id], T.t));
   }
   function initMap() {
     ref.stage = document.getElementById('mapStage'); ref.edges = document.getElementById('mapEdges'); ref.detail = document.getElementById('mapDetail');
@@ -1579,6 +1580,46 @@
     window.addEventListener('hashchange', close);
   }
 
+  /* ---------- Term fill visuals ---------- */
+  var FILLS = {
+    em: [[0, 1000, -200, 800, 'u']], baseline: [[0, 1000, -12, 12, 'r']], origin: [[-30, 30, -30, 30, 'r']],
+    xh: [[0, 1000, 0, 500, 'u']], cap: [[0, 1000, 0, 700, 'u']], asc: [[0, 1000, 0, 750, 'u']], desc: [[0, 1000, -200, 0, 'd']],
+    ink: [], bounds: [[100, 600, 0, 700, 'r']], adv: [[0, 700, 0, 700, 'r']], lsb: [[0, 100, 0, 700, 'r']], rsb: [[600, 700, 0, 700, 'r']],
+    spacing: [[0, 100, 0, 700, 'r'], [600, 700, 0, 700, 'r']]
+  };
+  var TERM_KEYS = { 'Em square': 'em', 'Baseline': 'baseline', 'Origin': 'origin', 'x-height': 'xh', 'Cap height': 'cap', 'Ascender': 'asc', 'Descender': 'desc',
+    'Ink': 'ink', 'Ink bounds': 'bounds', 'xMin, xMax, yMin, yMax': 'bounds', 'Advance': 'adv', 'Next origin': 'adv',
+    'Left side bearing (LSB)': 'lsb', 'Right side bearing (RSB)': 'rsb', 'Spacing': 'spacing' };
+  var REF_KEYS = { upm: 'em', origin: 'origin', baseline: 'baseline', xh: 'xh', cap: 'cap', adv: 'adv', lsb: 'lsb', rsb: 'rsb', ink: 'bounds' };
+  function termFig(key, label) {
+    var f = document.createElement('figure'); f.className = 'sfig tfig';
+    var svg = el('svg', { viewBox: '0 0 440 300', role: 'img', 'aria-label': 'The H with the space for ' + label + ' filled in' });
+    f.appendChild(svg);
+    var g = SHEET, c = g.sz / 10, by = g.oy + g.sz * 0.8;
+    function X(u) { return g.ox + u / 100 * c; } function Y(u) { return by - u / 100 * c; }
+    sheetPage(svg); gridLines(svg, 10, 1);
+    svg.appendChild(el('polygon', { points: BLOCK_H.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: '#e8e8e6', stroke: '#111', 'stroke-width': 1.5, class: key === 'ink' ? 'tfill tfill-r tfill-ink' : '' }));
+    FILLS[key].forEach(function (r) {
+      svg.appendChild(el('rect', { x: X(r[0]), y: Y(r[3]), width: X(r[1]) - X(r[0]), height: Y(r[2]) - Y(r[3]), fill: COL.ink, 'fill-opacity': 0.35, class: 'tfill tfill-' + r[4] }));
+    });
+    sheetOutline(svg); sheetBaseLine(svg); sheetOrigin(svg);
+    var cap = document.createElement('figcaption'); cap.textContent = 'Filled = ' + label; f.appendChild(cap);
+    return f;
+  }
+  function initTermFigs() {
+    document.querySelectorAll('#lessonBody ul.terms li > b').forEach(function (b) {
+      var name = b.textContent.trim(), key = TERM_KEYS[name]; if (!key) return;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tshow';
+      btn.setAttribute('aria-label', 'Show ' + name); btn.setAttribute('aria-pressed', 'false'); b.appendChild(btn);
+      btn.addEventListener('click', function () {
+        var ul = b.closest('ul'), on = btn.getAttribute('aria-pressed') !== 'true';
+        ul.querySelectorAll('.tshow').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        if (ul.nextElementSibling && ul.nextElementSibling.classList.contains('tfig')) ul.nextElementSibling.remove();
+        if (on) { btn.setAttribute('aria-pressed', 'true'); ul.after(termFig(key, name)); }
+      });
+    });
+  }
+
   /* ---------- Routing ---------- */
   function curLesson() {
     var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
@@ -1608,7 +1649,7 @@
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initQuickNotes();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initQuickNotes(); initTermFigs();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
