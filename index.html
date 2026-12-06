@@ -25,18 +25,14 @@
 </header>
 
 <button class="btn btn-p sel-btn" id="selBtn" type="button" hidden>Add note</button>
-<aside class="notes-panel" id="notesPanel" aria-label="Notes" aria-hidden="true">
-  <div class="np-top-bar">
-    <div class="np-head"><p class="lbl">Notes</p><button class="btn btn-s" id="npClose" type="button">Close</button></div>
-    <p class="muted small">Select text in the lesson and press “Add note”, or add one here.</p>
-    <div class="row"><button class="btn btn-p" id="npAdd" type="button">Add note</button><button class="btn btn-s" id="npCopy" type="button">Copy these notes</button></div>
-    <p class="small np-msg" id="npMsg" role="status" aria-live="polite"></p>
-    <input class="np-search" id="npSearch" type="search" placeholder="Search notes" aria-label="Search notes">
-    <div class="np-chips" role="group" aria-label="Filter by type"><button class="np-chip" type="button" data-tag="All" aria-pressed="true">All</button><button class="np-chip" type="button" data-tag="Confusing" aria-pressed="false">Confusing</button><button class="np-chip" type="button" data-tag="Question" aria-pressed="false">Question</button><button class="np-chip" type="button" data-tag="Idea" aria-pressed="false">Idea</button><button class="np-chip" type="button" data-tag="Bug" aria-pressed="false">Bug</button></div>
-    <div class="np-opts"><label><input type="checkbox" id="npAll"> All lessons</label><label><input type="checkbox" id="npHide" checked> Hide empty<span id="npEmptyN"></span></label></div>
+<div class="stack" id="notesPanel" role="region" aria-label="Notes" hidden>
+  <ol class="stack-list" id="npList"></ol>
+  <div class="stack-foot">
+    <p class="stack-msg" id="npMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="stack-copy" id="npCopy">Copy</button>
+    <form class="yb yb-new" id="npNew"><input id="npText" type="text" placeholder="Ask a question" aria-label="Ask a question" autocomplete="off"><button type="submit" aria-label="Save note">↑</button></form>
   </div>
-  <ol class="np-list" id="npList"></ol>
-</aside>
+</div>
 
 <main id="main">
 
@@ -204,8 +200,7 @@
       <p><a class="btn btn-p" href="#lesson-1">Go to Lesson 01</a></p>
       <p class="small muted">Later, when you want the same idea on a screen: <a href="https://www.glyphrstudio.com/app" target="_blank" rel="noopener">Glyphr Studio ↗</a> is a free font editor that runs in your browser with no sign-up. You do not need it yet.</p>
     </div></div>
-    <div class="blk"><p class="lbl">Your notes</p><div class="bd">
-      <textarea class="lnotes" data-notes="0" rows="4" aria-label="Notes for Getting started" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd">
       <p class="row"><button class="btn btn-p lcomplete" data-complete="0" type="button" aria-pressed="false">Mark this section complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
     </div></div>
   </section>
@@ -350,12 +345,11 @@
       <li>Five lines: baseline 0, x-height 500, cap height 700, ascender 750 and descender −200, as examples.</li>
     </ul></div></div>
     <div class="blk"><p class="lbl">Next</p><div class="bd">
-      <p>Lesson 02 picks up ink bounds, advance and side bearings. Lesson 03 will cover the letter template, overshoot and the pixel formula.</p>
+      <p>Lesson 02 picks up ink bounds, advance and side bearings. Lesson 03 covers curves and overshoot.</p>
       <p><a class="btn btn-p" href="#lesson-2">Go to Lesson 02</a></p>
       <p class="small muted">The original, longer draft of this lesson is kept intact: <a href="#lesson-o">Original draft ↗</a></p>
     </div></div>
-    <div class="blk"><p class="lbl">Your notes</p><div class="bd">
-      <textarea class="lnotes" data-notes="1" rows="4" aria-label="Notes for Lesson 01" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd">
       <p class="row"><button class="btn btn-p lcomplete" data-complete="1" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
     </div></div>
   </section>
@@ -493,8 +487,7 @@
       <p>Lesson 03 covers curves and overshoot. <a href="#lesson-3">Go to Lesson 03 ↗</a></p>
       <p class="small muted">Adapted in part from <a href="https://fonts.google.com/knowledge" target="_blank" rel="noopener">Google Fonts Knowledge ↗</a>, licensed CC BY-SA 4.0. Overlap with the first draft’s ink bounds section is kept in the <a href="#lesson-o">Original draft ↗</a>.</p>
     </div></div>
-    <div class="blk"><p class="lbl">Your notes</p><div class="bd">
-      <textarea class="lnotes" data-notes="2" rows="4" aria-label="Notes for Lesson 02" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd">
       <p class="row"><button class="btn btn-p lcomplete" data-complete="2" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
     </div></div>
   </section>
@@ -562,7 +555,7 @@
       <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
     </form>
     <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>On-curve points are touched; handles only pull.</li><li>Quadratic uses one handle, cubic uses two.</li><li>A smooth join keeps handle, point and handle in line.</li><li>Counters come from loops running opposite ways.</li><li>Round shapes overshoot flat lines.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Your notes</p><div class="bd"><textarea class="lnotes" data-notes="3" rows="4" aria-label="Notes for Lesson 03" placeholder="Write anything you want to remember. It saves as you type."></textarea><p class="row"><button class="btn btn-p lcomplete" data-complete="3" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="3" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
 

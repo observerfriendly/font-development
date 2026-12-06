@@ -471,7 +471,15 @@
     b.setAttribute('aria-pressed', c);
     b.textContent = c ? (sec ? 'Section complete. Undo' : 'Lesson complete. Undo') : (sec ? 'Mark this section complete' : 'Mark lesson complete');
   }
+  function moveBoxNotes() {
+    ['0', '1', '2', '3'].forEach(function (k) {
+      var t = (S.notes[k] || '').trim(); if (!t) return;
+      S.annot.push({ id: 'm' + k + '-' + Date.now(), lesson: k, sec: 0, quote: '', text: t, tag: 'Idea', at: new Date().toISOString() });
+      S.notes[k] = ''; save();
+    });
+  }
   function initNotes() {
+    moveBoxNotes();
     document.querySelectorAll('.lnotes').forEach(function (t) {
       var k = t.dataset.notes; t.value = S.notes[k] || '';
       if (t.dataset.bound) return; t.dataset.bound = '1';
@@ -1514,7 +1522,6 @@
 
 
   /* ---------- Practice notes (annotations) ---------- */
-  var TAGS = ['Confusing', 'Question', 'Idea', 'Bug'];
   var annot = { open: false, pendingQuote: '', pendingSec: 0, pendingLesson: null };
   function secOf(node) { var e = node && (node.nodeType === 1 ? node : node.parentElement); var s = e && e.closest && e.closest('[data-sec]'); return s ? +s.dataset.sec : 0; }
   function lessonOf(node) { var e = node && (node.nodeType === 1 ? node : node.parentElement); var a = e && e.closest && e.closest('article.lsn'); return a ? a.dataset.lesson : null; }
@@ -1522,79 +1529,66 @@
     var C = LSN[a.lesson || 'o'];
     return C.short + ' · ' + (a.sec ? String(a.sec).padStart(2, '0') + ' ' + C.sections[a.sec - 1] : 'General');
   }
-  function annotCount() { document.getElementById('notesCount').textContent = S.annot.filter(function (a) { return (a.lesson || 'o') === curKey && !(!(a.text || '').trim() && !a.quote); }).length; }
-  function noteItem(a, compact, focusId) {
-    var li = document.createElement('li'); li.className = 'np-item tag-' + a.tag; li.dataset.id = a.id;
-    li.innerHTML = '<div class="np-top"><span class="np-sec">' + secName(a) + '</span>' +
-      '<select aria-label="Note type">' + TAGS.map(function (t) { return '<option' + (t === a.tag ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
-      (a.quote ? '<blockquote class="np-quote"></blockquote>' : '') +
-      '<textarea rows="3" aria-label="Your note" placeholder="What did you think, feel stuck on, or want changed?"></textarea>' +
-      '<div class="row">' + (compact ? '' : '<button class="btn btn-s np-jump" type="button">Go to section</button>') + '<button class="btn btn-s np-del" type="button"' + (compact ? ' aria-label="Delete note" title="Delete note">×' : '>Delete') + '</button></div>';
-    if (compact) li.classList.add('compact');
-    if (a.id === popId) { li.classList.add('pop'); }
-    if (a.quote) li.querySelector('.np-quote').textContent = a.quote;
-    var ta = li.querySelector('textarea'); ta.value = a.text;
-    ta.addEventListener('input', function () { a.text = ta.value; save(); });
-    li.querySelector('select').addEventListener('change', function (e) { a.tag = e.target.value; li.className = li.className.replace(/tag-\w+/, 'tag-' + a.tag); save(); });
-    li.querySelector('.np-del').addEventListener('click', function () {
-      S.annot = S.annot.filter(function (x) { return x.id !== a.id; }); save(); renderAnnot(); document.getElementById('npMsg').textContent = 'Note deleted.';
-    });
-    var jump = li.querySelector('.np-jump');
-    if (jump) jump.addEventListener('click', function () {
-      if (!a.sec) return;
+  function allNotes() { return S.annot.filter(function (a) { return (a.text || '').trim() || a.quote; }); }
+  function annotCount() { document.getElementById('notesCount').textContent = allNotes().length; }
+  function noteBubble(a) {
+    var li = document.createElement('li'); li.className = 'yb ynote'; li.dataset.id = a.id;
+    li.innerHTML = '<div class="yn-top"><button type="button" class="yn-sec"></button><button type="button" class="yn-del" aria-label="Delete note" title="Delete note">\u00d7</button></div>' +
+      (a.quote ? '<blockquote class="yn-quote"></blockquote>' : '') + '<div class="yn-text" role="textbox" aria-label="Your note" contenteditable="plaintext-only"></div>';
+    var jump = li.querySelector('.yn-sec'); jump.textContent = secName(a);
+    if (a.quote) li.querySelector('.yn-quote').textContent = a.quote;
+    var t = li.querySelector('.yn-text'); t.textContent = a.text || '';
+    t.addEventListener('input', function () { a.text = t.innerText.replace(/\n$/, ''); save(); });
+    li.querySelector('.yn-del').addEventListener('click', function () { S.annot = S.annot.filter(function (x) { return x.id !== a.id; }); save(); renderAnnot(); });
+    jump.addEventListener('click', function () {
       var k = a.lesson || 'o';
-      function go() { var art = document.querySelector('article.lsn[data-lesson="' + k + '"]'), t = art && art.querySelector('[data-sec="' + a.sec + '"]'); if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+      function go() { var art = document.querySelector('article.lsn[data-lesson="' + k + '"]'), el = art && (a.sec ? art.querySelector('[data-sec="' + a.sec + '"]') : art); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+      setPanel(false);
       if (curKey !== k) { location.hash = '#lesson-' + k; setTimeout(go, 80); } else go();
     });
-    if (focusId && a.id === focusId) setTimeout(function () { ta.focus(); }, 30);
     return li;
   }
-  var popId = null, addT = null;
-  var nf = { q: '', tag: 'All', hideEmpty: true, all: false };
-  function isEmptyNote(a) { return !(a.text || '').trim() && !a.quote; }
-  function notesInScope() { return S.annot.filter(function (a) { return nf.all || (a.lesson || 'o') === curKey; }); }
-  function shownNotes() {
-    var s = nf.q.trim().toLowerCase();
-    return notesInScope().slice().reverse().filter(function (a) {
-      if (nf.hideEmpty && isEmptyNote(a)) return false;
-      if (nf.tag !== 'All' && a.tag !== nf.tag) return false;
-      return !s || ((a.text || '') + ' ' + (a.quote || '')).toLowerCase().indexOf(s) >= 0;
-    });
-  }
-  function renderAnnot(focusId) {
-    var ol = document.getElementById('npList'); ol.innerHTML = '';
-    var scope = notesInScope(), rows = shownNotes();
-    if (!rows.length) ol.innerHTML = '<li class="np-empty muted">' + (scope.length ? 'No notes match. Clear the search or filters.' : 'No notes yet.') + '</li>';
-    rows.forEach(function (a) { ol.appendChild(noteItem(a, false, focusId)); });
-    var ec = scope.filter(isEmptyNote).length;
-    document.getElementById('npEmptyN').textContent = ec ? ' (' + ec + ')' : '';
+  function renderAnnot() {
+    var ol = document.getElementById('npList'), rows = allNotes(), n = rows.length; ol.innerHTML = '';
+    rows.forEach(function (a, i) { var li = noteBubble(a), up = n - 1 - i; li.style.setProperty('--step', up % 3); li.style.animationDelay = Math.min(up, 10) * 55 + 'ms'; ol.appendChild(li); });
+    ol.scrollTop = ol.scrollHeight;
     annotCount();
   }
-  function wide() { return window.matchMedia('(min-width:981px)').matches; }
   function setPanel(open) {
     annot.open = open;
-    var p = document.getElementById('notesPanel'); p.classList.toggle('open', open); p.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.getElementById('notesPanel').hidden = !open;
     document.getElementById('notesBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
     if (!open) document.getElementById('npMsg').textContent = '';
   }
+  function openStack() { closeHighlight(); setPanel(true); renderAnnot(); }
+  function pushNote(text, quote, sec, lesson) {
+    S.annot.push({ id: 'n' + Date.now(), lesson: lesson || curKey, sec: sec || 0, quote: quote || '', text: text, tag: quote ? 'Idea' : 'Question', at: new Date().toISOString() });
+    save(); renderAnnot();
+  }
+  var hbox = null;
+  function closeHighlight() { if (hbox) { hbox.remove(); hbox = null; } }
   function addNote(quote, sec, lesson) {
-    var a = { id: 'n' + Date.now(), lesson: lesson || curKey, sec: sec || 0, quote: quote || '', text: '', tag: quote ? 'Confusing' : 'Idea', at: new Date().toISOString() };
-    S.annot.push(a); save(); popId = a.id;
-    nf.q = ''; nf.tag = 'All'; nf.hideEmpty = false;
-    document.getElementById('npSearch').value = ''; document.getElementById('npHide').checked = false;
-    document.querySelectorAll('.np-chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.tag === 'All' ? 'true' : 'false'); });
-    setPanel(true); renderAnnot(a.id);
-    document.getElementById('npList').scrollTop = 0;
+    var btn = document.getElementById('selBtn'), left = parseFloat(btn.style.left) || 16, top = parseFloat(btn.style.top) || 80;
+    closeHighlight(); setPanel(false); btn.hidden = true;
     var sel = window.getSelection(); if (sel) sel.removeAllRanges();
-    document.getElementById('selBtn').hidden = true;
-    var m = document.getElementById('npMsg'); m.textContent = 'Note added \u2713'; clearTimeout(addT); addT = setTimeout(function () { m.textContent = ''; }, 1800);
-    setTimeout(function () { popId = null; }, 800);
+    hbox = document.createElement('form'); hbox.className = 'yb yb-hl';
+    hbox.innerHTML = '<input type="text" placeholder="Add a note" aria-label="Add a note" autocomplete="off"><button type="submit" aria-label="Save note">\u2191</button>';
+    document.body.appendChild(hbox);
+    hbox.style.left = Math.max(8, Math.min(window.innerWidth - hbox.offsetWidth - 8, left - 60)) + 'px';
+    hbox.style.top = top + window.scrollY + 'px';
+    var input = hbox.querySelector('input'); input.focus({ preventScroll: true });
+    hbox.addEventListener('submit', function (e) { e.preventDefault(); var text = input.value.trim(); if (!text) return; pushNote(text, quote, sec, lesson); closeHighlight(); });
+  }
+  function sendNote(e) {
+    e.preventDefault();
+    var input = document.getElementById('npText'), text = input.value.trim(); if (!text) return;
+    input.value = ''; pushNote(text, '', 0, curKey);
   }
   function copyNotes() {
-    var msg = document.getElementById('npMsg'), rows = notesInScope();
+    var msg = document.getElementById('npMsg'), rows = allNotes();
     if (!rows.length) { msg.textContent = 'No notes to copy.'; return; }
     var txt = 'Font Development, practice notes\n\n' + rows.map(function (a, i) {
-      return (i + 1) + '. [' + a.tag + '] ' + secName(a) + (a.quote ? '\n   Quote: “' + a.quote + '”' : '') + '\n   ' + (a.text || '(no text)');
+      return (i + 1) + '. ' + secName(a) + (a.quote ? '\n   Quote: “' + a.quote + '”' : '') + '\n   ' + (a.text || '(no text)');
     }).join('\n\n');
     function ok() { msg.textContent = 'Copied ' + rows.length + ' notes. Paste them into the chat.'; }
     function fallback() {
@@ -1605,15 +1599,12 @@
   }
   function initAnnot() {
     var btn = document.getElementById('notesBtn'), selBtn = document.getElementById('selBtn'), body = document.getElementById('lessonBody'), timer;
-    btn.addEventListener('click', function () { if (!annot.open) renderAnnot(null); setPanel(!annot.open); });
-    document.getElementById('npClose').addEventListener('click', function () { setPanel(false); btn.focus(); });
-    document.getElementById('npAdd').addEventListener('click', function () { addNote('', 0); });
+    btn.addEventListener('click', function () { if (annot.open) setPanel(false); else openStack(); });
     document.getElementById('npCopy').addEventListener('click', copyNotes);
-    document.getElementById('npSearch').addEventListener('input', function (e) { nf.q = e.target.value; renderAnnot(null); });
-    document.getElementById('npHide').addEventListener('change', function (e) { nf.hideEmpty = e.target.checked; renderAnnot(null); });
-    document.getElementById('npAll').addEventListener('change', function (e) { nf.all = e.target.checked; renderAnnot(null); });
-    document.querySelectorAll('.np-chip').forEach(function (c) { c.addEventListener('click', function () { nf.tag = c.dataset.tag; document.querySelectorAll('.np-chip').forEach(function (d) { d.setAttribute('aria-pressed', d === c ? 'true' : 'false'); }); renderAnnot(null); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && annot.open) { setPanel(false); btn.focus(); } });
+    document.getElementById('npNew').addEventListener('submit', sendNote);
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; closeHighlight(); if (annot.open) { setPanel(false); btn.focus(); } });
+    document.addEventListener('mousedown', function (e) { if (hbox && !hbox.contains(e.target)) closeHighlight(); });
+    window.addEventListener('hashchange', closeHighlight);
     document.addEventListener('selectionchange', function () {
       clearTimeout(timer);
       timer = setTimeout(function () {
@@ -1637,39 +1628,6 @@
     renderAnnot();
   }
 
-  /* ---------- Quick note: click a line, write, send ---------- */
-  function initQuickNotes() {
-    var body = document.getElementById('lessonBody'), box = null;
-    var skip = 'a,button,input,textarea,select,label,summary,svg,figure,video,iframe,[role="button"],[role="application"],.postit,.side-notes';
-    function close() { if (box) { box.remove(); box = null; } }
-    body.addEventListener('click', function (e) {
-      if (e.target.closest(skip)) return;
-      var el = e.target.closest('li,p,tr,dt,dd,h2,h3');
-      var sel = window.getSelection();
-      if (!el || (sel && !sel.isCollapsed)) return;
-      close();
-      var quote = el.innerText.replace(/\s+/g, ' ').trim();
-      if (!quote) return;
-      if (quote.length > 280) quote = quote.slice(0, 277) + '\u2026';
-      var sec = secOf(el), lesson = lessonOf(el);
-      box = document.createElement('form'); box.className = 'qnote';
-      box.innerHTML = '<input type="text" placeholder="Add a note" aria-label="Add a note" autocomplete="off"><button type="submit" aria-label="Save note">\u2191</button>';
-      document.body.appendChild(box);
-      var w = box.offsetWidth, h = box.offsetHeight;
-      box.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX - 20)) + 'px';
-      box.style.top = Math.max(64, Math.min(window.innerHeight - h - 8, e.clientY + 12)) + window.scrollY + 'px';
-      var input = box.querySelector('input'); input.focus({ preventScroll: true });
-      box.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var text = input.value.trim(); if (!text) return;
-        S.annot.push({ id: 'n' + Date.now(), lesson: lesson || curKey, sec: sec, quote: quote, text: text, tag: 'Idea', at: new Date().toISOString() });
-        save(); renderAnnot(null); close();
-      });
-    });
-    document.addEventListener('mousedown', function (e) { if (box && !box.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    window.addEventListener('hashchange', close);
-  }
 
   /* ---------- Term fill visuals ---------- */
   var FILLS = {
@@ -1711,48 +1669,6 @@
     });
   }
 
-  /* ---------- Margin note bubbles ---------- */
-  var marginT;
-  function flat(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
-  function marginAnchor(art, a) {
-    var scope = (a.sec && art.querySelector('[data-sec="' + a.sec + '"]')) || art, q = flat(a.quote).slice(0, 60);
-    if (q) {
-      var els = scope.querySelectorAll('li,p,tr,dt,dd,h2,h3');
-      for (var i = 0; i < els.length; i++) if (flat(els[i].innerText).indexOf(q) >= 0) return els[i];
-    }
-    return scope;
-  }
-  function renderMargin() {
-    document.querySelectorAll('.mnote').forEach(function (n) { n.remove(); });
-    document.querySelectorAll('article.has-mnotes').forEach(function (a) { a.classList.remove('has-mnotes'); });
-    if (route() !== 'lesson') return;
-    var art = curArticle(); if (!art) return;
-    var list = S.annot.filter(function (a) { return (a.lesson || 'o') === curKey && (a.text || '').trim(); });
-    if (!list.length) return;
-    art.classList.add('has-mnotes');
-    var base = art.getBoundingClientRect().top;
-    var items = list.map(function (a) { return { a: a, y: marginAnchor(art, a).getBoundingClientRect().top - base }; }).sort(function (x, y) { return x.y - y.y; });
-    var floor = 0;
-    items.forEach(function (it) {
-      var n = document.createElement('div'); n.className = 'mnote';
-      var t = document.createElement('span'); t.textContent = it.a.text; n.appendChild(t);
-      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Delete note'); n.appendChild(x);
-      x.addEventListener('click', function () { var i = S.annot.indexOf(it.a); if (i >= 0) S.annot.splice(i, 1); save(); renderAnnot(null); renderMargin(); });
-      art.appendChild(n);
-      var top = Math.max(it.y, floor); n.style.top = top + 'px'; floor = top + n.offsetHeight + 10;
-    });
-  }
-  function queueMargin() { clearTimeout(marginT); marginT = setTimeout(renderMargin, 150); }
-  function initMargin() {
-    var list = document.getElementById('notesCount');
-    new MutationObserver(queueMargin).observe(list, { childList: true, characterData: true, subtree: true });
-    document.getElementById('notesPanel').addEventListener('input', queueMargin);
-    document.getElementById('notesPanel').addEventListener('click', queueMargin);
-    window.addEventListener('resize', queueMargin);
-    window.addEventListener('hashchange', queueMargin);
-    new ResizeObserver(function (e) { var w = Math.round(e[0].contentRect.height); if (w !== initMargin.h) { initMargin.h = w; queueMargin(); } }).observe(document.getElementById('lessonBody'));
-    queueMargin();
-  }
 
   /* ---------- Reference: gathered terms ---------- */
   function renderGathered() {
@@ -1811,7 +1727,7 @@
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initQuickNotes(); initTermFigs(); initFigSteps(); initMargin();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
