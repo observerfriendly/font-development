@@ -32,7 +32,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   var WAITING = ['The letter template and pixels', 'Spacing, metrics and optical correction'];
   var SECTIONS = ['Glyph position and metrics', 'Ink bounds and advance', 'The letter template', 'Plot a point', 'Character to glyph', 'Quiz', 'Your notes'];
@@ -43,7 +43,7 @@
     '1': { label: 'Lesson 01', short: 'L01', title: 'Glyph anatomy and coordinate systems', crumb: 'Module 01', sections: ['Glyph', 'Em square and UPM', 'Origin and coordinates', 'The five lines', 'Check it', 'Recap'], readMin: 4, paper: ['p2', 'p3', 'p4'], exReq: true, rowIcon: 'crosshair', icons: ['bounds', 'grid', 'crosshair', 'base', 'check', 'note'] },
     '3': { label: 'Lesson 03', short: 'L03', title: LESSONS[2], crumb: 'Module 01', sections: ['Points and handles', 'Quadratic curve', 'Cubic curve', 'Joins, counters and overshoot', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'arc', icons: ['dot', 'arc', 'lever', 'pen', 'check'] },
     '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['Inside a font file', 'Two kinds of outline', 'TTF or OTF', 'WOFF2', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'note', icons: ['note', 'arc', 'book', 'bounds', 'check'] },
-    '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['Tables overview', 'Required tables', 'Reading table data', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'book', 'hand', 'check', 'note'] },
+    '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['The required tables', 'From character to shape', 'Measurements', 'Names and style', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'list', icons: ['list', 'crosshair', 'rsb', 'book', 'check'] },
     '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['What is TTX', 'Dumping a font', 'Reading the XML', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'pen', 'list', 'hand', 'check', 'note'] },
     '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check', 'note'] },
     '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['The cmap table', 'Script coverage', 'Mapping strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
@@ -165,7 +165,7 @@
   }
   function renderDashboard() {
     var counts = [0, 0, 0, 0];
-    ['1', '2', '3', '4'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
+    ['1', '2', '3', '4', '5'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
     var desc = ['Finished reading every step', 'Paper steps done and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
     document.getElementById('stages').innerHTML = STAGE_NAMES.map(function (n, i) {
       return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
@@ -401,6 +401,14 @@
       { q: 'How many handles does one segment of a CFF curve use?', a: 2, why: 'CFF uses cubic curves: two handles.' },
       { q: 'WOFF2 squeezes all the tables into how many compressed streams?', a: 1, why: 'The tables are compressed together as one Brotli stream.' }
     ],
+    '5': [
+      { q: 'A TrueType-outline font has 250 glyphs. How many offsets are in loca?', a: 251, why: 'One per glyph plus one extra at the end: 250 + 1.' },
+      { q: 'loca entry 7 is 900 and entry 8 is 960. How many bytes long is glyph 7?', a: 60, why: '960 − 900 = 60.' },
+      { q: 'A space has no outline. Its loca entry 3 is 500. What is entry 4?', a: 500, why: 'With no outline, the two entries are the same, so the length is zero.' },
+      { q: 'A font has no glyph for a character. Which glyph ID does cmap give?', a: 0, why: 'Glyph 0, called .notdef.' },
+      { q: 'numberOfHMetrics is 3, with advances 500, 600 and 550 for glyphs 0 to 2. What is the advance of glyph 4?', a: 550, why: 'The last advance applies to all the remaining glyphs.' },
+      { q: 'What usWeightClass number stands for Bold?', a: 700, why: 'Regular is 400 and Bold is 700.' }
+    ],
     'o': [
       { q: 'A font has 1,000 UPM and is shown at 30 px. A point has x = 500. How many pixels from the origin is it?', a: 15, why: '500 × 30 ÷ 1000 = 15 px.' },
       { q: 'A font has 2,048 UPM and is shown at 32 px. How many font units fit in one pixel?', a: 64, why: '2048 ÷ 32 = 64 units per pixel.' },
@@ -536,7 +544,7 @@
     curStepN = n; if (typeof updateSide === 'function') updateSide();
     document.querySelectorAll('#outline a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.o === String(n) ? 'true' : 'false'); });
     var C = LSN[curKey], parts = ['<b>' + C.crumb + '</b>'];
-    if (curKey === '1' || curKey === '2' || curKey === '3' || curKey === '4') parts.push('<span>Lesson 0' + curKey + '</span>');
+    if (curKey === '1' || curKey === '2' || curKey === '3' || curKey === '4' || curKey === '5') parts.push('<span>Lesson 0' + curKey + '</span>');
     parts.push('<span class="cur">' + (curKey === 'o' ? 'Section ' : 'Step ') + n + ' of ' + C.sections.length + ' · ' + C.sections[n - 1] + '</span>');
     document.getElementById('crumb').innerHTML = parts.join('<span class="sep">›</span>');
   }
@@ -1383,6 +1391,8 @@
     }
   }
   var FIG_STEPS = {
+    lookup: ['Start with the letter A. Its character code is 65.', 'cmap turns the code into a glyph ID. Here, 36.', 'loca entry 36 and the next one give a start and an end.', 'That stretch of glyf is the shape of A. Its length is 1290 − 1200 = 90 bytes.', 'A character the font lacks goes to glyph 0, .notdef.'],
+    hmtx: ['Five glyphs, numbered 0 to 4.', 'The first three have a full entry: advance and left side bearing.', 'The last two store only a left side bearing.', 'They reuse the last advance, 550.'],
     file: ['A font file is one long run of bytes.', 'The table directory comes first.', 'Each row gives a tag, a starting byte and a length. These are examples.', 'Jump to byte 400: the glyf table begins there.', 'The shaded run is the whole table: 400 up to 500.'],
     flavor: ['Two arches, each with two on-curve ends.', 'glyf: one handle, a quadratic curve.', 'CFF: two handles, a cubic curve.', 'The curves reach the same height by different recipes.', 'The first four bytes of the file say which kind it is.'],
     woff: ['A font: a directory and its tables.', 'glyf and loca can be rearranged first so they pack smaller.', 'All the tables are squeezed into one Brotli stream.', 'The packed file begins with the signature wOF2.', 'The browser unpacks it. The font works the same, though the bytes may differ.'],
@@ -1402,6 +1412,24 @@
     svg.appendChild(el('polygon', { points: [x2, y2, x2 - 10 * Math.cos(a - .4), y2 - 10 * Math.sin(a - .4), x2 - 10 * Math.cos(a + .4), y2 - 10 * Math.sin(a + .4)].join(' '), fill: COL.base, class: 'stp-new' }));
   }
   var FIG_DRAW = {
+    lookup: function (svg, step) {
+      figBox(svg, 20, 30, 80, 56, 'A  (65)', { fill: '#efefec' }, 1, step);
+      if (step >= 2) { figArrow(svg, 104, 58, 142, 58); figBox(svg, 146, 30, 110, 56, 'cmap', {}, 2, step); T(svg, 201, 106, 'glyph ID 36', { a: 'middle', fill: '#111', size: 14 }); }
+      if (step >= 3) { figArrow(svg, 260, 58, 298, 58); figBox(svg, 302, 30, 118, 56, 'loca', {}, 3, step); T(svg, 361, 106, '[36] 1200', { a: 'middle', fill: '#111', size: 14 }); T(svg, 361, 126, '[37] 1290', { a: 'middle', fill: '#111', size: 14 }); }
+      if (step >= 4) { figBox(svg, 20, 170, 400, 44, '', {}, 4, step); figBox(svg, 170, 170, 100, 44, 'A', { fill: '#f6c9c6' }, 4, step); T(svg, 20, 160, 'glyf', { fill: '#111', size: 14 }); T(svg, 170, 234, '1200', { a: 'middle', fill: '#111', size: 14 }); T(svg, 270, 234, '1290', { a: 'middle', fill: '#111', size: 14 }); figArrow(svg, 320, 134, 262, 166); }
+      if (step >= 5) figBox(svg, 20, 252, 400, 36, 'no glyph for it?  glyph 0 = .notdef', { fill: '#efefec', size: 14 }, 5, step);
+    },
+    hmtx: function (svg, step) {
+      ['glyph ID', 'advance', 'left bearing'].forEach(function (t, i) { T(svg, 90 + i * 130, 36, t, { a: 'middle', fill: '#111', size: 14 }); });
+      var adv = [500, 600, 550], lsb = [50, 40, 30, 35, 20];
+      for (var i = 0; i < 5; i++) {
+        var y = 52 + i * 44, full = i < 3;
+        figBox(svg, 25, y, 130, 44, String(i), { fill: '#efefec' });
+        figBox(svg, 155, y, 130, 44, full ? (step >= 2 ? String(adv[i]) : '') : (step >= 4 ? '550' : ''), { fill: (!full && step >= 4) || (i === 2 && step >= 4) ? '#f6c9c6' : '#fff' });
+        figBox(svg, 285, y, 130, 44, (full && step >= 2) || (!full && step >= 3) ? String(lsb[i]) : '', {});
+      }
+      if (step >= 4) figArrow(svg, 168, 164, 168, 250);
+    },
     file: function (svg, step) {
       figBox(svg, 30, 20, 170, 260, step === 1 ? 'font file' : '');
       if (step < 2) return;
@@ -1731,7 +1759,7 @@
     var host = document.getElementById('gathered'); if (!host) return;
     host.innerHTML = '';
     var seen = {};
-    ['0', '1', '2', '3', '4'].forEach(function (k) {
+    ['0', '1', '2', '3', '4', '5'].forEach(function (k) {
       var rows = [];
       document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec]').forEach(function (sec) {
         if (S.lessons[k].read.indexOf(+sec.dataset.sec) < 0) return;

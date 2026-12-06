@@ -612,6 +612,60 @@
   </section>
 </article>
 
+<article class="lsn" data-lesson="5" hidden>
+  <p class="eyebrow">Module 02 · Font file architecture · Lesson 05</p>
+  <h1>OpenType table architecture</h1>
+  <p class="lede">By the end you will be able to name the tables every font needs and follow one character from its code to its shape and width.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a5s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> The required tables</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>head</b><span>The font header. General facts about the whole font.</span></li><li><b>maxp</b><span>Holds the number of glyphs, among other limits.</span></li><li><b>cmap</b><span>Maps character codes to glyphs.</span></li><li><b>hhea and hmtx</b><span>The horizontal header and the horizontal measurements.</span></li><li><b>name</b><span>The font’s text, such as its family name.</span></li><li><b>OS/2 and post</b><span>Windows-related measurements and PostScript information.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A kitchen crew. Each person has one job, and the meal needs all of them.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>These eight are required whichever kind of outline the font uses. Outline tables such as glyf or CFF come on top.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw eight small boxes in two rows of four.</li><li>Write one tag in each: cmap, head, hhea, hmtx, maxp, name, OS/2, post.</li><li>Under each box, write its job in two or three words.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otff" target="_blank" rel="noopener">Microsoft: OpenType font file ↗</a></p></div></div>
+  </section>
+
+  <section id="a5s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> From character to shape</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Glyph ID</b><span>A glyph’s number inside one font. Other tables use it to find that glyph.</span></li><li><b>.notdef</b><span>Glyph 0, shown when the font has no glyph for a character.</span></li><li><b>loca</b><span>A list of starting points inside glyf, one per glyph ID, plus one extra at the end.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A coat check. You hand over a ticket (the character), get a number (the glyph ID), and the number says which peg to go to.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>If a letter shows up as an empty box or a missing-letter mark, this chain is the first place to look.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the letter A in a circle on the left.</li><li>Draw an arrow to a box labelled cmap, and write “glyph ID” after it.</li><li>Draw an arrow to a box labelled loca, with two numbers in it: a start and the next start.</li><li>Draw an arrow to a long bar labelled glyf and shade the part between those two numbers.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="lookup"><svg viewBox="0 0 440 300" role="img" aria-label="The letter A looked up in cmap, then loca, then shaded in the glyf table"></svg><figcaption>The numbers after 65 are examples. This route is for TrueType outlines.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/cmap" target="_blank" rel="noopener">Microsoft: cmap ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/loca" target="_blank" rel="noopener">Microsoft: loca ↗</a></p></div></div>
+  </section>
+
+  <section id="a5s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Measurements</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>unitsPerEm</b><span>In head. How many units make one em. From 16 to 16384.</span></li><li><b>numGlyphs</b><span>In maxp. How many glyphs the font has.</span></li><li><b>hmtx</b><span>One advance width and left side bearing per entry, by glyph ID.</span></li><li><b>numberOfHMetrics</b><span>In hhea. How many full entries hmtx has.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A price list that ends with “and the same for everything after this”. The last width carries on.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lesson 02’s advance and side bearing live here. Fonts with many equally wide glyphs at the end can store the width once.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Make a table with columns: glyph ID, advance, left side bearing.</li><li>Fill rows 0, 1 and 2 with advances 500, 600 and 550.</li><li>Add rows 3 and 4 with only a left side bearing.</li><li>Draw an arrow carrying 550 down into rows 3 and 4.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="hmtx"><svg viewBox="0 0 440 300" role="img" aria-label="A table of five glyphs where the last two reuse the third advance width"></svg><figcaption>Example numbers. numberOfHMetrics is 3.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/hmtx" target="_blank" rel="noopener">Microsoft: hmtx ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/head" target="_blank" rel="noopener">Microsoft: head ↗</a></p></div></div>
+  </section>
+
+  <section id="a5s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Names and style</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Name ID 1</b><span>In name. The font family name.</span></li><li><b>Name ID 2</b><span>In name. The subfamily, such as Regular or Bold.</span></li><li><b>usWeightClass</b><span>In OS/2. A number from 1 to 1000 for visual weight. Regular is 400 and Bold is 700.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A library card: the title, the edition, and a shelf number that software can sort by.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Menus group and order styles using details like these. A wrong value can put a style in the wrong place.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a card.</li><li>Write a made-up family name beside “1”.</li><li>Write “Bold” beside “2”.</li><li>Write usWeightClass 700 at the bottom.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p4"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/otspec183/name" target="_blank" rel="noopener">Microsoft: name ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/os2" target="_blank" rel="noopener">Microsoft: OS/2 ↗</a></p></div></div>
+  </section>
+
+  <section id="a5s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Six short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="5" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Eight tables are required in every OpenType font.</li><li>cmap turns a character code into a glyph ID; missing characters get glyph 0.</li><li>In TrueType outlines, loca says where each shape sits in glyf.</li><li>hmtx holds widths, and the last advance can cover the glyphs after it.</li><li>name and OS/2 say what the style is called and how heavy it is.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="5" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
