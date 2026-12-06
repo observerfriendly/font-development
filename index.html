@@ -17,11 +17,26 @@
   <a class="brand" href="#dashboard" aria-label="Font Development, dashboard"><span class="brand-mark" aria-hidden="true">F</span>Font Development</a>
   <nav aria-label="Main">
     <a href="#dashboard" data-nav="dashboard">Dashboard</a>
-    <a href="#lesson-1" data-nav="lesson">Lesson 01</a>
+    <a href="#lesson-0" data-nav="lesson" id="navLesson">Get started</a>
     <a href="#reference" data-nav="reference">Reference</a>
   </nav>
+  <button class="btn btn-s notes-btn" id="notesBtn" type="button" aria-expanded="false" aria-controls="notesPanel" hidden>Notes <span id="notesCount">0</span></button>
   <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
 </header>
+
+<button class="btn btn-p sel-btn" id="selBtn" type="button" hidden>Add note</button>
+<aside class="notes-panel" id="notesPanel" aria-label="Notes" aria-hidden="true">
+  <div class="np-top-bar">
+    <div class="np-head"><p class="lbl">Notes</p><button class="btn btn-s" id="npClose" type="button">Close</button></div>
+    <p class="muted small">Select text in the lesson and press “Add note”, or add one here.</p>
+    <div class="row"><button class="btn btn-p" id="npAdd" type="button">Add note</button><button class="btn btn-s" id="npCopy" type="button">Copy these notes</button></div>
+    <p class="small np-msg" id="npMsg" role="status" aria-live="polite"></p>
+    <input class="np-search" id="npSearch" type="search" placeholder="Search notes" aria-label="Search notes">
+    <div class="np-chips" role="group" aria-label="Filter by type"><button class="np-chip" type="button" data-tag="All" aria-pressed="true">All</button><button class="np-chip" type="button" data-tag="Confusing" aria-pressed="false">Confusing</button><button class="np-chip" type="button" data-tag="Question" aria-pressed="false">Question</button><button class="np-chip" type="button" data-tag="Idea" aria-pressed="false">Idea</button><button class="np-chip" type="button" data-tag="Bug" aria-pressed="false">Bug</button></div>
+    <div class="np-opts"><label><input type="checkbox" id="npAll"> All lessons</label><label><input type="checkbox" id="npHide" checked> Hide empty<span id="npEmptyN"></span></label></div>
+  </div>
+  <ol class="np-list" id="npList"></ol>
+</aside>
 
 <main id="main">
 
@@ -33,7 +48,7 @@
         <p class="eyebrow">Course · 30 lessons · 10 modules</p>
         <h1>Learn to read, edit and release font files.</h1>
         <p class="lede">You do not need to know anything about fonts to start. Each lesson explains one idea, lets you try it, then checks that it stuck.</p>
-        <p><a class="btn btn-p" href="#lesson-1" id="resumeBtn">Start Lesson 01</a></p>
+        <p><a class="btn btn-p" href="#lesson-0" id="resumeBtn">Get started</a></p>
       </div>
       <svg class="hero-art" viewBox="0 0 240 240" aria-hidden="true">
         <g stroke="#d4d4d4" stroke-width="1"><path d="M0 40H240M0 80H240M0 120H240M0 160H240M0 200H240M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240"/></g>
@@ -45,10 +60,11 @@
 
     <h2 class="sec-h"><span class="num">01</span> Your progress</h2>
     <div class="stages" id="stages"></div>
-    <p class="muted small" id="studyLine"></p>
 
     <h2 class="sec-h"><span class="num">02</span> Curriculum</h2>
+    <div id="startHere"></div>
     <div id="curriculum"></div>
+    <div id="parked"></div>
 
     <h2 class="sec-h"><span class="num">03</span> Backup</h2>
     <p class="muted">Your progress is saved in this browser only. Export a file to keep a copy or move to another device.</p>
@@ -63,12 +79,433 @@
 
 <!-- ============ LESSON 01 ============ -->
 <section id="view-lesson" class="view" hidden>
+  <div class="crumb" id="crumb" aria-live="polite"></div>
   <div class="wrap lesson-grid">
-    <article class="lesson" id="lessonBody">
-      <p class="eyebrow" id="lessonEyebrow"></p>
+    <div class="lesson" id="lessonBody">
+<article class="lsn" data-lesson="0" hidden>
+  <p class="eyebrow">Start here · Getting started</p>
+  <h1>What you need to get started</h1>
+  <p class="lede">Set this up once. By the end you will have one sheet of graph paper marked up like a font designer’s page, and every lesson uses it. No software and no jargon yet.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+  <div class="path">
+    <p class="lbl">The path</p>
+    <ol>
+      <li>What you need</li>
+      <li>Draw the sheet: one square page, 10 × 10</li>
+      <li>Baseline and origin: where letters sit, and where measuring starts</li>
+      <li>Height lines: four more lines</li>
+      <li>Check it: four quick questions</li>
+      <li>Recap</li>
+    </ol>
+    <p class="small muted">Every step follows the same pattern: words, a picture, then you draw it.</p>
+  </div>
+
+  <section id="a0s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> What you need</h2>
+    <div class="blk"><p class="lbl">You need</p><div class="bd"><ul class="plain">
+      <li><b>Graph paper</b> with clear squares. Any size works.</li>
+      <li><b>A pencil</b> and an eraser.</li>
+      <li><b>A ruler.</b></li>
+      <li><b>A red pen or pencil</b> (optional). We use red for one special line.</li>
+      <li><b>No software today.</b></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><ul class="plain">
+      <li>A font is a drawing described by numbers.</li>
+      <li>Drawing it by hand first shows you where the numbers come from.</li>
+    </ul></div></div>
+  </section>
+
+  <section id="a0s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Draw the sheet</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Em square</b><span>The square page one letter is drawn on. Lesson 01 explains the name.</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>One sheet of graph paper is one letter’s page. Every small square on it is one step you can count.</p></div></div>
+    <div class="blk"><p class="lbl">See it</p><div class="bd">
+      <figure class="sfig" data-sfig="sheet" data-stage="1" data-zones="1"><svg viewBox="0 0 520 300" role="img" aria-label="A blank square of graph paper, 10 squares across and 10 up"></svg><figcaption>This is what you are about to draw. The shaded box is where the label goes: just above the top-left corner, outside the big square.</figcaption></figure>
+    </div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Check your paper has room: at least 14 squares across and 12 squares up.</li>
+        <li>Leave <b>4 empty squares on the right</b> (labels go there) and <b>2 empty squares along the top</b> (the title goes there).</li>
+        <li>In the space that is left, count <b>10 squares across</b> and <b>10 squares up</b>. Put a small dot at each of the four corners.</li>
+        <li>Join the four dots with a thick pencil line. You now have one big square, 10 × 10.</li>
+        <li><b>Label:</b> write “em square” in the empty space just above the top-left corner, outside the big square.</li>
+        <li>Count once more: 10 across, 10 up.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label>
+    </div></div>
+  </section>
+
+  <section id="a0s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Baseline and origin</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Baseline</b><span>The line letters stand on, like the printed line in a notebook.</span></li>
+      <li><b>Origin</b><span>The starting dot for every measurement. It sits on the baseline, at the left edge of your sheet. Written (0, 0).</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The baseline is the notebook line. The origin is where you put your pencil down before you measure anything.</p></div></div>
+    <div class="blk"><p class="lbl">See it</p><div class="bd">
+      <figure class="sfig" data-sfig="sheet" data-stage="2" data-zones="1"><svg viewBox="0 0 520 300" role="img" aria-label="The sheet with a red baseline two squares above the bottom edge and a dot called origin at its left end"></svg><figcaption>The red line is the baseline. The ringed dot at its left end is the origin. Shaded boxes show where each label goes: “baseline” in the right margin, “origin” in the row just below the dot.</figcaption></figure>
+    </div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Every number in a font is measured from this one dot. Get comfortable finding it.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Count 2 squares up from the bottom edge, along the left side. Make a small mark.</li>
+        <li>Draw a red line from that mark straight across to the right edge. That is the baseline.</li>
+        <li><b>Label:</b> write “baseline” in the right margin, outside the sheet, level with the red line.</li>
+        <li>Put a dot on the left end of the red line, where it meets the left edge. Draw a small ring around the dot with your pencil.</li>
+        <li><b>Label:</b> write “origin” inside the sheet, in the row of squares just below the baseline, starting under the dot. Two squares is enough room.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label>
+    </div></div>
+  </section>
+
+  <section id="a0s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Height lines</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>x-height</b><span>Top of lowercase letters like o and x. 5 squares above the baseline.</span></li>
+      <li><b>Cap height</b><span>Top of capital letters like H. 7 squares above the baseline.</span></li>
+      <li><b>Ascender</b><span>Top of tall lowercase letters like d. 7½ squares above the baseline, halfway between two lines.</span></li>
+      <li><b>Descender</b><span>Bottom of letters like p, which hang below the baseline. 2 squares below it: the bottom edge of your sheet.</span></li>
+    </ul><p class="small muted">These are example numbers. Real fonts vary a little.</p></div></div>
+    <div class="blk"><p class="lbl">See it</p><div class="bd">
+      <figure class="sfig" data-sfig="sheet" data-stage="3" data-zones="1"><svg viewBox="0 0 520 300" role="img" aria-label="The sheet with the baseline, x-height, cap height, ascender and descender lines labelled"></svg><figcaption>Five lines in total: the baseline plus these four. Each label goes in its shaded box in the right margin, level with its line. Each line has its own grey.</figcaption></figure>
+    </div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>These five lines are the rails every letter is drawn against. In Lesson 01 each one gets a number.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Count 5 squares up from the baseline and draw a light line across the sheet. <b>Label:</b> “x-height” in the right margin, level with that line.</li>
+        <li>Count 7 squares up from the baseline and draw a light line. <b>Label:</b> “cap height” in the right margin.</li>
+        <li>Draw a light line halfway between the 7th and 8th square lines, 7½ above the baseline. <b>Label:</b> “ascender” in the right margin. It sits only half a square above “cap height”, so write it small. If the words touch, write “ascender” a little higher and join it to its line with a short slanted line.</li>
+        <li>The bottom edge of the sheet is 2 squares below the baseline, so it already is the descender line. <b>Label:</b> “descender” in the right margin, level with the bottom edge.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p4"> I drew this on paper</label>
+    </div></div>
+  </section>
+
+  <section id="a0s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it</h2>
+    <p>Answer from your own sheet. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="0" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+  </section>
+
+  <section id="a0s6" data-sec="6">
+    <h2 class="sec-h"><span class="num">06</span> Recap</h2>
+    <div class="blk"><p class="lbl">You now have</p><div class="bd"><ul class="plain">
+      <li>An <b>em square</b>: one letter’s page, 10 × 10 squares.</li>
+      <li>A <b>baseline</b> two squares above the bottom edge, and the <b>origin</b> where it meets the left edge.</li>
+      <li>Four height lines: x-height (5), cap height (7), ascender (7½) and descender (2 below).</li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Next</p><div class="bd">
+      <p>Keep your sheet. Lesson 01 gives these things numbers.</p>
+      <p><a class="btn btn-p" href="#lesson-1">Go to Lesson 01</a></p>
+      <p class="small muted">Later, when you want the same idea on a screen: <a href="https://www.glyphrstudio.com/app" target="_blank" rel="noopener">Glyphr Studio ↗</a> is a free font editor that runs in your browser with no sign-up. You do not need it yet.</p>
+    </div></div>
+    <div class="blk"><p class="lbl">Your notes</p><div class="bd">
+      <textarea class="lnotes" data-notes="0" rows="4" aria-label="Notes for Getting started" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+      <p class="row"><button class="btn btn-p lcomplete" data-complete="0" type="button" aria-pressed="false">Mark this section complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
+    </div></div>
+  </section>
+</article>
+
+<article class="lsn" data-lesson="1" hidden>
+  <p class="eyebrow">Module 01 · Typographic architecture · Lesson 01</p>
+  <h1>Glyph anatomy and coordinate systems</h1>
+  <p class="lede">By the end you will be able to point at any spot on a letter and describe it with two numbers.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+  <div class="path">
+    <p class="lbl">The path · bring your sheet from Getting started</p>
+    <ol>
+      <li>Glyph: one drawn shape</li>
+      <li>Em square and UPM: the sheet as a grid you can count</li>
+      <li>Origin and coordinates: across, then up</li>
+      <li>The five lines, with numbers</li>
+      <li>Check it: a worked example, then you try</li>
+      <li>Recap</li>
+    </ol>
+    <p class="small muted">Every step follows the same pattern: words, a picture, then you draw it.</p>
+  </div>
+
+  <section id="a1s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Glyph</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Glyph</b><span>One drawn shape in a font. Usually a letter, but also a digit, a comma or a symbol.</span><span class="why">Name: from the Greek <i>glyphē</i>, “carved work” (Merriam-Webster).</span></li>
+      <li><b>Character</b><span>The idea of a letter, like “the letter A”. A glyph is one particular drawing of it.</span></li>
+      <li><b>Font</b><span>A collection of glyphs, plus numbers that say how to place them.</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The character is the idea of “a dog”. A glyph is one drawing of a dog. There can be many drawings of one idea, so a bold A and a thin A are two glyphs of one character.</p></div></div>
+    <div class="blk"><p class="lbl">See it</p><div class="bd">
+      <figure class="sfig" data-sfig="glyphs"><svg viewBox="0 0 520 300" role="img" aria-label="Three glyphs: H, o and n, standing on a red baseline"></svg><figcaption>Three glyphs: H, o and n. Each is one drawn shape.</figcaption></figure>
+    </div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>To describe a glyph with numbers, every spot on it is described the same way: how far across (x) and how far up (y). The next steps build that.</p></div></div>
+  </section>
+
+  <section id="a1s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Em square and UPM</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Em square</b><span>The square page each glyph is drawn on. It is your sheet from Getting started.</span><span class="why">Name: “em” comes from the em quad, the square block of metal type. Some older texts say it was the width of a capital M (Wikipedia).</span></li>
+      <li><b>Unit (step)</b><span>The smallest move you can make on the grid. It is not a pixel and not a millimetre.</span></li>
+      <li><b>UPM</b><span>“Units per em”: how many units the em square is cut into, across and up. Common values are 1,000 and 2,048. Your paper sheet is a pretend UPM of 10. A real font with UPM 1,000 has 1,000 steps across and 1,000 up, so each of your 10 squares stands for 100 of them.</span></li>
+      <li><b>Size</b><span>One em equals the type size you choose. At 16 pt, one em is 16 pt. So the em square has no fixed pixel size. UPM only counts steps inside it.</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A ruler. The same length can be marked in inches or in millimetres. A spot 1 inch along reads 1 on one ruler and 25.4 on the other. Same spot, finer ticks, bigger number. UPM is how many ticks the em square’s ruler has. Your graph paper is the physical sheet you draw on.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>UPM is the ruler every number in a font is measured with.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>On your sheet, put a dot 3 squares across from the left edge and 5 squares up from the baseline.</li>
+        <li>Imagine every square cut in half, so the sheet is 20 squares across. Just to the right of the dot, write where it would be: how many across, how many up.</li>
+        <li>Then check yourself below.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label>
+    </div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd">
+      <figure class="stepper" data-stepper="grid"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="The same dot on a 10-square grid and a 20-square grid"></svg></div><div class="anim-ctl"><button class="btn btn-s st-back" type="button">Back</button><button class="btn btn-p st-next" type="button">Show the dot</button><span class="anim-cap" aria-live="polite"></span></div><figcaption>10 squares across is a tiny pretend UPM. Real fonts do the same thing with 1,000 or 2,048. Nothing plays by itself, and everything you reveal stays on screen.</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section id="a1s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Origin and coordinates</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Origin</b><span>The point (0, 0): where the baseline meets the left edge of your sheet. It is the ringed dot you drew in Getting started.</span></li>
+      <li><b>x</b><span>How far across, to the right of the origin.</span></li>
+      <li><b>y</b><span>How far up from the baseline. Below the baseline it is negative (−).</span></li>
+      <li><b>(x, y)</b><span>A coordinate pair. Read it as “across, then up”.</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A treasure map: start at the X, walk across, then climb up.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Every point on every letter is described this way. A glyph outline is a list of (x, y) pairs.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Put your pencil on the origin.</li>
+        <li>Plot three dots, always across first, then up (or down for a minus): (3, 5), (6, 2) and (2,&nbsp;−1). Count in squares.</li>
+        <li>Write each pair in small writing just to the right of its dot.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label>
+    </div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd">
+      <p>Now estimate it on screen. Pick a dot, then click where you think it belongs. The click snaps to the nearest corner of a square.</p>
+      <figure class="plot" data-plot="1"><div class="anim-stage"><svg viewBox="0 0 440 300" tabindex="0" role="application" aria-label="Sheet for plotting. Click a corner of a square to place the selected dot. Arrow keys move the selected dot one step."></svg></div><ol class="plot-rows"></ol><div class="anim-ctl"><button class="btn btn-s plot-reset" type="button">Reset</button><span class="plot-msg" role="status" aria-live="polite"></span></div><figcaption>Always across first, then up. Below the baseline, “up” is a minus. “Show answer” draws the path and it stays.</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section id="a1s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> The five lines, with numbers</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Baseline</b><span>Where letters sit. y = 0.</span></li>
+      <li><b>x-height</b><span>Top of lowercase letters like o and x. Example: y = 500.</span></li>
+      <li><b>Cap height</b><span>Top of capitals like H. Example: y = 700.</span></li>
+      <li><b>Ascender</b><span>Top of tall lowercase letters like d. Example: y = 750.</span></li>
+      <li><b>Descender</b><span>Bottom of letters like p. Example: y = −200.</span></li>
+    </ul><p class="small muted">Five lines, and all five matter. The numbers are examples on a 1,000 grid. Real fonts differ a little.</p></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A lined notebook page. Most letters fit between two lines. Tall letters poke up above, and hanging letters drop below. On your 10-square sheet, one square is 100 units, so 5 squares up is 500.</p></div></div>
+    <div class="blk"><p class="lbl">See it</p><div class="bd">
+      <figure class="sfig" data-sfig="sheet" data-stage="3" data-units="1" data-glyph="1"><svg viewBox="0 0 520 300" role="img" aria-label="The sheet with the five lines labelled with their y numbers and the letter H standing on the baseline"></svg><figcaption>The H stands on the baseline and reaches the cap height line.</figcaption></figure>
+    </div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Designers draw letters against these lines so a row of text looks even.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>In the right margin, right after each label, write its number: ascender 750, cap height 700, x-height 500, baseline 0 and descender −200.</li>
+        <li>Check that each number matches the squares you counted in Getting started (one square = 100).</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p4"> I drew this on paper</label>
+    </div></div>
+  </section>
+
+  <section id="a1s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it</h2>
+    <div class="blk"><p class="lbl">Worked example</p><div class="bd">
+      <p>Where is the point <code>(250, 700)</code> on a 1,000 grid with 10 squares across?</p>
+      <figure class="sfig" data-sfig="sheet" data-stage="3" data-units="1" data-point="250,700"><svg viewBox="0 0 520 300" role="img" aria-label="The point (250, 700) on the sheet, 2.5 squares across and 7 squares up"></svg><figcaption>The picture first: the red dot.</figcaption></figure>
+      <ul class="plain">
+        <li><b>Across:</b> x = 250. One square is 100 units, so 250 ÷ 100 = 2.5 squares from the left edge.</li>
+        <li><b>Up:</b> y = 700. 700 ÷ 100 = 7 squares above the baseline.</li>
+        <li><b>The big picture:</b> 7 squares up is the cap height line. So the dot sits on the cap height line, a little in from the left edge.</li>
+      </ul>
+    </div></div>
+    <div class="blk draw"><p class="lbl">Try it</p><div class="bd">
+      <p>Now the point <code>(450, 500)</code>. How many squares across, and how many up? One square is 100 units.</p>
+      <div class="exf" data-ex="1">
+        <div class="fields">
+          <label class="field">Squares across<input class="ex-x" type="number" inputmode="decimal" step="any"></label>
+          <label class="field">Squares up<input class="ex-y" type="number" inputmode="decimal" step="any"></label>
+        </div>
+        <p class="row"><button class="btn btn-p ex-check" type="button">Check answer</button><span class="ex-msg" role="status" aria-live="polite"></span></p>
+      </div>
+    </div></div>
+    <p>Then six short questions. Two are marked <b>Skip ahead</b>: they go one step past what you have drawn, so they are optional stretch. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="1" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+  </section>
+
+  <section id="a1s6" data-sec="6">
+    <h2 class="sec-h"><span class="num">06</span> Recap</h2>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain">
+      <li>A <b>glyph</b> is one drawn shape. A <b>character</b> is the idea behind it.</li>
+      <li>The <b>em square</b> is the page, and <b>UPM</b> is how many steps across it. A finer grid means bigger numbers, not a different shape.</li>
+      <li>The <b>origin</b> is (0, 0). <b>x</b> goes across, <b>y</b> goes up, and below the baseline y is negative.</li>
+      <li>Five lines: baseline 0, x-height 500, cap height 700, ascender 750 and descender −200, as examples.</li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Next</p><div class="bd">
+      <p>Lesson 02 picks up ink bounds, advance and side bearings. Lesson 03 will cover the letter template, overshoot and the pixel formula.</p>
+      <p><a class="btn btn-p" href="#lesson-2">Go to Lesson 02</a></p>
+      <p class="small muted">The original, longer draft of this lesson is kept intact: <a href="#lesson-o">Original draft ↗</a></p>
+    </div></div>
+    <div class="blk"><p class="lbl">Your notes</p><div class="bd">
+      <textarea class="lnotes" data-notes="1" rows="4" aria-label="Notes for Lesson 01" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+      <p class="row"><button class="btn btn-p lcomplete" data-complete="1" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
+    </div></div>
+  </section>
+</article>
+
+<article class="lsn" data-lesson="2" hidden>
+  <p class="eyebrow">Module 01 · Typographic architecture · Lesson 02</p>
+  <h1>Ink bounds, advance and side bearings</h1>
+  <p class="lede">By the end you will be able to describe the space around any glyph with three numbers.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+  <div class="path">
+    <p class="lbl">The path · bring your sheet from Getting started</p>
+    <ol>
+      <li>Ink bounds: the tight box around the drawn shape</li>
+      <li>Advance: how far the cursor jumps</li>
+      <li>Side bearings: the empty space either side of the ink</li>
+      <li>Check it: a worked example, then you try</li>
+      <li>Recap</li>
+    </ol>
+    <p class="small muted">Every step follows the same pattern: words, then you draw it, then a picture to check against.</p>
+  </div>
+
+  <section id="a2s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Ink bounds</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Ink</b><span>The shaded part of the letter: the part that would print.</span></li>
+      <li><b>Ink bounds</b><span>The smallest rectangle that touches the ink on all four sides. In the picture, the dashed box.</span></li>
+      <li><b>xMin, xMax, yMin, yMax</b><span>The four edges of that rectangle, as numbers: left (xMin), right (xMax), bottom (yMin) and top (yMax).</span></li>
+    </ul>
+    <figure class="sfig sfig-s" data-sfig="hsheet" data-parts="inkfill"><svg viewBox="0 0 440 300" role="img" aria-label="A blocky H with the letter shaded as ink and a dashed box tight around it as the ink bounds"></svg><figcaption>Shaded = ink. Dashed box = ink bounds.</figcaption></figure>
+    </div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A paper H lying on a table. Slide a ruler in from the left until it touches the paper. Do the same from the right, from the top and from the bottom. The rectangle the four rulers make is the ink bounds.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Ink bounds say where the shape really is, whatever page it sits on. The rest of this lesson is about the empty space around it.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Find the red baseline on your sheet. Count squares from the left edge: the left edge is 0, the first line to its right is 1, then 2, and so on.</li>
+        <li><b>Left stem:</b> put your pencil on the baseline at 1 square in. Draw a line straight up for 7 squares. Do the same at 2 squares in. Join the two tops. Shade the narrow column between them.</li>
+        <li><b>Right stem:</b> the same, but at 5 squares in and 6 squares in. Also 7 squares high. Shade it.</li>
+        <li><b>Crossbar:</b> between the stems, draw a bar from 3 squares up to 4 squares up. It runs from the right side of the left stem (2) to the left side of the right stem (5). Shade it. You now have an H.</li>
+        <li><b>Dashed box:</b> with a thin dashed line, draw a rectangle just around the H. Left side at 1 square in. Right side at 6 squares in. Bottom on the baseline. Top at 7 squares up. Each side touches the H.</li>
+        <li><b>Label:</b> in the row just below the baseline, write 100 under the box’s left side and 600 under its right side. In the right margin, write 0 level with the baseline and 700 level with the top of the box. (One square is 100.)</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label>
+    </div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd">
+      <figure class="sfig" data-sfig="hsheet" data-parts="ink"><svg viewBox="0 0 440 300" role="img" aria-label="A blocky H on the sheet with a dashed box tight around it. xMin 100 and xMax 600 across the bottom, yMin 0 and yMax 700 up the right side"></svg><figcaption>The dashed box is the ink bounds: xMin 100, xMax 600, yMin 0, yMax 700. One square is 100 units.</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section id="a2s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Advance</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Advance</b><span>How far to jump right after this glyph: the distance from this glyph’s origin to the next glyph’s origin. Also called advance width.</span></li>
+      <li><b>Next origin</b><span>Where the next glyph starts. It is this origin plus the advance.</span></li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A typewriter carriage. After each key the carriage jumps one notch to the right. On most typewriters every key jumps the same distance. In a font, each glyph has its own jump.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A line of text is a chain of jumps. Each glyph starts where the last jump ended.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Your first origin is the ringed dot where the baseline meets the left edge.</li>
+        <li>Count 7 squares across from it, along the baseline. Put a second dot there and ring it. This is the next origin.</li>
+        <li>In the bottom row of squares, draw an arrow from the first origin to the second. <b>Label:</b> write “advance 700” on that row, above the arrow.</li>
+        <li>Check that the whole H sits between the two origins.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label>
+    </div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd">
+      <figure class="stepper" data-stepper="chain"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="Three glyphs in a row, each starting where the previous advance ended"></svg></div><div class="anim-ctl"><button class="btn btn-s st-back" type="button">Back</button><button class="btn btn-p st-next" type="button">Add the next glyph</button><span class="anim-cap" aria-live="polite"></span></div><figcaption>Each new origin is the old origin plus the advance. Different glyphs have different advances, and everything you add stays on screen.</figcaption></figure>
+      <figure class="sfig" data-sfig="hsheet" data-parts="adv"><svg viewBox="0 0 440 300" role="img" aria-label="The blocky H with an arrow in the bottom row from the first origin to the next origin, labelled advance 700"></svg><figcaption>On your sheet: the arrow is the advance, 700 units. The second ringed dot is the next origin.</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section id="a2s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Side bearings</h2>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms">
+      <li><b>Left side bearing (LSB)</b><span>The empty space from the origin to the left edge of the ink. When the origin is at 0, it equals xMin.</span></li>
+      <li><b>Right side bearing (RSB)</b><span>The empty space from the right edge of the ink to the next origin. It equals the advance minus xMax.</span></li>
+      <li><b>Spacing</b><span>Choosing the empty space on each side of every glyph. It is different from kerning, which adjusts the gap between one particular pair.</span></li>
+    </ul><p class="small muted">The three parts always add up: LSB + ink width + RSB = advance. Ink width is xMax minus xMin. In a real TrueType font the stored LSB is not always equal to xMin, and the right side bearing is not stored at all: it is worked out from the advance (OpenType hmtx table). We use the simple version.</p></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A letter cast in metal. The face is stamped on a small block, and the blank metal around it is the “shoulder”. The blank metal on each side is the side bearing. Blocks cannot overlap, so the blank metal sets the gap between letters.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>“In the amount of side-bearing lies the artistry in fitting type.” Joseph Blumenthal, <i>The Fitting of Type</i>, quoted in Google Fonts Knowledge. Spacing is where a font gets its rhythm.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd">
+      <ol class="do">
+        <li>Shade the empty strip to the left of the H, from the first origin to the left stem. It is 1 square wide.</li>
+        <li>Shade the empty strip to the right of the H, from the right stem to the second origin. Also 1 square wide.</li>
+        <li><b>Label:</b> in the empty row above the H, write “LSB 100” above the left strip and “RSB 100” above the right strip.</li>
+        <li>Add up the three parts: LSB 100 + ink 500 + RSB 100 = advance 700.</li>
+      </ol>
+      <label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label>
+    </div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd">
+      <figure class="sfig" data-sfig="hsheet" data-parts="bear"><svg viewBox="0 0 440 300" role="img" aria-label="The blocky H with a shaded strip either side labelled LSB 100 and RSB 100, and the sum 100 plus 500 plus 100 equals 700"></svg><figcaption>The purple strips are the side bearings. In metal type, the blank metal around the letter did this job.</figcaption></figure>
+      <p class="small muted">Metal type could also overhang its block. The overhang was called a kern, which is where the word “kerning” comes from.</p>
+    </div></div>
+  </section>
+
+  <section id="a2s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Check it</h2>
+    <div class="blk"><p class="lbl">Worked example</p><div class="bd">
+      <p>A glyph has an advance of <code>740</code>. Its ink runs from x = <code>80</code> to x = <code>660</code>. Find its side bearings.</p>
+      <figure class="sfig" data-sfig="bar" data-adv="740" data-l="80" data-i="580" data-r="80"><svg viewBox="0 0 520 190" role="img" aria-label="A strip 740 units long: 80 of left side bearing, 580 of ink, 80 of right side bearing"></svg><figcaption>The picture first: three parts that add up to the advance.</figcaption></figure>
+      <ul class="plain">
+        <li><b>LSB:</b> the ink starts at x = 80, so LSB = 80.</li>
+        <li><b>Ink width:</b> 660 − 80 = 580.</li>
+        <li><b>RSB:</b> advance − xMax = 740 − 660 = 80.</li>
+        <li><b>Check:</b> 80 + 580 + 80 = 740. It matches the advance.</li>
+      </ul>
+    </div></div>
+    <div class="blk draw"><p class="lbl">Try it</p><div class="bd">
+      <p>A glyph has an advance of <code>600</code>. Its ink runs from x = <code>50</code> to x = <code>520</code>. What are its two side bearings?</p>
+      <div class="exf" data-ex="2">
+        <div class="fields">
+          <label class="field">Left side bearing<input class="ex-x" type="number" inputmode="decimal" step="any"></label>
+          <label class="field">Right side bearing<input class="ex-y" type="number" inputmode="decimal" step="any"></label>
+        </div>
+        <p class="row"><button class="btn btn-p ex-check" type="button">Check answer</button><span class="ex-msg" role="status" aria-live="polite"></span></p>
+      </div>
+    </div></div>
+    <p>Then six short questions. Two are marked <b>Skip ahead</b>: they reach one step past this lesson, so they are optional stretch. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="2" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+  </section>
+
+  <section id="a2s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Recap</h2>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain">
+      <li><b>Ink bounds</b> are the tight box around the drawn shape: xMin, xMax, yMin and yMax.</li>
+      <li><b>Advance</b> is the jump from one origin to the next. Next origin = this origin + advance.</li>
+      <li><b>Side bearings</b> are the empty space either side of the ink. LSB = xMin and RSB = advance − xMax.</li>
+      <li>The three parts add up: LSB + ink width + RSB = advance.</li>
+    </ul></div></div>
+    <div class="blk"><p class="lbl">Next</p><div class="bd">
+      <p>Lesson 03 covers the letter template, overshoot and the pixel formula. It is not built yet.</p>
+      <p class="small muted">Adapted in part from <a href="https://fonts.google.com/knowledge" target="_blank" rel="noopener">Google Fonts Knowledge ↗</a>, licensed CC BY-SA 4.0. Overlap with the first draft’s ink bounds section is kept in the <a href="#lesson-o">Original draft ↗</a>.</p>
+    </div></div>
+    <div class="blk"><p class="lbl">Your notes</p><div class="bd">
+      <textarea class="lnotes" data-notes="2" rows="4" aria-label="Notes for Lesson 02" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+      <p class="row"><button class="btn btn-p lcomplete" data-complete="2" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
+    </div></div>
+  </section>
+</article>
+
+<article class="lsn" data-lesson="o" hidden>
+      <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
+      <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
       <h1>Glyph anatomy and coordinate systems</h1>
       <p class="lede">By the end you will be able to point at any spot on a letter and give it a pair of numbers, and turn those numbers into a position on screen.</p>
-      <div class="meta"><span id="metaStages"></span></div>
+      <div class="meta"><span class="meta-stages"></span></div>
 
       <!-- 01 -->
       <section id="s1" data-sec="1">
@@ -213,11 +650,13 @@
             <p>Watch how a point on the font grid lands on screen. Then try it yourself.</p>
             <figure class="anim" data-anim="pixel"><div class="anim-stage"><svg viewBox="0 0 520 300" role="img" aria-label="A font point turned into screen pixels"></svg></div><div class="anim-ctl"><button class="btn btn-s play" type="button" aria-pressed="false">Play</button><input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through: A font point turned into screen pixels"><span class="anim-cap" aria-live="off"></span></div><figcaption>Multiply by size, divide by UPM. For y, subtract from the baseline.</figcaption></figure>
             <p>Work out where the point <code>(75, 700)</code> lands on screen. The font has 1,000 UPM, is shown at 32 px, and the baseline sits 50 px from the top. Give both answers to two decimal places.</p>
+            <div class="exf" data-ex="o">
             <div class="fields">
-              <label class="field">x (px)<input type="number" id="exX" inputmode="decimal" step="any"></label>
-              <label class="field">y (px)<input type="number" id="exY" inputmode="decimal" step="any"></label>
+              <label class="field">x (px)<input class="ex-x" type="number" inputmode="decimal" step="any"></label>
+              <label class="field">y (px)<input class="ex-y" type="number" inputmode="decimal" step="any"></label>
             </div>
-            <p class="row"><button class="btn btn-p" type="button" id="exCheck">Check answer</button><span id="exMsg" role="status" aria-live="polite"></span></p>
+            <p class="row"><button class="btn btn-p ex-check" type="button">Check answer</button><span class="ex-msg" role="status" aria-live="polite"></span></p>
+            </div>
             <details><summary>Show the working</summary>
               <p><code>x = 75 × 32 ÷ 1000 = 2.40</code></p>
               <p><code>y = 50 − 700 × 32 ÷ 1000 = 50 − 22.40 = 27.60</code></p>
@@ -258,18 +697,17 @@
       <section id="s6" data-sec="6">
         <h2 class="sec-h"><span class="num">06</span> Quiz</h2>
         <p>Five questions. Your answers are saved as you type; they are graded only when you press Submit.</p>
-        <form id="quiz" novalidate>
-          <ol class="qs" id="qs"></ol>
-          <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s" type="button" id="quizReset">Clear answers</button><span id="quizMsg" role="status" aria-live="polite"></span></p>
+        <form class="quizf" data-quiz="o" novalidate>
+          <ol class="qs"></ol>
+          <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
         </form>
       </section>
 
       <!-- 07 -->
       <section id="s7" data-sec="7">
         <h2 class="sec-h"><span class="num">07</span> Your notes</h2>
-        <label class="sr" for="notes">Notes for this lesson</label>
-        <textarea id="notes" rows="6" placeholder="Write anything you want to remember. It saves as you type."></textarea>
-        <p class="row"><button class="btn btn-p" type="button" id="completeBtn" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
+        <textarea class="lnotes" data-notes="o" aria-label="Notes for this lesson" rows="6" placeholder="Write anything you want to remember. It saves as you type."></textarea>
+        <p class="row"><button class="btn btn-p lcomplete" data-complete="o" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p>
       </section>
 
       <section class="related" aria-label="Related lessons">
@@ -277,13 +715,29 @@
         <p><a href="#reference">Reference: concept map, diagrams and visual review</a><br><a href="#lesson-1">01 Glyph anatomy and coordinate systems</a> · 02 Bézier geometry and contours <em class="muted">(not yet available)</em> · 03 Spacing, metrics and optical correction <em class="muted">(not yet available)</em></p>
       </section>
     </article>
+    </div>
 
-    <aside class="outline" aria-label="On this page">
-      <p class="lbl">On this page</p>
-      <ol id="outline"></ol>
-      <div class="mini" id="miniProgress"></div>
+    <aside class="side-right" aria-label="Notes, page outline and reference sheet">
+      <nav class="outline" aria-label="On this page">
+        <p class="lbl">On this page</p>
+        <ol id="outline"></ol>
+        <div class="mini" id="miniProgress"></div>
+      </nav>
+      <div class="side-sheet" id="sideSheet" hidden>
+        <p class="lbl">Your sheet</p>
+        <button type="button" class="side-fig" id="sideFig" aria-label="Enlarge the reference sheet"><svg viewBox="0 0 372 290" role="img" aria-label="Reference sheet with the baseline, origin and four height lines"></svg></button>
+        <p class="small muted">Click to enlarge</p>
+        <p class="small"><button type="button" class="linkbtn" id="knownLink">What you know so far →</button></p>
+      </div>
     </aside>
   </div>
+  <button type="button" class="pill" id="sheetPill" hidden>Your sheet</button>
+  <dialog class="sheet-dlg" id="sheetDlg" aria-label="Reference sheet">
+    <div class="dlg-head"><b>Your sheet</b><button class="btn btn-s" id="dlgClose" type="button">Close</button></div>
+    <div class="dlg-fig"><svg viewBox="0 0 440 300" role="img" aria-label="Reference sheet"></svg></div>
+    <p class="lbl">What you know so far</p>
+    <ul class="known" id="knownDlg"></ul>
+  </dialog>
 </section>
 
 <!-- ============ REFERENCE ============ -->

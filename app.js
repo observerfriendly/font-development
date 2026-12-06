@@ -8,7 +8,7 @@
     'Text rendering', 'Web typography infrastructure', 'Creative engineering'
   ];
   var LESSONS = [
-    'Glyph anatomy and coordinate systems', 'Bézier geometry and contours', 'Spacing, metrics and optical correction',
+    'Glyph anatomy and coordinate systems', 'Ink bounds, advance and side bearings', 'Overshoot, the letter template and pixels',
     'TTF, OTF and WOFF2', 'OpenType table architecture', 'Inspecting fonts with TTX',
     'Characters, codepoints and glyph IDs', 'Character mapping and script coverage', 'Multiscript typography',
     'Engineering environment', 'Reading and modifying metadata', 'Automated font inspection',
@@ -32,8 +32,46 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true };
+  var AVAILABLE = { 1: true, 2: true };
+  /* topics that used to sit at 02 and 03, kept here until you choose where they go */
+  var WAITING = ['Bézier geometry and contours', 'Spacing, metrics and optical correction'];
   var SECTIONS = ['Glyph position and metrics', 'Ink bounds and advance', 'The letter template', 'Plot a point', 'Character to glyph', 'Quiz', 'Your notes'];
+  /* Lesson keys: '0' = Getting started, '1' = rebuilt Lesson 01, 'o' = original draft of Lesson 01 (kept intact) */
+  var LSN = {
+    '0': { label: 'Get started', short: 'Start', title: 'What you need to get started', crumb: 'Start here', sections: ['What you need', 'Draw the sheet', 'Baseline and origin', 'Height lines', 'Check it', 'Recap'], readMin: 4, paper: ['p2', 'p3', 'p4'], exReq: false, rowIcon: 'grid', icons: ['book', 'grid', 'crosshair', 'pen', 'check', 'note'] },
+    '2': { label: 'Lesson 02', short: 'L02', title: 'Ink bounds, advance and side bearings', crumb: 'Module 01', sections: ['Ink bounds', 'Advance', 'Side bearings', 'Check it', 'Recap'], readMin: 3, paper: ['p1', 'p2', 'p3'], exReq: true, rowIcon: 'bounds', icons: ['bounds', 'crosshair', 'pen', 'check', 'note'] },
+    '1': { label: 'Lesson 01', short: 'L01', title: 'Glyph anatomy and coordinate systems', crumb: 'Module 01', sections: ['Glyph', 'Em square and UPM', 'Origin and coordinates', 'The five lines', 'Check it', 'Recap'], readMin: 4, paper: ['p2', 'p3', 'p4'], exReq: true, rowIcon: 'crosshair', icons: ['bounds', 'grid', 'crosshair', 'base', 'check', 'note'] },
+    '3': { label: 'Lesson 03', short: 'L03', title: LESSONS[2], crumb: 'Module 01', sections: ['Overshoot', 'The letter template', 'Pixels and grids', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: true, rowIcon: 'pen', icons: ['pen', 'grid', 'dot', 'hand', 'check', 'note'] },
+    '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['TrueType vs CFF', 'WOFF2 and compression', 'Choosing a format', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'note', icons: ['note', 'bounds', 'book', 'hand', 'check', 'note'] },
+    '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['Tables overview', 'Required tables', 'Reading table data', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'book', 'hand', 'check', 'note'] },
+    '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['What is TTX', 'Dumping a font', 'Reading the XML', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'pen', 'list', 'hand', 'check', 'note'] },
+    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check', 'note'] },
+    '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['The cmap table', 'Script coverage', 'Mapping strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['Writing systems', 'Complex scripts', 'Shaping requirements', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'grid', 'hand', 'check', 'note'] },
+    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 04', sections: ['Python setup', 'FontTools basics', 'Your first script', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'hand', 'check', 'note'] },
+    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
+    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
+    '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
+    '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GPOS', 'Pair positioning', 'Mark attachment', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'pen', 'list', 'hand', 'check', 'note'] },
+    '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 05', sections: ['Ligature basics', 'Feature code', 'Testing features', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'lever', 'check', 'hand', 'check', 'note'] },
+    '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 06', sections: ['Variation axes', 'Masters', 'Interpolation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 06', sections: ['fvar and gvar', 'Named instances', 'Stat table', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '18': { label: 'Lesson 18', short: 'L18', title: LESSONS[17], crumb: 'Module 06', sections: ['Responsive type', 'Animation axes', 'Kinetic typography', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'play', icons: ['play', 'arc', 'pen', 'hand', 'check', 'note'] },
+    '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 07', sections: ['UFO format', 'Designspace files', 'Source management', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'note', icons: ['note', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 07', sections: ['Fontmake basics', 'Build configs', 'Compilation pipeline', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'pen', 'check', 'hand', 'check', 'note'] },
+    '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 07', sections: ['Fontbakery', 'Quality checks', 'Validation workflow', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
+    '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 08', sections: ['What is HarfBuzz', 'Shaping pipeline', 'Script shaping', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'hand', icons: ['hand', 'lever', 'pen', 'hand', 'check', 'note'] },
+    '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 08', sections: ['Clusters', 'Advance widths', 'Glyph positioning', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'lsb', 'rsb', 'hand', 'check', 'note'] },
+    '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 08', sections: ['Rasterization', 'Hinting basics', 'Grid fitting', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'dot', 'hand', 'check', 'note'] },
+    '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 09', sections: ['Font compression', 'WOFF2 internals', 'Brotli encoding', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'bounds', icons: ['bounds', 'pen', 'list', 'hand', 'check', 'note'] },
+    '26': { label: 'Lesson 26', short: 'L26', title: LESSONS[25], crumb: 'Module 09', sections: ['Subsetting', 'Unicode range', 'Subset strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lsb', icons: ['lsb', 'dot', 'pen', 'hand', 'check', 'note'] },
+    '27': { label: 'Lesson 27', short: 'L27', title: LESSONS[26], crumb: 'Module 09', sections: ['Loading strategies', 'Font display', 'Performance metrics', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'flag', icons: ['flag', 'pen', 'check', 'hand', 'check', 'note'] },
+    '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 10', sections: ['Generative design', 'Parameter systems', 'Typography as code', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'play', icons: ['play', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '29': { label: 'Lesson 29', short: 'L29', title: LESSONS[28], crumb: 'Module 10', sections: ['Tool architecture', 'Inspection views', 'Building the UI', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '30': { label: 'Lesson 30', short: 'L30', title: LESSONS[29], crumb: 'Module 10', sections: ['Project brief', 'Architecture', 'Implementation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'grid', 'pen', 'hand', 'check', 'note'] },
+    'o': { label: 'Original draft', short: 'Draft', title: 'Original draft of Lesson 01', crumb: 'Original draft', sections: SECTIONS, readMin: 5, rowIcon: 'pen', icons: ['grid', 'bounds', 'pen', 'crosshair', 'play', 'check', 'note'] }
+  };
+  var LKEYS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', 'o'];
 
   function hueStyle(h) { return '--fg-c:oklch(0.4 0.14 ' + h + ');--bg-c:oklch(0.95 0.04 ' + h + ')'; }
   function modOf(n) { return Math.floor((n - 1) / 3); }
@@ -41,14 +79,28 @@
   /* ---------- Storage (autosave, safe when blocked) ---------- */
   var KEY = 'fd:v1';
   var memory = null;
+  function freshLesson() { return { read: [], paper: [], exOk: false, assessed: false, complete: false }; }
+  function freshQuiz() { return { answers: {}, results: null, attempts: 0 }; }
   function defaults() {
     return {
-      v: 1, minutes: 0,
-      lessons: { 1: { read: [], labTouched: false, exOk: false, assessed: false, complete: false } },
-      notes: { 1: '' }, scroll: { 1: 0 },
+      v: 2, last: '0',
+      lessons: (function () { var o = { 'o': { read: [], labTouched: false, exOk: false, assessed: false, complete: false } }; o['0'] = freshLesson(); for (var i = 1; i <= 30; i++) o[String(i)] = freshLesson(); return o; })(),
+      notes: (function () { var o = { 'o': '' }; o['0'] = ''; for (var i = 1; i <= 30; i++) o[String(i)] = ''; return o; })(),
+      scroll: (function () { var o = { 'o': 0 }; o['0'] = 0; for (var i = 1; i <= 30; i++) o[String(i)] = 0; return o; })(),
       lab: { letter: 'H', layers: { metrics: true, points: true, handles: false, ref: false }, size: 32, upm: 1000, x: 75, y: 700, base: 50 },
-      ex: { x: '', y: '' }, quiz: { answers: {}, results: null, attempts: 0 },
-      map: {}, review: { answers: {}, results: null, attempts: 0 }
+      exs: (function () { var o = { 'o': { x: '', y: '' } }; for (var i = 1; i <= 30; i++) o[String(i)] = { x: '', y: '' }; return o; })(),
+      quizzes: (function () { var o = { 'o': freshQuiz() }; o['0'] = freshQuiz(); for (var i = 1; i <= 30; i++) o[String(i)] = freshQuiz(); return o; })(),
+      map: {}, review: { answers: {}, results: null, attempts: 0 }, annot: []
+    };
+  }
+  /* v1 saves belonged to the original Lesson 01 draft: move them under key 'o' so nothing is lost */
+  function migrate(s) {
+    if (!s || s.v !== 1) return s;
+    return {
+      v: 2, lab: s.lab, map: s.map, review: s.review,
+      annot: (s.annot || []).map(function (a) { a.lesson = a.lesson || 'o'; return a; }),
+      lessons: { 'o': s.lessons && s.lessons[1] }, notes: { 'o': (s.notes && s.notes[1]) || '' },
+      scroll: { 'o': (s.scroll && s.scroll[1]) || 0 }, quizzes: { 'o': s.quiz }, exs: { 'o': s.ex }
     };
   }
   function load() {
@@ -57,7 +109,7 @@
     var base = defaults();
     if (!raw) return base;
     try {
-      var s = JSON.parse(raw);
+      var s = migrate(JSON.parse(raw));
       return merge(base, s);
     } catch (e) { return base; }
   }
@@ -85,45 +137,58 @@
     }, 250);
   }
 
+  window.addEventListener('pagehide', function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} } });
+
   /* ---------- Progress ---------- */
-  function stages(n) {
-    var L = S.lessons[n];
-    if (!L) return { read: false, practiced: false, assessed: false, complete: false };
-    return {
-      read: L.read.length >= 5,
-      practiced: !!(L.labTouched && L.exOk),
-      assessed: !!L.assessed,
-      complete: !!L.complete
-    };
+  function stages(k) {
+    var L = S.lessons[k], C = LSN[k];
+    if (!L || !C) return { read: false, practiced: false, assessed: false, complete: false };
+    var practiced = k === 'o' ? !!(L.labTouched && L.exOk) : (L.paper.length >= C.paper.length && (!C.exReq || !!L.exOk));
+    return { read: L.read.length >= C.readMin, practiced: practiced, assessed: !!L.assessed, complete: !!L.complete };
   }
   var STAGE_NAMES = ['Read', 'Practiced', 'Assessed', 'Complete'];
   var STAGE_KEYS = ['read', 'practiced', 'assessed', 'complete'];
 
   /* ---------- Dashboard ---------- */
+  function rowHtml(k, numLabel, title, href, on) {
+    var s = stages(k), got = STAGE_KEYS.filter(function (x) { return s[x]; }).length;
+    var strip = '<span class="strip" aria-hidden="true">' + STAGE_KEYS.map(function (x) { return '<s class="' + (s[x] ? 'on' : '') + '"></s>'; }).join('') + '</span>';
+    var last = ''; STAGE_KEYS.forEach(function (x, i) { if (s[x]) last = STAGE_NAMES[i]; });
+    var label = on ? (got ? last : 'Not started') : 'Not yet available';
+    var tag = on ? 'a href="' + href + '"' : 'div';
+    var ri = LSN[k] && LSN[k].rowIcon ? icon(LSN[k].rowIcon) : '';
+    return '<' + tag + ' class="lrow' + (on ? '' : ' off') + '"><span class="n">' + numLabel + '</span>' + ri + '<span class="t">' + title + '</span>' + strip + '<span class="status">' + label + '</span></' + (on ? 'a' : 'div') + '>';
+  }
+  function modHtml(h, iconPath, small, name, rows) {
+    return '<div class="mod" style="' + hueStyle(h) + '"><div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + iconPath + '"/></svg></i><span><small>' + small + '</small>' + name + '</span></div><div>' + rows + '</div></div>';
+  }
   function renderDashboard() {
-    var st = stages(1), counts = [0, 0, 0, 0];
-    STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; });
-    var desc = ['Finished reading every part', 'Lab used and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
+    var counts = [0, 0, 0, 0];
+    ['1', '2'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
+    var desc = ['Finished reading every step', 'Paper steps done and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
     document.getElementById('stages').innerHTML = STAGE_NAMES.map(function (n, i) {
       return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
     }).join('');
-    document.getElementById('studyLine').textContent = 'Study time so far: ' + Math.round(S.minutes) + ' min.';
-    var started = S.lessons[1].read.length > 0 || S.lessons[1].labTouched;
-    document.getElementById('resumeBtn').textContent = started ? 'Continue Lesson 01' : 'Start Lesson 01';
+    var key = S.last || '0', L = S.lessons[key];
+    var started = L.read.length > 0 || (L.paper && L.paper.length > 0);
+    var btn = document.getElementById('resumeBtn');
+    btn.href = '#lesson-' + key;
+    btn.textContent = key === '0' ? (started ? 'Continue getting started' : 'Get started') : (started ? 'Continue ' : 'Start ') + LSN[key].label;
 
+    document.getElementById('startHere').innerHTML = modHtml(HUES[0], ICONS[0], 'Start here', 'Getting started', rowHtml('0', '00', LSN['0'].title, '#lesson-0', true));
     var html = '';
     for (var m = 0; m < 10; m++) {
-      html += '<div class="mod" style="' + hueStyle(HUES[m]) + '"><div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[m] + '"/></svg></i><span><small>Module ' + String(m + 1).padStart(2, '0') + '</small>' + MODULES[m] + '</span></div><div>';
+      var rows = '';
       for (var j = 1; j <= 3; j++) {
-        var n = m * 3 + j, num = String(n).padStart(2, '0'), on = AVAILABLE[n];
-        var s = stages(n), strip = '<span class="strip" aria-hidden="true">' + STAGE_KEYS.map(function (k) { return '<s class="' + (s[k] ? 'on' : '') + '"></s>'; }).join('') + '</span>';
-        var label = on ? (STAGE_KEYS.filter(function (k) { return s[k]; }).length ? STAGE_NAMES[STAGE_KEYS.filter(function (k) { return s[k]; }).length - 1] : 'Not started') : 'Not yet available';
-        var tag = on ? 'a href="#lesson-' + n + '"' : 'div';
-        html += '<' + tag + ' class="lrow' + (on ? '' : ' off') + '"><span class="n">' + num + '</span><span class="t">' + LESSONS[n - 1] + '</span>' + strip + '<span class="status">' + label + '</span></' + (on ? 'a' : 'div') + '>';
+        var n = m * 3 + j;
+        rows += rowHtml(String(n), String(n).padStart(2, '0'), LESSONS[n - 1], '#lesson-' + n, !!AVAILABLE[n]);
       }
-      html += '</div></div>';
+      html += modHtml(HUES[m], ICONS[m], 'Module ' + String(m + 1).padStart(2, '0'), MODULES[m], rows);
     }
     document.getElementById('curriculum').innerHTML = html;
+    document.getElementById('parked').innerHTML = modHtml(HUES[9], ICONS[2], 'Kept intact', 'Original draft', rowHtml('o', 'D1', 'Lesson 01, first draft: ink bounds, letter template, pixel formula, video', '#lesson-o', true)) +
+      '<p class="muted small waiting">Waiting for a slot in the list: ' + WAITING.join(' · ') + '.</p>';
   }
 
   /* ---------- Letter geometry (1000-unit design space, y up) ---------- */
@@ -275,13 +340,13 @@
     Object.keys(ids).forEach(function (k) {
       var inp = document.getElementById(ids[k]);
       inp.value = S.lab[k];
-      inp.addEventListener('input', function () { S.lab[k] = inp.value === '' ? '' : inp.value; S.lessons[1].labTouched = true; updateMarker(); refreshPtTable(); save(); updateOutlineMini(); });
+      inp.addEventListener('input', function () { S.lab[k] = inp.value === '' ? '' : inp.value; S.lessons.o.labTouched = true; updateMarker(); refreshPtTable(); save(); updateOutlineMini(); });
     });
     document.querySelectorAll('[data-layer]').forEach(function (cb) {
-      cb.addEventListener('change', function () { S.lab.layers[cb.dataset.layer] = cb.checked; S.lessons[1].labTouched = true; applyLayers(); save(); updateOutlineMini(); });
+      cb.addEventListener('change', function () { S.lab.layers[cb.dataset.layer] = cb.checked; S.lessons.o.labTouched = true; applyLayers(); save(); updateOutlineMini(); });
     });
     document.querySelectorAll('[data-letter]').forEach(function (b) {
-      b.addEventListener('click', function () { S.lab.letter = b.dataset.letter; S.lessons[1].labTouched = true; drawLetter(); save(); updateOutlineMini(); });
+      b.addEventListener('click', function () { S.lab.letter = b.dataset.letter; S.lessons.o.labTouched = true; drawLetter(); save(); updateOutlineMini(); });
     });
     // arrow keys within the letter picker
     document.querySelector('.seg').addEventListener('keydown', function (e) {
@@ -294,131 +359,248 @@
     applyLayers(); drawLetter();
   }
 
-  /* ---------- Exercise ---------- */
-  function initExercise() {
-    var x = document.getElementById('exX'), y = document.getElementById('exY'), msg = document.getElementById('exMsg');
-    x.value = S.ex.x; y.value = S.ex.y;
-    function sv() { S.ex.x = x.value; S.ex.y = y.value; save(); }
-    x.addEventListener('input', sv); y.addEventListener('input', sv);
-    document.getElementById('exCheck').addEventListener('click', function () {
-      var ax = num(x.value), ay = num(y.value);
-      if (isNaN(ax) || isNaN(ay)) { msg.textContent = 'Enter both numbers first.'; return; }
-      var okx = Math.abs(ax - 2.4) <= 0.01, oky = Math.abs(ay - 27.6) <= 0.01;
-      if (okx && oky) { msg.textContent = 'Correct.'; S.lessons[1].exOk = true; }
-      else if (okx) msg.textContent = 'x is right. Check y: remember to subtract from the baseline.';
-      else if (oky) msg.textContent = 'y is right. Check x: multiply by size, then divide by UPM.';
-      else msg.textContent = 'Not yet. Try x = X × size ÷ UPM first.';
-      save(); updateOutlineMini();
-    });
-    if (S.lessons[1].exOk) msg.textContent = 'Correct.';
-  }
-
-  /* ---------- Quiz ---------- */
-  var QUIZ = [
-    { q: 'A font has 1,000 UPM and is shown at 30 px. A point has x = 500. How many pixels from the origin is it?', a: 15, why: '500 × 30 ÷ 1000 = 15 px.' },
-    { q: 'A font has 2,048 UPM and is shown at 32 px. How many font units fit in one pixel?', a: 64, why: '2048 ÷ 32 = 64 units per pixel.' },
-    { q: 'A glyph has an advance of 600 units in a 1,000 UPM font shown at 40 px. How many pixels does the cursor move?', a: 24, why: '600 × 40 ÷ 1000 = 24 px.' },
-    { q: 'A glyph has an advance of 500. Its ink ends at x = 470. What is the right side bearing?', a: 30, why: 'RSB = advance − ink right edge = 500 − 470 = 30.' },
-    { q: 'A shape’s ink runs from y = −190 up to y = 810. How tall is the ink, in font units?', a: 1000, why: 'Height = 810 − (−190) = 1000.' }
-  ];
-  function initQuiz() {
-    var ol = document.getElementById('qs'), form = document.getElementById('quiz'), msg = document.getElementById('quizMsg');
-    ol.innerHTML = '';
-    QUIZ.forEach(function (q, i) {
-      var li = document.createElement('li'); li.id = 'q' + i;
-      li.innerHTML = '<label for="qa' + i + '">' + q.q + '</label><div class="fields"><input id="qa' + i + '" type="number" inputmode="decimal" step="any" aria-describedby="qf' + i + '"></div><p class="fb" id="qf' + i + '"></p>';
-      ol.appendChild(li);
-      var inp = li.querySelector('input');
-      inp.value = S.quiz.answers[i] !== undefined ? S.quiz.answers[i] : '';
-      inp.addEventListener('input', function () { S.quiz.answers[i] = inp.value; save(); });
-    });
-    function paint() {
-      var r = S.quiz.results; if (!r) return;
-      QUIZ.forEach(function (q, i) {
-        var li = document.getElementById('q' + i), fb = document.getElementById('qf' + i);
-        li.className = r[i] ? 'ok' : 'bad';
-        fb.textContent = (r[i] ? 'Correct. ' : 'Not quite. ') + q.why;
+  /* ---------- Exercises ---------- */
+  var EX = {
+    'o': { ax: 2.4, ay: 27.6, hx: 'x is right. Check y: remember to subtract from the baseline.', hy: 'y is right. Check x: multiply by size, then divide by UPM.', hn: 'Not yet. Try x = X × size ÷ UPM first.' },
+    '2': { ax: 50, ay: 80, hx: 'Left is right. For the right side, subtract where the ink ends from the advance.', hy: 'Right is right. The left side bearing is simply where the ink starts.', hn: 'Not yet. Left = where the ink starts. Right = advance minus where the ink ends.' },
+    '1': { ax: 4.5, ay: 5, hx: 'Across is right. For up, divide y by 100.', hy: 'Up is right. For across, divide x by 100.', hn: 'Not yet. One square is 100 units, so divide each number by 100.' }
+  };
+  function initExercises() {
+    document.querySelectorAll('.exf').forEach(function (box) {
+      var k = box.dataset.ex, E = EX[k], x = box.querySelector('.ex-x'), y = box.querySelector('.ex-y'), msg = box.querySelector('.ex-msg');
+      x.value = S.exs[k].x; y.value = S.exs[k].y; msg.textContent = S.lessons[k].exOk ? 'Correct.' : '';
+      if (box.dataset.bound) return; box.dataset.bound = '1';
+      function sv() { S.exs[k].x = x.value; S.exs[k].y = y.value; save(); }
+      x.addEventListener('input', sv); y.addEventListener('input', sv);
+      box.querySelector('.ex-check').addEventListener('click', function () {
+        var ax = num(x.value), ay = num(y.value);
+        if (isNaN(ax) || isNaN(ay)) { msg.textContent = 'Enter both numbers first.'; return; }
+        var okx = Math.abs(ax - E.ax) <= 0.01, oky = Math.abs(ay - E.ay) <= 0.01;
+        if (okx && oky) { msg.textContent = 'Correct.'; S.lessons[k].exOk = true; }
+        else if (okx) msg.textContent = E.hx;
+        else if (oky) msg.textContent = E.hy;
+        else msg.textContent = E.hn;
+        save(); updateOutlineMini();
       });
-      var score = r.filter(Boolean).length;
-      msg.textContent = 'Score: ' + score + ' of ' + QUIZ.length + ' · attempt ' + S.quiz.attempts;
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var empty = QUIZ.some(function (q, i) { return S.quiz.answers[i] === undefined || S.quiz.answers[i] === ''; });
-      if (empty) { msg.textContent = 'Answer all five questions, then submit.'; return; }
-      S.quiz.results = QUIZ.map(function (q, i) { return Math.abs(num(S.quiz.answers[i]) - q.a) < 0.005; });
-      S.quiz.attempts++; S.lessons[1].assessed = true;
-      paint(); save(); updateOutlineMini();
     });
-    document.getElementById('quizReset').addEventListener('click', function () {
-      S.quiz.answers = {}; S.quiz.results = null; msg.textContent = '';
-      QUIZ.forEach(function (q, i) { document.getElementById('qa' + i).value = ''; document.getElementById('q' + i).className = ''; document.getElementById('qf' + i).textContent = ''; });
-      save();
-    });
-    paint();
   }
 
-  /* ---------- Notes + complete ---------- */
+  /* ---------- Quizzes ---------- */
+  var QUIZ_SETS = {
+    'o': [
+      { q: 'A font has 1,000 UPM and is shown at 30 px. A point has x = 500. How many pixels from the origin is it?', a: 15, why: '500 × 30 ÷ 1000 = 15 px.' },
+      { q: 'A font has 2,048 UPM and is shown at 32 px. How many font units fit in one pixel?', a: 64, why: '2048 ÷ 32 = 64 units per pixel.' },
+      { q: 'A glyph has an advance of 600 units in a 1,000 UPM font shown at 40 px. How many pixels does the cursor move?', a: 24, why: '600 × 40 ÷ 1000 = 24 px.' },
+      { q: 'A glyph has an advance of 500. Its ink ends at x = 470. What is the right side bearing?', a: 30, why: 'RSB = advance − ink right edge = 500 − 470 = 30.' },
+      { q: 'A shape’s ink runs from y = −190 up to y = 810. How tall is the ink, in font units?', a: 1000, why: 'Height = 810 − (−190) = 1000.' }
+    ],
+    '0': [
+      { q: 'How many squares across is your sheet?', a: 10, why: 'The em square is 10 squares across and 10 up.' },
+      { q: 'How many squares is the baseline above the bottom edge of the sheet?', a: 2, why: 'You counted 2 squares up from the bottom edge.' },
+      { q: 'How many squares above the baseline is the x-height line?', a: 5, why: 'x-height is 5 squares above the baseline.' },
+      { q: 'How many squares above the baseline is the cap height line?', a: 7, why: 'Cap height is 7 squares above the baseline.' }
+    ],
+    '2': [
+      { q: 'A glyph’s ink spans x = 120 to x = 560. How wide is its ink box, in units?', a: 440, why: 'Ink width = xMax − xMin = 560 − 120 = 440.' },
+      { q: 'A glyph’s ink runs from y = 0 up to y = 700. How tall is its ink box?', a: 700, why: 'Ink height = yMax − yMin = 700 − 0 = 700.' },
+      { q: 'A glyph has an advance of 700 and its ink ends at x = 600. What is the right side bearing?', a: 100, why: 'RSB = advance − xMax = 700 − 600 = 100.' },
+      { q: 'A glyph has an advance of 500, a left side bearing of 40 and an ink width of 400. What is the right side bearing?', a: 60, why: 'The three parts add to the advance: 500 − 40 − 400 = 60.' },
+      { skip: 'Hint: the two gaps sit side by side. Add them.', q: 'Glyph A is followed by glyph B. A has a right side bearing of 60 and B has a left side bearing of 40. How many units of empty space sit between their ink?', a: 100, why: '60 + 40 = 100. Spacing is about getting gaps like this even.' },
+      { skip: 'Hint: units × size ÷ UPM.', q: 'A 1,000 UPM font is shown at 40 px. A glyph’s advance is 600 units. How many pixels does the cursor move?', a: 24, why: '600 × 40 ÷ 1000 = 24 px. The next lesson covers this.' }
+    ],
+    '1': [
+      { q: 'On a 1,000 UPM grid, a point has x = 250. What fraction of the way across the em square is it? Give a decimal.', a: 0.25, why: '250 ÷ 1000 = 0.25, a quarter of the way across.' },
+      { skip: 'Hint: the spot is a quarter of the way across, so take a quarter of 2,048.', q: 'The same spot on a 2,048 UPM grid has what x value?', a: 512, why: 'A quarter of 2,048 is 512. A finer grid needs bigger numbers for the same spot.' },
+      { q: 'A point is 3 squares above the baseline. One square is 100 units. What is y?', a: 300, why: '3 × 100 = 300.' },
+      { q: 'A point is 1 square below the baseline. One square is 100 units. What is y?', a: -100, why: 'Below the baseline y is negative: −1 × 100 = −100.' },
+      { q: 'The x-height is 500 and the cap height is 700. How many units taller is a capital than a lowercase x?', a: 200, why: '700 − 500 = 200 units.' },
+      { skip: 'Hint: half of 2,048.', q: 'A shape is exactly half the height of the em square. On a 2,048 UPM grid, how many units tall is it?', a: 1024, why: 'Half of 2,048 is 1,024.' }
+    ]
+  };
+  function paintQuiz(form) {
+    var k = form.dataset.quiz, Q = QUIZ_SETS[k], r = S.quizzes[k].results, msg = form.querySelector('.quiz-msg');
+    Q.forEach(function (q, i) {
+      var li = document.getElementById('q' + k + '_' + i), fb = document.getElementById('qf' + k + '_' + i);
+      if (!r) { li.className = ''; fb.textContent = ''; return; }
+      li.className = r[i] ? 'ok' : 'bad';
+      fb.textContent = (r[i] ? 'Correct. ' : 'Not quite. ') + q.why;
+    });
+    msg.textContent = r ? 'Score: ' + r.filter(Boolean).length + ' of ' + Q.length + ' · attempt ' + S.quizzes[k].attempts : '';
+  }
+  function initQuizzes() {
+    document.querySelectorAll('.quizf').forEach(function (form) {
+      var k = form.dataset.quiz, Q = QUIZ_SETS[k], ol = form.querySelector('.qs'), msg = form.querySelector('.quiz-msg');
+      ol.innerHTML = '';
+      if (S.quizzes[k].results && S.quizzes[k].results.length !== Q.length) { S.quizzes[k].results = null; S.lessons[k].assessed = false; }
+      Q.forEach(function (q, i) {
+        var li = document.createElement('li'); li.id = 'q' + k + '_' + i;
+        li.innerHTML = '<label for="qa' + k + '_' + i + '">' + (q.skip ? '<span class="skiptag">Skip ahead</span> ' : '') + q.q + '</label>' + (q.skip ? '<p class="hint">' + q.skip + '</p>' : '') + '<div class="fields"><input id="qa' + k + '_' + i + '" type="number" inputmode="decimal" step="any" aria-describedby="qf' + k + '_' + i + '"></div><p class="fb" id="qf' + k + '_' + i + '"></p>';
+        ol.appendChild(li);
+        var inp = li.querySelector('input'), a = S.quizzes[k].answers[i];
+        inp.value = a !== undefined ? a : '';
+        inp.addEventListener('input', function () { S.quizzes[k].answers[i] = inp.value; save(); });
+      });
+      paintQuiz(form);
+      if (form.dataset.bound) return; form.dataset.bound = '1';
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var A = S.quizzes[k].answers;
+        if (Q.some(function (q, i) { return A[i] === undefined || A[i] === ''; })) { msg.textContent = 'Answer all ' + Q.length + ' questions, then submit.'; return; }
+        S.quizzes[k].results = Q.map(function (q, i) { return Math.abs(num(A[i]) - q.a) < 0.005; });
+        S.quizzes[k].attempts++; S.lessons[k].assessed = true;
+        paintQuiz(form); save(); updateOutlineMini();
+      });
+      form.querySelector('.quiz-reset').addEventListener('click', function () {
+        S.quizzes[k].answers = {}; S.quizzes[k].results = null;
+        Q.forEach(function (q, i) { document.getElementById('qa' + k + '_' + i).value = ''; });
+        paintQuiz(form); save();
+      });
+    });
+  }
+
+  /* ---------- Notes, paper ticks, complete ---------- */
+  function paintComplete(b) {
+    var k = b.dataset.complete, c = S.lessons[k].complete, sec = k === '0';
+    b.setAttribute('aria-pressed', c);
+    b.textContent = c ? (sec ? 'Section complete. Undo' : 'Lesson complete. Undo') : (sec ? 'Mark this section complete' : 'Mark lesson complete');
+  }
   function initNotes() {
-    var t = document.getElementById('notes'); t.value = S.notes[1] || '';
-    t.addEventListener('input', function () { S.notes[1] = t.value; save(); });
-    var b = document.getElementById('completeBtn');
-    function paint() { var c = S.lessons[1].complete; b.setAttribute('aria-pressed', c); b.textContent = c ? 'Lesson complete. Undo' : 'Mark lesson complete'; }
-    b.addEventListener('click', function () { S.lessons[1].complete = !S.lessons[1].complete; paint(); save(); updateOutlineMini(); });
-    paint();
+    document.querySelectorAll('.lnotes').forEach(function (t) {
+      var k = t.dataset.notes; t.value = S.notes[k] || '';
+      if (t.dataset.bound) return; t.dataset.bound = '1';
+      t.addEventListener('input', function () { S.notes[k] = t.value; save(); });
+    });
+    document.querySelectorAll('.lcomplete').forEach(function (b) {
+      paintComplete(b);
+      if (b.dataset.bound) return; b.dataset.bound = '1';
+      b.addEventListener('click', function () { var k = b.dataset.complete; S.lessons[k].complete = !S.lessons[k].complete; paintComplete(b); save(); updateOutlineMini(); });
+    });
+  }
+  function initPaper() {
+    document.querySelectorAll('input.paper').forEach(function (cb) {
+      var k = cb.closest('article.lsn').dataset.lesson, p = cb.dataset.p;
+      cb.checked = S.lessons[k].paper.indexOf(p) >= 0;
+      if (cb.dataset.bound) return; cb.dataset.bound = '1';
+      cb.addEventListener('change', function () {
+        var arr = S.lessons[k].paper, i = arr.indexOf(p);
+        if (cb.checked && i < 0) arr.push(p); else if (!cb.checked && i >= 0) arr.splice(i, 1);
+        save(); updateOutlineMini();
+      });
+    });
   }
 
-  /* ---------- Outline, read tracking, scroll memory ---------- */
-  var observer = null, tick = null;
+  /* ---------- Outline, breadcrumb, read tracking, scroll memory ---------- */
+  var observer = null, curKey = '0';
+  function curArticle() { return document.querySelector('article.lsn[data-lesson="' + curKey + '"]'); }
   function buildOutline() {
-    var ol = document.getElementById('outline');
-    ol.innerHTML = SECTIONS.map(function (s, i) { return '<li><a href="#s' + (i + 1) + '" data-o="' + (i + 1) + '"><b>' + String(i + 1).padStart(2, '0') + '</b>' + s + '</a></li>'; }).join('');
-    ol.addEventListener('click', function (e) {
+    var C = LSN[curKey], ol = document.getElementById('outline');
+    ol.innerHTML = C.sections.map(function (s, i) { return '<li><a href="#" data-o="' + (i + 1) + '"><b>' + String(i + 1).padStart(2, '0') + '</b>' + s + '</a></li>'; }).join('');
+  }
+  function initOutlineEvents() {
+    var smooth = function () { return matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'; };
+    document.getElementById('outline').addEventListener('click', function (e) {
       var a = e.target.closest('a'); if (!a) return;
       e.preventDefault();
-      document.getElementById('s' + a.dataset.o).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      var t = curArticle().querySelector('[data-sec="' + a.dataset.o + '"]'); if (t) t.scrollIntoView({ behavior: smooth() });
     });
-    // in-article links (#s3, #s4 ...) scroll without changing the route
+    // in-article links (#s3, #s4 ...) in the original draft scroll without changing the route
     document.getElementById('lessonBody').addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#s"]'); if (!a) return;
       e.preventDefault();
-      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: smooth() });
     });
   }
   function setCurrent(n) {
+    curStepN = n; if (typeof updateSide === 'function') updateSide();
     document.querySelectorAll('#outline a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.o === String(n) ? 'true' : 'false'); });
+    var C = LSN[curKey], parts = ['<b>' + C.crumb + '</b>'];
+    if (curKey === '1' || curKey === '2') parts.push('<span>Lesson 0' + curKey + '</span>');
+    parts.push('<span class="cur">' + (curKey === 'o' ? 'Section ' : 'Step ') + n + ' of ' + C.sections.length + ' · ' + C.sections[n - 1] + '</span>');
+    document.getElementById('crumb').innerHTML = parts.join('<span class="sep">›</span>');
   }
   function updateOutlineMini() {
-    var st = stages(1);
+    var st = stages(curKey);
     document.getElementById('miniProgress').innerHTML = STAGE_KEYS.map(function (k, i) { return '<div class="' + (st[k] ? 'done' : '') + '"><span>' + STAGE_NAMES[i] + '</span><span>' + (st[k] ? 'Yes' : '–') + '</span></div>'; }).join('');
     var got = STAGE_NAMES.filter(function (n, i) { return st[STAGE_KEYS[i]]; });
-    document.getElementById('metaStages').textContent = 'Progress: ' + (got.length ? got.join(', ') : 'Not started') + ' · ' + got.length + ' of 4 stages';
+    var art = curArticle(), m = art && art.querySelector('.meta-stages');
+    updateSide();
+    if (m) m.textContent = 'Progress: ' + (got.length ? got.join(', ') : 'Not started') + ' · ' + got.length + ' of 4 stages';
+  }
+  var KNOWN = {
+    '2': [
+      ['Ink bounds', 'The smallest box around the drawn shape: xMin, xMax, yMin, yMax.', function (L) { return L.paper.indexOf('p1') >= 0; }],
+      ['Advance', 'The jump from one origin to the next. Next origin = this origin + advance.', function (L) { return L.paper.indexOf('p2') >= 0; }],
+      ['Side bearings', 'LSB + ink width + RSB = advance.', function (L) { return L.paper.indexOf('p3') >= 0; }],
+      ['Check it', 'LSB = xMin. RSB = advance \u2212 xMax.', function (L) { return !!L.exOk; }]
+    ],
+    '0': [
+      ['What you need', 'Graph paper, a pencil and a ruler.', function (L) { return L.read.indexOf(1) >= 0; }],
+      ['Draw the sheet', 'Em square: 10 squares across, 10 up.', function (L) { return L.paper.indexOf('p2') >= 0; }],
+      ['Baseline and origin', 'Baseline 2 squares up. Origin where it meets the left edge.', function (L) { return L.paper.indexOf('p3') >= 0; }],
+      ['Height lines', 'x-height 5, cap height 7, ascender 7½, descender 2 below.', function (L) { return L.paper.indexOf('p4') >= 0; }],
+      ['Check it', 'Four sheet questions answered.', function (L) { return !!L.assessed; }]
+    ],
+    '1': [
+      ['Glyph', 'A glyph is one drawn shape. A character is the idea.', function (L) { return L.read.indexOf(1) >= 0; }],
+      ['Em square and UPM', 'UPM counts the steps across the em square. Finer steps, bigger numbers.', function (L) { return L.paper.indexOf('p2') >= 0; }],
+      ['Origin and coordinates', 'Origin is (0, 0). x across, then y up.', function (L) { return L.paper.indexOf('p3') >= 0; }],
+      ['The five lines', 'Baseline 0, x-height 500, cap 700, ascender 750, descender −200.', function (L) { return L.paper.indexOf('p4') >= 0; }],
+      ['Check it', 'One square is 100 units, so divide by 100.', function (L) { return !!L.exOk; }]
+    ]
+  };
+  function knownHtml(k) {
+    var L = S.lessons[k];
+    return KNOWN[k].map(function (r, i) {
+      var d = r[2](L);
+      return '<li class="' + (d ? 'done' : '') + '"><b>' + (d ? '✓' : String(i + 1).padStart(2, '0')) + '</b><span>' + (d ? '<i>' + r[0] + '</i> ' + r[1] : r[0]) + '</span></li>';
+    }).join('');
+  }
+  var sideKey = null, curStepN = 1;
+  function partsFor() { return curStepN <= 1 ? 'ink' : (curStepN === 2 ? 'ink adv' : 'all'); }
+  function updateSide() {
+    var has = !!KNOWN[curKey], box = document.getElementById('sideSheet'), pill = document.getElementById('sheetPill');
+    box.hidden = !has; pill.hidden = !has;
+    if (!has) return;
+    var sk = curKey + (curKey === '2' ? partsFor() : ''); if (sideKey !== sk) { var ms = document.querySelector('#sideFig svg'); if (curKey === '2') { figH(ms, partsFor(), { fs: 15 }); ms.setAttribute('viewBox', '0 0 440 300'); } else { ms.setAttribute('viewBox', '0 0 372 290'); figMini(ms, curKey === '1'); } sideKey = sk; }
+    var h = knownHtml(curKey);
+    document.getElementById('knownDlg').innerHTML = h;
+  }
+  function initSide() {
+    var dlg = document.getElementById('sheetDlg');
+    function open() {
+      if (curKey === '2') figH(dlg.querySelector('.dlg-fig svg'), partsFor()); else figSheet(dlg.querySelector('.dlg-fig svg'), 3, { units: curKey === '1' });
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    document.getElementById('sideFig').addEventListener('click', open);
+    document.getElementById('knownLink').addEventListener('click', open);
+    document.getElementById('sheetPill').addEventListener('click', open);
+    document.getElementById('dlgClose').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
   }
   function startObserving() {
     stopObserving();
-    var secs = document.querySelectorAll('[data-sec]');
+    var art = curArticle(), C = LSN[curKey], N = C.sections.length, secs = art.querySelectorAll('[data-sec]');
     var vis = {};
     observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        var n = +en.target.dataset.sec;
+        var n = +en.target.dataset.sec, L = S.lessons[curKey];
         vis[n] = en.isIntersecting;
-        if (en.isIntersecting && S.lessons[1].read.indexOf(n) < 0 && n <= 5) {
-          S.lessons[1].read.push(n); save(); updateOutlineMini();
+        if (en.isIntersecting && L.read.indexOf(n) < 0 && n <= C.readMin) {
+          L.read.push(n); save(); updateOutlineMini();
         }
       });
       var cur = 1;
-      for (var n = 1; n <= 7; n++) if (vis[n]) { cur = n; break; }
+      for (var n = 1; n <= N; n++) if (vis[n]) { cur = n; break; }
       setCurrent(cur);
-    }, { rootMargin: '-80px 0px -45% 0px', threshold: 0 });
+    }, { rootMargin: '-110px 0px -45% 0px', threshold: 0 });
     secs.forEach(function (s) { observer.observe(s); });
-    tick = setInterval(function () { if (!document.hidden) { S.minutes += 0.25; save(); } }, 15000);
   }
-  function stopObserving() { if (observer) observer.disconnect(); observer = null; clearInterval(tick); }
+  function stopObserving() { if (observer) observer.disconnect(); observer = null; }
   var scrollT;
   window.addEventListener('scroll', function () {
     if (route() !== 'lesson') return;
     clearTimeout(scrollT);
-    scrollT = setTimeout(function () { S.scroll[1] = Math.round(window.scrollY); save(); }, 400);
+    scrollT = setTimeout(function () { S.scroll[curKey] = Math.round(window.scrollY); save(); }, 400);
   }, { passive: true });
 
   /* ---------- Backup ---------- */
@@ -436,8 +618,8 @@
       r.onload = function () {
         try {
           var d = JSON.parse(r.result);
-          if (!d || d.v !== 1 || !d.lessons) throw new Error('bad');
-          S = merge(defaults(), d); save(); msg.textContent = 'Backup restored.';
+          if (!d || (d.v !== 1 && d.v !== 2) || !d.lessons) throw new Error('bad');
+          S = merge(defaults(), migrate(d)); save(); msg.textContent = 'Backup restored.';
           renderDashboard(); initLabValues();
         } catch (err) { msg.textContent = 'That file is not a valid backup. Nothing was changed.'; }
       };
@@ -446,26 +628,24 @@
   }
   function initLabValues() {
     ['size:fSize', 'upm:fUpm', 'x:fX', 'y:fY', 'base:fBase'].forEach(function (p) { var a = p.split(':'); document.getElementById(a[1]).value = S.lab[a[0]]; });
-    applyLayers(); drawLetter();
-    document.getElementById('notes').value = S.notes[1] || '';
-    document.getElementById('exX').value = S.ex.x; document.getElementById('exY').value = S.ex.y;
-    initQuiz(); updateOutlineMini();
+    if (lessonReady) { applyLayers(); drawLetter(); }
+    initNotes(); initPaper(); initExercises(); initQuizzes(); updateOutlineMini();
   }
 
   /* ---------- Reference page ---------- */
   var TERMS = {
-    upm: { t: 'UPM', s: 's1', d: 'The number of grid units across the glyph square. Common values are 1,000 and 2,048.' },
-    origin: { t: 'Origin', s: 's1', d: 'The point (0, 0), where the baseline meets the left edge of the glyph.' },
-    baseline: { t: 'Baseline', s: 's1', d: 'The line letters sit on. It is y = 0; points above are positive, below are negative.' },
-    xh: { t: 'x-height', s: 's1', d: 'The height of a lowercase letter like “o” or “x”.' },
-    cap: { t: 'Cap height', s: 's1', d: 'The height of a capital letter like “H”.' },
-    adv: { t: 'Advance', s: 's2', d: 'How far the cursor moves forward after the glyph. It is wider than the ink so letters do not touch.' },
-    lsb: { t: 'Left side bearing', n: 'LSB', s: 's2', d: 'The empty space between the origin and the left edge of the ink.' },
-    rsb: { t: 'Right side bearing', n: 'RSB', s: 's2', d: 'The empty space between the right edge of the ink and the end of the advance.' },
-    ink: { t: 'Ink bounds', s: 's2', d: 'The smallest box that fits around the drawn shape.' },
-    pt: { t: 'On-curve point', s: 's3', d: 'A point the outline passes through. On round letters these sit at the extremes.' },
-    handle: { t: 'Handle', s: 's3', d: 'A control that sets how a curve bends as it leaves a point. About 55% of the radius for a circle-like curve.' },
-    over: { t: 'Overshoot', s: 's3', d: 'How far a round shape goes past a flat line so it does not look too small.' }
+    upm: { t: 'UPM', s: 'a1s2', l: '1', d: 'The number of grid units across the glyph square. Common values are 1,000 and 2,048.' },
+    origin: { t: 'Origin', s: 'a1s3', l: '1', d: 'The point (0, 0), where the baseline meets the left edge of the glyph.' },
+    baseline: { t: 'Baseline', s: 'a1s4', l: '1', d: 'The line letters sit on. It is y = 0; points above are positive, below are negative.' },
+    xh: { t: 'x-height', s: 'a1s4', l: '1', d: 'The height of a lowercase letter like “o” or “x”.' },
+    cap: { t: 'Cap height', s: 'a1s4', l: '1', d: 'The height of a capital letter like “H”.' },
+    adv: { t: 'Advance', s: 's2', l: 'o', d: 'How far the cursor moves forward after the glyph. It is wider than the ink so letters do not touch.' },
+    lsb: { t: 'Left side bearing', n: 'LSB', s: 's2', l: 'o', d: 'The empty space between the origin and the left edge of the ink.' },
+    rsb: { t: 'Right side bearing', n: 'RSB', s: 's2', l: 'o', d: 'The empty space between the right edge of the ink and the end of the advance.' },
+    ink: { t: 'Ink bounds', s: 's2', l: 'o', d: 'The smallest box that fits around the drawn shape.' },
+    pt: { t: 'On-curve point', s: 's3', l: 'o', d: 'A point the outline passes through. On round letters these sit at the extremes.' },
+    handle: { t: 'Handle', s: 's3', l: 'o', d: 'A control that sets how a curve bends as it leaves a point. About 55% of the radius for a circle-like curve.' },
+    over: { t: 'Overshoot', s: 's3', l: 'o', d: 'How far a round shape goes past a flat line so it does not look too small.' }
   };
   var MAP_POS = {
     upm: [10, 12], xh: [38, 12], cap: [62, 12], over: [88, 12],
@@ -500,7 +680,7 @@
     var links = EDGES.filter(function (e) { return e[0] === id || e[1] === id; }).map(function (e) {
       return e[0] === id ? e[2] + ' → ' + tl(e[1]) : tl(e[0]) + ' ' + e[2] + ' → this';
     });
-    ref.detail.innerHTML = '<p class="lbl">Term</p><p><strong>' + T.t + '</strong>. ' + T.d + '</p><p class="muted small">Connections: ' + links.join(' · ') + '</p><p><a href="#lesson-1" data-jump="' + T.s + '">Open in the lesson ↗</a></p>';
+    ref.detail.innerHTML = '<p class="lbl">Term</p><p><strong>' + T.t + '</strong>. ' + T.d + '</p><p class="muted small">Connections: ' + links.join(' · ') + '</p><p><a href="#lesson-' + T.l + '" data-jump="' + T.s + '">Open in the lesson ↗</a></p>';
   }
   function initMap() {
     ref.stage = document.getElementById('mapStage'); ref.edges = document.getElementById('mapEdges'); ref.detail = document.getElementById('mapDetail');
@@ -589,6 +769,15 @@
     line(s, px(443.6), py(510), 400, 100); txt(s, 404, 104, 'Handle');
     line(s, 60, py(505), 60, 60); txt(s, 64, 58, 'Overshoot band'); return s;
   }
+  function enlargeFig(make, title) {
+    var dlg = document.createElement('dialog'); dlg.className = 'fig-dlg'; dlg.setAttribute('aria-label', title);
+    dlg.innerHTML = '<div><b>' + title + '</b><button type="button">Close</button></div>';
+    dlg.appendChild(make());
+    dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { dlg.remove(); });
+    document.body.appendChild(dlg); dlg.showModal();
+  }
   function renderFigs() {
     var host = document.getElementById('figs');
     var defs = [
@@ -598,7 +787,9 @@
     ];
     defs.forEach(function (d) {
       var f = document.createElement('figure'); f.className = 'fig';
-      f.appendChild(d[0]());
+      var zb = document.createElement('button'); zb.type = 'button'; zb.className = 'fig-zoom'; zb.setAttribute('aria-label', 'Enlarge diagram: ' + d[1]);
+      zb.appendChild(d[0]()); zb.insertAdjacentHTML('beforeend', '<span>Click to enlarge</span>');
+      zb.addEventListener('click', function () { enlargeFig(d[0], d[1]); }); f.appendChild(zb);
       var c = document.createElement('figcaption');
       c.innerHTML = '<b>' + d[1] + '</b>' + d[2].map(function (k) { return '<p><strong>' + TERMS[k].t + '.</strong> ' + TERMS[k].d + '</p>'; }).join('');
       f.appendChild(c); host.appendChild(f);
@@ -714,9 +905,11 @@
   function icon(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICON[n] || ICON.dot) + '"/></svg>'; }
   var SEC_ICONS = ['grid', 'bounds', 'pen', 'crosshair', 'play', 'check', 'note'];
   function decorateIcons() {
-    document.querySelectorAll('[data-sec] > h2 .num').forEach(function (n, i) {
-      if (n.nextElementSibling && n.nextElementSibling.classList.contains('ic')) return;
-      n.insertAdjacentHTML('afterend', icon(SEC_ICONS[i]));
+    LKEYS.forEach(function (k) {
+      document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec] > h2 .num').forEach(function (n, i) {
+        if (n.nextElementSibling && n.nextElementSibling.classList.contains('ic')) return;
+        n.insertAdjacentHTML('afterend', icon(LSN[k].icons[i]));
+      });
     });
     var refIcons = ['grid', 'pen', 'check'];
     document.querySelectorAll('#view-reference .sec-h .num').forEach(function (n, i) {
@@ -737,9 +930,38 @@
   }
   function T(svg, x, y, s, o) {
     var t = el('text', { x: x, y: y, class: (o && o.cls) || 'svgt', 'text-anchor': (o && o.a) || 'start' }, s);
-    if (o && o.fill) t.setAttribute('fill', o.fill);
-    if (o && o.size) t.setAttribute('style', 'font-size:' + o.size + 'px');
+    if (o && o.fill) t.style.fill = o.fill;
+    if (o && o.size) t.style.fontSize = o.size + 'px';
     svg.appendChild(t); return t;
+  }
+  /* graph-paper sheet used by Getting started and Lesson 01: 10 x 10 squares, baseline 2 squares up */
+  var SHEET = { sz: 240, ox: 30, oy: 30 };
+  function fmtN(n) { return n < 0 ? '\u2212' + (-n) : String(n); }
+  function gridLines(svg, n, op) {
+    if (op <= 0.001) return;
+    var g = SHEET, grp = el('g', { opacity: op });
+    for (var i = 1; i < n; i++) {
+      var p = i / n * g.sz;
+      grp.appendChild(el('line', { x1: g.ox + p, y1: g.oy, x2: g.ox + p, y2: g.oy + g.sz, stroke: '#d4d4d4', 'stroke-width': .8 }));
+      grp.appendChild(el('line', { x1: g.ox, y1: g.oy + p, x2: g.ox + g.sz, y2: g.oy + p, stroke: '#d4d4d4', 'stroke-width': .8 }));
+    }
+    svg.appendChild(grp);
+  }
+  function sheetPage(svg) { var g = SHEET; svg.appendChild(el('rect', { x: g.ox, y: g.oy, width: g.sz, height: g.sz, fill: '#fff' })); }
+  function sheetOutline(svg) { var g = SHEET; svg.appendChild(el('rect', { x: g.ox, y: g.oy, width: g.sz, height: g.sz, fill: 'none', stroke: '#111', 'stroke-width': 2.5 })); }
+  var COL = { base: '#d4291d', origin: '#111', pt: '#1a56db', xh: '#7a7a7a', cap: '#555', asc: '#2b2b2b', desc: '#a0a0a0', ink: '#0f766e', adv: '#b45309', bear: '#7c3aed' };
+  function sheetBaseLine(svg) {
+    var g = SHEET, by = g.oy + g.sz * 0.8;
+    svg.appendChild(el('line', { x1: g.ox, y1: by, x2: g.ox + g.sz, y2: by, stroke: COL.base, 'stroke-width': 2 }));
+  }
+  function sheetOrigin(svg) {
+    var g = SHEET, by = g.oy + g.sz * 0.8;
+    svg.appendChild(el('circle', { cx: g.ox, cy: by, r: 8, fill: '#fff', stroke: COL.origin, 'stroke-width': 1.5 }));
+    svg.appendChild(el('circle', { cx: g.ox, cy: by, r: 3.5, fill: COL.origin }));
+  }
+  function sheetBase(svg) { sheetBaseLine(svg); sheetOrigin(svg); }
+  function zone(svg, x, y, w, h, col) {
+    svg.appendChild(el('rect', { x: x, y: y, width: w, height: h, fill: col, 'fill-opacity': 0.16, stroke: col, 'stroke-opacity': 0.75, 'stroke-width': 1, 'stroke-dasharray': '3 2' }));
   }
   var ANIMS = {
     upm: { dur: 9000, start: 0.2, render: function (svg, t) {
@@ -864,8 +1086,288 @@
     if (reduceMotion) { btn.disabled = true; btn.textContent = 'Motion off'; btn.title = 'Motion is turned off in your system settings. Use the slider.'; }
     draw(); live.push({ pause: function () { setPlay(false); } });
   }
-  function initAnims() { document.querySelectorAll('.anim').forEach(setupAnim); }
+  function initAnims() {
+    document.querySelectorAll('.anim').forEach(setupAnim);
+    document.querySelectorAll('.stepper').forEach(setupStepper);
+    document.querySelectorAll('.plot').forEach(setupPlot);
+  }
+
+  /* ---------- Step-through figures: nothing plays by itself, and every reveal stays ---------- */
+  var STEPS = {
+    grid: {
+      n: 2, labels: ['Show the dot', 'Cut every square in half'],
+      caps: ['Blank em square, 10 squares across', 'Dot at x = 3, y = 5', 'Squares cut in half: the same dot is x = 6, y = 10'],
+      render: function (svg, i) {
+        clear(svg);
+        var g = SHEET, c = g.sz / 10, by = g.oy + g.sz * 0.8;
+        sheetPage(svg); gridLines(svg, 10, i >= 2 ? 0 : 1); if (i >= 2) gridLines(svg, 20, 1);
+        sheetOutline(svg); sheetBaseLine(svg);
+        var dx = g.ox + 3 * c, dy = by - 5 * c;
+        if (i >= 1) {
+          svg.appendChild(el('line', { x1: g.ox, y1: dy, x2: dx, y2: dy, stroke: COL.pt, 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+          svg.appendChild(el('line', { x1: dx, y1: dy, x2: dx, y2: by, stroke: COL.pt, 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+        }
+        sheetOrigin(svg);
+        if (i >= 1) svg.appendChild(el('circle', { cx: dx, cy: dy, r: 7, fill: COL.pt }));
+        T(svg, g.ox, g.oy - 10, 'em square', { size: 13, fill: '#111' });
+        T(svg, 300, 56, '10 squares across the sheet', { size: 14, fill: '#111' });
+        if (i >= 1) { T(svg, 300, 98, 'Count across, then up:', { size: 13 }); T(svg, 300, 124, 'x = 3,  y = 5', { cls: 'svgmono' }); }
+        if (i >= 2) {
+          T(svg, 300, 168, 'Cut every square in half:', { size: 13 }); T(svg, 300, 188, '20 squares across', { size: 14, fill: '#111' });
+          T(svg, 300, 214, 'x = 6,  y = 10', { cls: 'svgmono' });
+          T(svg, 300, 252, 'Same spot. Finer squares,', { size: 13, fill: '#111' }); T(svg, 300, 270, 'bigger numbers.', { size: 13, fill: '#111' });
+        }
+      }
+    }
+  };
+  function setupStepper(fig) {
+    var A = STEPS[fig.dataset.stepper], svg = fig.querySelector('svg'), back = fig.querySelector('.st-back'), next = fig.querySelector('.st-next'), cap = fig.querySelector('.anim-cap'), i = 0;
+    function draw() {
+      A.render(svg, i); cap.textContent = A.caps[i];
+      back.disabled = i === 0; next.disabled = i >= A.n; next.textContent = i < A.n ? A.labels[i] : 'All shown';
+    }
+    next.addEventListener('click', function () { if (i < A.n) { i++; draw(); } });
+    back.addEventListener('click', function () { if (i > 0) { i--; draw(); } });
+    draw();
+  }
+
+  /* ---------- Click-to-plot: estimate a point, then check it ---------- */
+  function setupPlot(fig) {
+    var svg = fig.querySelector('svg'), rows = fig.querySelector('.plot-rows'), msg = fig.querySelector('.plot-msg');
+    var g = SHEET, c = g.sz / 10, by = g.oy + g.sz * 0.8;
+    var TG = [[3, 5], [6, 2], [2, -1]], pos = [null, null, null], shown = [false, false, false], act = 0;
+    var gPaths, gDots, hit, rowEls = [];
+    function sx(x) { return g.ox + x * c; }
+    function sy(y) { return by - y * c; }
+    function pair(p) { return '(' + p[0] + ', ' + fmtN(p[1]) + ')'; }
+    function ansText(p) { return 'Across ' + p[0] + ', then ' + (p[1] >= 0 ? 'up ' + p[1] : 'down ' + (-p[1]) + ', which is y = ' + fmtN(p[1])) + '.'; }
+    function build() {
+      clear(svg); sheetPage(svg); gridLines(svg, 10, 1); sheetOutline(svg); sheetBaseLine(svg);
+      gPaths = el('g'); svg.appendChild(gPaths); sheetOrigin(svg);
+      T(svg, g.ox, g.oy - 10, 'em square', { size: 13, fill: '#111' });
+      T(svg, 300, 60, 'x: across →', { size: 13, fill: '#111' });
+      T(svg, 300, 82, 'y: up ↑', { size: 13, fill: '#111' });
+      T(svg, 300, 130, 'Click a corner of a', { size: 12 }); T(svg, 300, 147, 'square to place the', { size: 12 }); T(svg, 300, 164, 'selected dot.', { size: 12 });
+      gDots = el('g'); svg.appendChild(gDots);
+      hit = el('rect', { x: g.ox - 12, y: g.oy - 12, width: g.sz + 24, height: g.sz + 24, fill: 'transparent', style: 'cursor:crosshair' });
+      svg.insertBefore(hit, gDots);
+      hit.addEventListener('click', function (e) {
+        var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; p = p.matrixTransform(svg.getScreenCTM().inverse());
+        place(act, [Math.max(0, Math.min(10, Math.round((p.x - g.ox) / c))), Math.max(-2, Math.min(8, Math.round((by - p.y) / c)))]);
+      });
+      svg.addEventListener('keydown', function (e) {
+        var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return;
+        e.preventDefault(); var p = pos[act] || [0, 0];
+        place(act, [Math.max(0, Math.min(10, p[0] + d[0])), Math.max(-2, Math.min(8, p[1] + d[1]))]);
+      });
+    }
+    function place(i, p) {
+      pos[i] = p; shown[i] = false;
+      var nx = pos.findIndex(function (q) { return q === null; }); if (nx >= 0) act = nx;
+      paint();
+    }
+    function ok(i) { return pos[i] && pos[i][0] === TG[i][0] && pos[i][1] === TG[i][1]; }
+    function paint() {
+      clear(gPaths); clear(gDots);
+      shown.forEach(function (on, i) {
+        if (!on) return;
+        var t = TG[i];
+        gPaths.appendChild(el('polyline', { points: sx(0) + ',' + sy(0) + ' ' + sx(t[0]) + ',' + sy(0) + ' ' + sx(t[0]) + ',' + sy(t[1]), fill: 'none', stroke: COL.pt, 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+      });
+      pos.forEach(function (p, i) {
+        if (!p) return;
+        gDots.appendChild(el('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 11, fill: COL.pt, stroke: '#fff', 'stroke-width': 2 }));
+        T(gDots, sx(p[0]), sy(p[1]) + 4.5, String(i + 1), { a: 'middle', size: 13, fill: '#fff' }).setAttribute('font-weight', '700');
+      });
+      rowEls.forEach(function (r, i) {
+        var st;
+        if (shown[i]) st = 'Answer shown. ' + ansText(TG[i]);
+        else if (!pos[i]) st = i === act ? 'Selected. Click the sheet.' : 'Not placed.';
+        else if (ok(i)) st = 'Right place. ' + ansText(TG[i]);
+        else st = 'You placed it at ' + pair(pos[i]) + '. Not quite: across first, then up.';
+        r.state.textContent = st;
+        r.li.className = (i === act ? 'act ' : '') + (ok(i) || shown[i] ? 'good' : '');
+        r.pick.setAttribute('aria-pressed', i === act ? 'true' : 'false');
+        r.show.disabled = shown[i]; r.show.textContent = shown[i] ? 'Shown' : 'Show answer';
+      });
+      var done = TG.every(function (t, i) { return ok(i) || shown[i]; });
+      msg.textContent = done ? 'All three are placed. Across first, then up.' : '';
+    }
+    TG.forEach(function (t, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<button type="button" class="rowpick"><span class="pchip">' + (i + 1) + '</span>Plot <b>' + pair(t) + '</b></button><button type="button" class="btn btn-s show">Show answer</button><span class="state"></span>';
+      rows.appendChild(li);
+      var r = { li: li, pick: li.querySelector('.rowpick'), show: li.querySelector('.show'), state: li.querySelector('.state') };
+      r.pick.addEventListener('click', function () { act = i; paint(); svg.focus({ preventScroll: true }); });
+      r.show.addEventListener('click', function () { pos[i] = TG[i].slice(); shown[i] = true; var nx = pos.findIndex(function (q, j) { return q === null && j !== i; }); if (act === i && nx >= 0) act = nx; paint(); });
+      rowEls.push(r);
+    });
+    fig.querySelector('.plot-reset').addEventListener('click', function () { pos = [null, null, null]; shown = [false, false, false]; act = 0; paint(); });
+    build(); paint();
+  }
   function pauseAnims() { live.forEach(function (a) { a.pause(); }); }
+
+  /* ---------- Static figures ---------- */
+  function figSheet(svg, stage, o) {
+    o = o || {};
+    var g = SHEET, c = g.sz / 10, by = g.oy + g.sz * 0.8, rx = g.ox + g.sz + 14, Z = !!o.zones, fs = Z ? 11 : 13;
+    svg.setAttribute('viewBox', '0 0 440 300');
+    clear(svg); sheetPage(svg); gridLines(svg, 10, 1);
+    if (o.glyph) svg.appendChild(gpath('H', g.ox, by, g.sz / 1000, { fill: '#e8e8e6', stroke: '#111', 'stroke-width': 1.2 }));
+    sheetOutline(svg);
+    if (Z) zone(svg, g.ox, g.oy - 26, 80, 22, '#111');
+    T(svg, g.ox, g.oy - 10, 'em square', { size: 13, fill: '#111' });
+    if (stage >= 2) {
+      if (Z) { zone(svg, rx - 4, by - 6, 62, 12, COL.base); zone(svg, g.ox + 1, by + 1, 2 * c - 2, c - 2, COL.origin); }
+      sheetBaseLine(svg); sheetOrigin(svg);
+      T(svg, rx, by + 4, o.units ? 'baseline · y = 0' : 'baseline', { size: fs, fill: COL.base });
+      if (Z) T(svg, g.ox + 6, by + c * 0.68, 'origin', { size: 11, fill: '#111' });
+    }
+    if (stage >= 3) {
+      var L = o.units ? [['ascender', 7.5, '750', -3, COL.asc], ['cap height', 7, '700', 9, COL.cap], ['x-height', 5, '500', 4, COL.xh]] : [['ascender', 7.5, '750', 4, COL.asc], ['cap height', 7, '700', 4, COL.cap], ['x-height', 5, '500', 4, COL.xh]];
+      L.forEach(function (l, n) {
+        var y = by - l[1] * c;
+        if (Z) zone(svg, rx - 4, y - 6, 74, 12, l[4]);
+        svg.appendChild(el('line', { x1: g.ox, y1: y, x2: g.ox + g.sz + 8, y2: y, stroke: l[4], 'stroke-width': 1.4, 'stroke-dasharray': '3 3' }));
+        T(svg, rx, y + l[3], l[0] + (o.units ? ' · y = ' + l[2] : ''), { size: fs, fill: '#111' });
+      });
+      var dy = g.oy + g.sz;
+      if (Z) zone(svg, rx - 4, dy - 6, 74, 12, COL.desc);
+      svg.appendChild(el('line', { x1: g.ox + g.sz, y1: dy, x2: g.ox + g.sz + 8, y2: dy, stroke: COL.desc, 'stroke-width': 1.4 }));
+      T(svg, rx, dy + 4, 'descender' + (o.units ? ' · y = −200' : ''), { size: fs, fill: '#111' });
+      if (o.units) T(svg, rx, 160, 'One square = 100 units', { size: 12 });
+    }
+    if (o.point) {
+      var px_ = g.ox + o.point[0] / 100 * c, py_ = by - o.point[1] / 100 * c;
+      svg.appendChild(el('line', { x1: g.ox, y1: py_, x2: px_, y2: py_, stroke: COL.pt, 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }));
+      svg.appendChild(el('line', { x1: px_, y1: py_, x2: px_, y2: by, stroke: COL.pt, 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }));
+      svg.appendChild(el('circle', { cx: px_, cy: py_, r: 7, fill: COL.pt }));
+      T(svg, px_ + 12, py_ + 22, '(' + o.point[0] + ', ' + o.point[1] + ')', { cls: 'svgmono', size: 13 });
+    }
+  }
+  /* compact reference sheet for the sidebar */
+  function figMini(svg, units) {
+    var g = SHEET, c = g.sz / 10, by = g.oy + g.sz * 0.8, rx = g.ox + g.sz + 10;
+    clear(svg); sheetPage(svg); gridLines(svg, 10, 1); sheetOutline(svg);
+    var n = units ? ['asc 750', 'cap 700', 'x-ht 500', 'base 0', 'desc −200'] : ['ascender', 'cap height', 'x-height', 'baseline', 'descender'];
+    [[7.5, COL.asc, -4, n[0]], [7, COL.cap, 10, n[1]], [5, COL.xh, 5, n[2]]].forEach(function (l) {
+      var y = by - l[0] * c;
+      svg.appendChild(el('line', { x1: g.ox, y1: y, x2: g.ox + g.sz + 6, y2: y, stroke: l[1], 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
+      T(svg, rx, y + l[2], l[3], { size: 14, fill: '#111' });
+    });
+    sheetBaseLine(svg); sheetOrigin(svg);
+    T(svg, rx, by + 5, n[3], { size: 14, fill: COL.base });
+    svg.appendChild(el('line', { x1: g.ox + g.sz, y1: g.oy + g.sz, x2: g.ox + g.sz + 6, y2: g.oy + g.sz, stroke: COL.desc, 'stroke-width': 1.6 }));
+    T(svg, rx, g.oy + g.sz + 5, n[4], { size: 14, fill: '#111' });
+    T(svg, g.ox, g.oy - 10, 'em square', { size: 14, fill: '#111' });
+  }
+
+  /* ---------- Lesson 02 figures: block H with ink bounds, advance and side bearings ---------- */
+  var BLOCK_H = [[100, 0], [200, 0], [200, 300], [500, 300], [500, 0], [600, 0], [600, 700], [500, 700], [500, 400], [200, 400], [200, 700], [100, 700]];
+  function figH(svg, parts, o) {
+    o = o || {};
+    var P = parts.split(' '), has = function (p) { return P.indexOf(p) >= 0 || P.indexOf('all') >= 0; };
+    var g = SHEET, c = g.sz / 10, by = g.oy + g.sz * 0.8, rx = g.ox + g.sz + 14, fs = o.fs || 12;
+    function X(u) { return g.ox + u / 100 * c; } function Y(u) { return by - u / 100 * c; }
+    svg.setAttribute('viewBox', '0 0 440 300'); clear(svg); sheetPage(svg); gridLines(svg, 10, 1);
+    if (has('bear')) {
+      [[0, 100], [600, 700]].forEach(function (r) { svg.appendChild(el('rect', { x: X(r[0]), y: Y(700), width: X(r[1]) - X(r[0]), height: by - Y(700), fill: COL.bear, 'fill-opacity': 0.2 })); });
+    }
+    svg.appendChild(el('polygon', { points: BLOCK_H.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: P.indexOf('inkfill') >= 0 ? COL.ink : '#e8e8e6', 'fill-opacity': P.indexOf('inkfill') >= 0 ? 0.35 : 1, stroke: '#111', 'stroke-width': 1.5 }));
+    sheetOutline(svg); sheetBaseLine(svg);
+    if (P.indexOf('inkfill') >= 0) {
+      svg.appendChild(el('rect', { x: X(100), y: Y(700), width: X(600) - X(100), height: by - Y(700), fill: 'none', stroke: COL.ink, 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+      T(svg, rx, Y(500), 'shaded = ink', { size: 17, fill: '#111' });
+      T(svg, rx, Y(300), 'dashed box =', { size: 17, fill: '#111' });
+      T(svg, rx, Y(300) + 22, 'ink bounds', { size: 17, fill: '#111' });
+    }
+    if (has('ink')) {
+      svg.appendChild(el('rect', { x: X(100), y: Y(700), width: X(600) - X(100), height: by - Y(700), fill: 'none', stroke: COL.ink, 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+      T(svg, X(100) - 2, by + c * 0.68, 'xMin 100', { a: 'start', size: fs - 1, fill: '#111' });
+      T(svg, X(600) + 2, by + c * 0.68, 'xMax 600', { a: 'end', size: fs - 1, fill: '#111' });
+      T(svg, rx, Y(700) + 4, 'yMax · 700', { size: 13, fill: '#111' });
+      T(svg, rx, by + 4, 'yMin · 0', { size: 13, fill: '#111' });
+    }
+    if (has('adv')) {
+      var ay = by + c * 1.65;
+      svg.appendChild(el('line', { x1: X(0), y1: ay, x2: X(700), y2: ay, stroke: COL.adv, 'stroke-width': 2 }));
+      [0, 700].forEach(function (u) { svg.appendChild(el('line', { x1: X(u), y1: ay - 5, x2: X(u), y2: ay + 5, stroke: COL.adv, 'stroke-width': 2 })); });
+      T(svg, X(350), ay - 6, 'advance 700', { a: 'middle', size: fs + 1, fill: '#111' });
+      svg.appendChild(el('circle', { cx: X(700), cy: by, r: 8, fill: '#fff', stroke: COL.origin, 'stroke-width': 1.5 }));
+      svg.appendChild(el('circle', { cx: X(700), cy: by, r: 3.5, fill: COL.origin }));
+      T(svg, X(700) + 4, by - 11, 'next origin', { size: fs, fill: '#111' });
+    }
+    sheetOrigin(svg);
+    if (has('bear')) {
+      T(svg, X(0) + 3, Y(700) - 8, 'LSB 100', { size: fs, fill: '#111' });
+      T(svg, X(700) - 3, Y(700) - 8, 'RSB 100', { a: 'end', size: fs, fill: '#111' });
+      [['LSB 100', 100], ['+ ink 500', 500], ['+ RSB 100', 100], ['= advance 700', 700]].forEach(function (r, i) { T(svg, rx, 108 + i * 20, r[0], { size: 13, fill: '#111' }); });
+    }
+  }
+  function figBar(svg, adv, l, ink, r) {
+    clear(svg);
+    var x0 = 38, s = 444 / adv, y1 = 56, y2 = 106;
+    svg.appendChild(el('rect', { x: x0, y: y1, width: l * s, height: y2 - y1, fill: COL.bear, 'fill-opacity': 0.22 }));
+    svg.appendChild(el('rect', { x: x0 + l * s, y: y1, width: ink * s, height: y2 - y1, fill: COL.ink, 'fill-opacity': 0.18, stroke: COL.ink, 'stroke-dasharray': '5 3' }));
+    svg.appendChild(el('rect', { x: x0 + (l + ink) * s, y: y1, width: r * s, height: y2 - y1, fill: COL.bear, 'fill-opacity': 0.22 }));
+    svg.appendChild(el('line', { x1: 24, y1: y2, x2: 500, y2: y2, stroke: COL.base, 'stroke-width': 2 }));
+    T(svg, x0 + l * s / 2, 36, 'LSB ' + l, { a: 'middle', size: 13, fill: '#111' });
+    T(svg, x0 + (l + ink / 2) * s, 36, 'ink ' + ink, { a: 'middle', size: 13, fill: '#111' });
+    T(svg, x0 + (l + ink + r / 2) * s, 36, 'RSB ' + r, { a: 'middle', size: 13, fill: '#111' });
+    [0, adv].forEach(function (u) {
+      svg.appendChild(el('circle', { cx: x0 + u * s, cy: y2, r: 8, fill: '#fff', stroke: COL.origin, 'stroke-width': 1.5 }));
+      svg.appendChild(el('circle', { cx: x0 + u * s, cy: y2, r: 3.5, fill: COL.origin }));
+    });
+    [[0, '0'], [l, String(l)], [l + ink, String(l + ink)], [adv, String(adv)]].forEach(function (p) { T(svg, x0 + p[0] * s, 128, p[1], { a: 'middle', cls: 'svgmono', size: 13 }); });
+    var ay = 152;
+    svg.appendChild(el('line', { x1: x0, y1: ay, x2: x0 + adv * s, y2: ay, stroke: COL.adv, 'stroke-width': 2 }));
+    [0, adv].forEach(function (u) { svg.appendChild(el('line', { x1: x0 + u * s, y1: ay - 5, x2: x0 + u * s, y2: ay + 5, stroke: COL.adv, 'stroke-width': 2 })); });
+    T(svg, x0 + adv * s / 2, 176, 'advance ' + adv, { a: 'middle', size: 13, fill: '#111' });
+  }
+  STEPS.chain = {
+    n: 2, labels: ['Add the next glyph', 'Add the last glyph'],
+    caps: ['First glyph and its advance', 'Second glyph starts at the next origin', 'Third glyph starts where the second advance ended'],
+    render: function (svg, i) {
+      clear(svg);
+      var sc = 0.22, x0 = 30, by = 172, G = [{ k: 'H', adv: 700, p: BLOCK_H }, { k: 'I', adv: 400, p: [[100, 0], [300, 0], [300, 700], [100, 700]] }, { k: 'H', adv: 700, p: BLOCK_H }];
+      var org = [0, 700, 1100, 1800];
+      function X(u) { return x0 + u * sc; }
+      svg.appendChild(el('line', { x1: 20, y1: by, x2: 500, y2: by, stroke: COL.base, 'stroke-width': 2 }));
+      for (var n = 0; n <= i; n++) {
+        var gl = G[n], o = org[n];
+        svg.appendChild(el('polygon', { points: gl.p.map(function (p) { return X(o + p[0]) + ',' + (by - p[1] * sc); }).join(' '), fill: '#e8e8e6', stroke: '#111', 'stroke-width': 1.3 }));
+        var ay = 196;
+        svg.appendChild(el('line', { x1: X(o), y1: ay, x2: X(org[n + 1]), y2: ay, stroke: COL.adv, 'stroke-width': 2 }));
+        [o, org[n + 1]].forEach(function (u) { svg.appendChild(el('line', { x1: X(u), y1: ay - 5, x2: X(u), y2: ay + 5, stroke: COL.adv, 'stroke-width': 2 })); });
+        T(svg, (X(o) + X(org[n + 1])) / 2, ay + 18, 'advance ' + gl.adv, { a: 'middle', size: 12, fill: '#111' });
+      }
+      for (var m = 0; m <= i + 1; m++) {
+        svg.appendChild(el('circle', { cx: X(org[m]), cy: by, r: 7, fill: '#fff', stroke: COL.origin, 'stroke-width': 1.5 }));
+        svg.appendChild(el('circle', { cx: X(org[m]), cy: by, r: 3, fill: COL.origin }));
+      }
+      var L = ['Origin 1 = 0', 'Origin 2 = 0 + 700 = 700', 'Origin 3 = 700 + 400 = 1,100', 'Origin 4 = 1,100 + 700 = 1,800'];
+      for (var q = 0; q <= i + 1; q++) T(svg, 30, 240 + q * 15, L[q], { cls: 'svgmono', size: 12 });
+    }
+  };
+  function figGlyphs(svg) {
+    clear(svg);
+    var by = 225, sc = 0.22, keys = ['H', 'o', 'n'], x = 30;
+    svg.appendChild(el('line', { x1: 20, y1: by, x2: 500, y2: by, stroke: '#d4291d', 'stroke-width': 1.5 }));
+    keys.forEach(function (k) {
+      svg.appendChild(gpath(k, x, by, sc, { fill: '#e8e8e6', stroke: '#111', 'stroke-width': 1.5 }));
+      T(svg, x + LETTERS[k].adv * sc / 2, by + 32, 'glyph “' + k + '”', { a: 'middle', size: 13, fill: '#111' });
+      x += LETTERS[k].adv * sc + 28;
+    });
+  }
+  function initStatic() {
+    document.querySelectorAll('[data-sfig]').forEach(function (f) {
+      var svg = f.querySelector('svg');
+      if (f.dataset.sfig === 'glyphs') figGlyphs(svg);
+      else if (f.dataset.sfig === 'hsheet') figH(svg, f.dataset.parts);
+      else if (f.dataset.sfig === 'bar') figBar(svg, +f.dataset.adv, +f.dataset.l, +f.dataset.i, +f.dataset.r);
+      else figSheet(svg, +f.dataset.stage, { zones: f.dataset.zones === '1', units: f.dataset.units === '1', glyph: f.dataset.glyph === '1', point: f.dataset.point ? f.dataset.point.split(',').map(Number) : null });
+    });
+  }
 
   /* ---------- Video facade ---------- */
   function initVideo() {
@@ -913,36 +1415,170 @@
   }
   function plotPoint(i) {
     var p = LETTERS[S.lab.letter].pts[i]; ptSel = i;
-    S.lab.x = p[0]; S.lab.y = p[1]; S.lessons[1].labTouched = true;
+    S.lab.x = p[0]; S.lab.y = p[1]; S.lessons.o.labTouched = true;
     document.getElementById('fX').value = p[0]; document.getElementById('fY').value = p[1];
     updateMarker(); refreshPtTable(); save(); updateOutlineMini();
   }
 
+
+  /* ---------- Practice notes (annotations) ---------- */
+  var TAGS = ['Confusing', 'Question', 'Idea', 'Bug'];
+  var annot = { open: false, pendingQuote: '', pendingSec: 0, pendingLesson: null };
+  function secOf(node) { var e = node && (node.nodeType === 1 ? node : node.parentElement); var s = e && e.closest && e.closest('[data-sec]'); return s ? +s.dataset.sec : 0; }
+  function lessonOf(node) { var e = node && (node.nodeType === 1 ? node : node.parentElement); var a = e && e.closest && e.closest('article.lsn'); return a ? a.dataset.lesson : null; }
+  function secName(a) {
+    var C = LSN[a.lesson || 'o'];
+    return C.short + ' · ' + (a.sec ? String(a.sec).padStart(2, '0') + ' ' + C.sections[a.sec - 1] : 'General');
+  }
+  function annotCount() { document.getElementById('notesCount').textContent = S.annot.filter(function (a) { return (a.lesson || 'o') === curKey && !(!(a.text || '').trim() && !a.quote); }).length; }
+  function noteItem(a, compact, focusId) {
+    var li = document.createElement('li'); li.className = 'np-item tag-' + a.tag; li.dataset.id = a.id;
+    li.innerHTML = '<div class="np-top"><span class="np-sec">' + secName(a) + '</span>' +
+      '<select aria-label="Note type">' + TAGS.map(function (t) { return '<option' + (t === a.tag ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
+      (a.quote ? '<blockquote class="np-quote"></blockquote>' : '') +
+      '<textarea rows="3" aria-label="Your note" placeholder="What did you think, feel stuck on, or want changed?"></textarea>' +
+      '<div class="row">' + (compact ? '' : '<button class="btn btn-s np-jump" type="button">Go to section</button>') + '<button class="btn btn-s np-del" type="button"' + (compact ? ' aria-label="Delete note" title="Delete note">×' : '>Delete') + '</button></div>';
+    if (compact) li.classList.add('compact');
+    if (a.id === popId) { li.classList.add('pop'); }
+    if (a.quote) li.querySelector('.np-quote').textContent = a.quote;
+    var ta = li.querySelector('textarea'); ta.value = a.text;
+    ta.addEventListener('input', function () { a.text = ta.value; save(); });
+    li.querySelector('select').addEventListener('change', function (e) { a.tag = e.target.value; li.className = li.className.replace(/tag-\w+/, 'tag-' + a.tag); save(); });
+    li.querySelector('.np-del').addEventListener('click', function () {
+      S.annot = S.annot.filter(function (x) { return x.id !== a.id; }); save(); renderAnnot(); document.getElementById('npMsg').textContent = 'Note deleted.';
+    });
+    var jump = li.querySelector('.np-jump');
+    if (jump) jump.addEventListener('click', function () {
+      if (!a.sec) return;
+      var k = a.lesson || 'o';
+      function go() { var art = document.querySelector('article.lsn[data-lesson="' + k + '"]'), t = art && art.querySelector('[data-sec="' + a.sec + '"]'); if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+      if (curKey !== k) { location.hash = '#lesson-' + k; setTimeout(go, 80); } else go();
+    });
+    if (focusId && a.id === focusId) setTimeout(function () { ta.focus(); }, 30);
+    return li;
+  }
+  var popId = null, addT = null;
+  var nf = { q: '', tag: 'All', hideEmpty: true, all: false };
+  function isEmptyNote(a) { return !(a.text || '').trim() && !a.quote; }
+  function notesInScope() { return S.annot.filter(function (a) { return nf.all || (a.lesson || 'o') === curKey; }); }
+  function shownNotes() {
+    var s = nf.q.trim().toLowerCase();
+    return notesInScope().slice().reverse().filter(function (a) {
+      if (nf.hideEmpty && isEmptyNote(a)) return false;
+      if (nf.tag !== 'All' && a.tag !== nf.tag) return false;
+      return !s || ((a.text || '') + ' ' + (a.quote || '')).toLowerCase().indexOf(s) >= 0;
+    });
+  }
+  function renderAnnot(focusId) {
+    var ol = document.getElementById('npList'); ol.innerHTML = '';
+    var scope = notesInScope(), rows = shownNotes();
+    if (!rows.length) ol.innerHTML = '<li class="np-empty muted">' + (scope.length ? 'No notes match. Clear the search or filters.' : 'No notes yet.') + '</li>';
+    rows.forEach(function (a) { ol.appendChild(noteItem(a, false, focusId)); });
+    var ec = scope.filter(isEmptyNote).length;
+    document.getElementById('npEmptyN').textContent = ec ? ' (' + ec + ')' : '';
+    annotCount();
+  }
+  function wide() { return window.matchMedia('(min-width:981px)').matches; }
+  function setPanel(open) {
+    annot.open = open;
+    var p = document.getElementById('notesPanel'); p.classList.toggle('open', open); p.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.getElementById('notesBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) document.getElementById('npMsg').textContent = '';
+  }
+  function addNote(quote, sec, lesson) {
+    var a = { id: 'n' + Date.now(), lesson: lesson || curKey, sec: sec || 0, quote: quote || '', text: '', tag: quote ? 'Confusing' : 'Idea', at: new Date().toISOString() };
+    S.annot.push(a); save(); popId = a.id;
+    nf.q = ''; nf.tag = 'All'; nf.hideEmpty = false;
+    document.getElementById('npSearch').value = ''; document.getElementById('npHide').checked = false;
+    document.querySelectorAll('.np-chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.tag === 'All' ? 'true' : 'false'); });
+    setPanel(true); renderAnnot(a.id);
+    document.getElementById('npList').scrollTop = 0;
+    var sel = window.getSelection(); if (sel) sel.removeAllRanges();
+    document.getElementById('selBtn').hidden = true;
+    var m = document.getElementById('npMsg'); m.textContent = 'Note added \u2713'; clearTimeout(addT); addT = setTimeout(function () { m.textContent = ''; }, 1800);
+    setTimeout(function () { popId = null; }, 800);
+  }
+  function copyNotes() {
+    var msg = document.getElementById('npMsg'), rows = notesInScope();
+    if (!rows.length) { msg.textContent = 'No notes to copy.'; return; }
+    var txt = 'Font Development, practice notes\n\n' + rows.map(function (a, i) {
+      return (i + 1) + '. [' + a.tag + '] ' + secName(a) + (a.quote ? '\n   Quote: “' + a.quote + '”' : '') + '\n   ' + (a.text || '(no text)');
+    }).join('\n\n');
+    function ok() { msg.textContent = 'Copied ' + rows.length + ' notes. Paste them into the chat.'; }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = 0; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { msg.textContent = 'Copy blocked. Use Export backup on the dashboard instead.'; } t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  }
+  function initAnnot() {
+    var btn = document.getElementById('notesBtn'), selBtn = document.getElementById('selBtn'), body = document.getElementById('lessonBody'), timer;
+    btn.addEventListener('click', function () { if (!annot.open) renderAnnot(null); setPanel(!annot.open); });
+    document.getElementById('npClose').addEventListener('click', function () { setPanel(false); btn.focus(); });
+    document.getElementById('npAdd').addEventListener('click', function () { addNote('', 0); });
+    document.getElementById('npCopy').addEventListener('click', copyNotes);
+    document.getElementById('npSearch').addEventListener('input', function (e) { nf.q = e.target.value; renderAnnot(null); });
+    document.getElementById('npHide').addEventListener('change', function (e) { nf.hideEmpty = e.target.checked; renderAnnot(null); });
+    document.getElementById('npAll').addEventListener('change', function (e) { nf.all = e.target.checked; renderAnnot(null); });
+    document.querySelectorAll('.np-chip').forEach(function (c) { c.addEventListener('click', function () { nf.tag = c.dataset.tag; document.querySelectorAll('.np-chip').forEach(function (d) { d.setAttribute('aria-pressed', d === c ? 'true' : 'false'); }); renderAnnot(null); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && annot.open) { setPanel(false); btn.focus(); } });
+    document.addEventListener('selectionchange', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (route() !== 'lesson') { selBtn.hidden = true; return; }
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) { if (document.activeElement !== selBtn) selBtn.hidden = true; return; }
+        var r = sel.getRangeAt(0);
+        if (!body.contains(r.commonAncestorContainer) || /INPUT|TEXTAREA|SELECT/.test((r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement).tagName)) { selBtn.hidden = true; return; }
+        var q = sel.toString().replace(/\s+/g, ' ').trim();
+        if (q.length < 2) { selBtn.hidden = true; return; }
+        annot.pendingQuote = q.length > 280 ? q.slice(0, 277) + '…' : q; annot.pendingSec = secOf(r.commonAncestorContainer); annot.pendingLesson = lessonOf(r.commonAncestorContainer);
+        var b = r.getBoundingClientRect();
+        selBtn.hidden = false;
+        var w = selBtn.offsetWidth || 90;
+        selBtn.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
+        selBtn.style.top = Math.max(64, b.top - 52) + 'px';
+      }, 150);
+    });
+    selBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    selBtn.addEventListener('click', function () { addNote(annot.pendingQuote, annot.pendingSec, annot.pendingLesson); });
+    renderAnnot();
+  }
+
   /* ---------- Routing ---------- */
-  function route() { return /^#lesson-1/.test(location.hash) ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : 'dashboard'; }
+  function curLesson() {
+    var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
+    if (m) return m[1];
+    return /^#start/.test(h) ? '0' : null;
+  }
+  function route() { return curLesson() !== null ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : 'dashboard'; }
   var lessonReady = false;
   function show() {
     var r = route();
     document.getElementById('view-dashboard').hidden = r !== 'dashboard';
     document.getElementById('view-lesson').hidden = r !== 'lesson';
     document.getElementById('view-reference').hidden = r !== 'reference';
+    var nl = document.getElementById('navLesson'); nl.href = '#lesson-' + S.last; nl.textContent = LSN[S.last].label;
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === r ? 'page' : 'false'); });
     stopObserving(); pauseAnims();
+    document.getElementById('notesBtn').hidden = r !== 'lesson';
+    if (r !== 'lesson') { setPanel(false); document.getElementById('selBtn').hidden = true; }
     if (r === 'dashboard') {
       renderDashboard(); document.title = 'Font Development'; window.scrollTo(0, 0);
     } else if (r === 'reference') {
-      if (!lessonReady && !ref.ready) { /* lesson init not needed */ }
       if (!ref.ready) { initReference(); decorateIcons(); }
       applyDragMode(); drawEdges(); document.title = 'Reference · Font Development'; window.scrollTo(0, 0);
     } else {
+      curKey = curLesson();
+      if (curKey !== 'o' && S.last !== curKey) { S.last = curKey; save(); nl.href = '#lesson-' + S.last; nl.textContent = LSN[S.last].label; }
+      document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        document.getElementById('lessonEyebrow').textContent = 'Module 01 · Typographic architecture · Lesson 01';
-        buildOutline(); initLab(); initExercise(); initQuiz(); initNotes(); initAnims(); initVideo(); decorateIcons();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot();
       }
-      updateOutlineMini(); setCurrent(1);
-      document.title = 'Lesson 01 · Font Development';
-      window.scrollTo(0, S.scroll[1] || 0);
+      buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
+      document.title = LSN[curKey].label + ' · Font Development';
+      window.scrollTo(0, S.scroll[curKey] || 0);
       startObserving();
       if (ref.jump) { var j = ref.jump; ref.jump = null; setTimeout(function () { var t = document.getElementById(j); if (t) t.scrollIntoView(); }, 30); }
     }
