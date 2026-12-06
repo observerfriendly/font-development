@@ -492,3 +492,15 @@ html{scroll-padding-top:120px}
 @keyframes stp-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.stp-new,.stp-draw{animation:none}.stp-stage svg{transition:none}}
 .stp-ctl button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.mnote{display:none}
+@media (min-width:1100px){
+article.has-mnotes{position:relative;padding-right:252px}
+.mnote{display:flex;gap:8px;align-items:flex-start;position:absolute;right:0;width:232px;box-sizing:border-box;padding:12px 12px 12px 16px;background:#fff;border:1px solid #ddd;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:15px;line-height:1.4}
+.mnote span{flex:1;overflow-wrap:anywhere;white-space:pre-wrap}
+.mnote button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 4px}
+}
+.gath{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+.gcard{border:1px solid var(--rule);padding:14px}
+.gcard p{margin:6px 0 0}
+.gcard .tfig{margin:12px 0 0;max-width:none}

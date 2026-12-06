@@ -883,7 +883,7 @@
     paint();
   }
   function initReference() {
-    ref.ready = true; initMap(); renderFigs(); initReview();
+    ref.ready = true; initMap(); renderFigs();
   }
 
   /* ---------- Icons ---------- */
@@ -1711,6 +1711,77 @@
     });
   }
 
+  /* ---------- Margin note bubbles ---------- */
+  var marginT;
+  function flat(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+  function marginAnchor(art, a) {
+    var scope = (a.sec && art.querySelector('[data-sec="' + a.sec + '"]')) || art, q = flat(a.quote).slice(0, 60);
+    if (q) {
+      var els = scope.querySelectorAll('li,p,tr,dt,dd,h2,h3');
+      for (var i = 0; i < els.length; i++) if (flat(els[i].innerText).indexOf(q) >= 0) return els[i];
+    }
+    return scope;
+  }
+  function renderMargin() {
+    document.querySelectorAll('.mnote').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('article.has-mnotes').forEach(function (a) { a.classList.remove('has-mnotes'); });
+    if (route() !== 'lesson') return;
+    var art = curArticle(); if (!art) return;
+    var list = S.annot.filter(function (a) { return (a.lesson || 'o') === curKey && (a.text || '').trim(); });
+    if (!list.length) return;
+    art.classList.add('has-mnotes');
+    var base = art.getBoundingClientRect().top;
+    var items = list.map(function (a) { return { a: a, y: marginAnchor(art, a).getBoundingClientRect().top - base }; }).sort(function (x, y) { return x.y - y.y; });
+    var floor = 0;
+    items.forEach(function (it) {
+      var n = document.createElement('div'); n.className = 'mnote';
+      var t = document.createElement('span'); t.textContent = it.a.text; n.appendChild(t);
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Delete note'); n.appendChild(x);
+      x.addEventListener('click', function () { var i = S.annot.indexOf(it.a); if (i >= 0) S.annot.splice(i, 1); save(); renderAnnot(null); renderMargin(); });
+      art.appendChild(n);
+      var top = Math.max(it.y, floor); n.style.top = top + 'px'; floor = top + n.offsetHeight + 10;
+    });
+  }
+  function queueMargin() { clearTimeout(marginT); marginT = setTimeout(renderMargin, 150); }
+  function initMargin() {
+    var list = document.getElementById('notesCount');
+    new MutationObserver(queueMargin).observe(list, { childList: true, characterData: true, subtree: true });
+    document.getElementById('notesPanel').addEventListener('input', queueMargin);
+    document.getElementById('notesPanel').addEventListener('click', queueMargin);
+    window.addEventListener('resize', queueMargin);
+    window.addEventListener('hashchange', queueMargin);
+    new ResizeObserver(function (e) { var w = Math.round(e[0].contentRect.height); if (w !== initMargin.h) { initMargin.h = w; queueMargin(); } }).observe(document.getElementById('lessonBody'));
+    queueMargin();
+  }
+
+  /* ---------- Reference: gathered terms ---------- */
+  function renderGathered() {
+    var host = document.getElementById('gathered'); if (!host) return;
+    host.innerHTML = '';
+    var seen = {};
+    ['0', '1', '2', '3'].forEach(function (k) {
+      var rows = [];
+      document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec]').forEach(function (sec) {
+        if (S.lessons[k].read.indexOf(+sec.dataset.sec) < 0) return;
+        sec.querySelectorAll('ul.terms li').forEach(function (li) {
+          var b = li.querySelector('b'), d = li.querySelector('span'); if (!b || !d) return;
+          var name = b.textContent.trim(); if (seen[name]) return; seen[name] = 1; rows.push([name, d.textContent.trim()]);
+        });
+      });
+      if (!rows.length) return;
+      var h = document.createElement('h3'); h.textContent = LSN[k].label + ' · ' + LSN[k].title; host.appendChild(h);
+      var grid = document.createElement('div'); grid.className = 'gath';
+      rows.forEach(function (r) {
+        var c = document.createElement('div'); c.className = 'gcard';
+        var t = document.createElement('b'); t.textContent = r[0]; var p = document.createElement('p'); p.textContent = r[1]; c.appendChild(t); c.appendChild(p);
+        if (TERM_KEYS[r[0]]) c.appendChild(termFig(TERM_KEYS[r[0]], r[0]));
+        grid.appendChild(c);
+      });
+      host.appendChild(grid);
+    });
+    if (!host.children.length) host.innerHTML = '<p class="muted">Nothing yet. Terms appear here as you read each lesson section.</p>';
+  }
+
   /* ---------- Routing ---------- */
   function curLesson() {
     var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
@@ -1733,14 +1804,14 @@
       renderDashboard(); document.title = 'Font Development'; window.scrollTo(0, 0);
     } else if (r === 'reference') {
       if (!ref.ready) { initReference(); decorateIcons(); }
-      applyDragMode(); drawEdges(); document.title = 'Reference · Font Development'; window.scrollTo(0, 0);
+      renderGathered(); applyDragMode(); drawEdges(); document.title = 'Reference · Font Development'; window.scrollTo(0, 0);
     } else {
       curKey = curLesson();
       if (curKey !== 'o' && S.last !== curKey) { S.last = curKey; save(); nl.href = '#lesson-' + S.last; nl.textContent = LSN[S.last].label; }
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initQuickNotes(); initTermFigs(); initFigSteps();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initQuickNotes(); initTermFigs(); initFigSteps(); initMargin();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
