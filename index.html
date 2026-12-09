@@ -665,6 +665,66 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="5" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="6" hidden>
+  <p class="eyebrow">Module 02 · Font file architecture · Lesson 06</p>
+  <h1>Type 1 fonts and how they become OpenType</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to say what a Type 1 font holds, what MakeOTF takes from it, and what you must check after the conversion.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a6s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Same letters, new cabinet</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Type 1</b><span>An older Adobe font format. It describes each letter’s outline as a short program.</span></li><li><b>OpenType</b><span>The modern font format from Lesson 04. One file with a directory of tables.</span></li><li><b>MakeOTF</b><span>Adobe’s compiler. It builds an OpenType font from a Type 1 font and a few helper files.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A box of recipe cards becoming a filing cabinet. The cards, the outlines, move across as they are. The cabinet adds the index and the labels.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Many publishing fonts began as Type 1. Converting them keeps the designs and makes them usable in current software. The job is to move the cards across without losing one.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a small box and write “Type 1” above it. Put three cards inside, marked A, B and C.</li><li>Draw a filing cabinet to its right with four drawers: cards, cmap, name, hmtx.</li><li>Draw an arrow between them and write “MakeOTF”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="cabinet"><svg viewBox="0 0 440 300" role="img" aria-label="A box of Type 1 cards on the left, an OpenType filing cabinet on the right, and an arrow between them"></svg><figcaption>The drawers are examples. A real font has more tables.</figcaption></figure></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://adobe-type-tools.github.io/afdko/MakeOTFUserGuide.html" target="_blank" rel="noopener">Adobe: MakeOTF user guide ↗</a></p></div></div>
+  </section>
+
+  <section id="a6s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Inside a Type 1 font</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Clear text part</b><span>The readable first part of the file. It holds the font’s general settings.</span></li><li><b>Sealed part</b><span>The second part is encrypted with a scheme called eexec. The glyph recipes are inside it.</span></li><li><b>Charstring</b><span>One glyph’s recipe: a short list of drawing commands.</span></li><li><b>hsbw</b><span>The first command on every card. It sets the left sidebearing and the width.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A cover sheet with the font’s details, then a sealed envelope of cards. Each card begins with “how wide am I?” and then draws one closed shape.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The width sits on the card itself. So a conversion that copies the outlines also copies the widths. You still check, because a separate metrics file, the AFM, keeps its own copy.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> How the envelope is sealed, the hint settings, and the full list of drawing commands. They matter later, when you debug at the byte level.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw one card and write the letter A at the top.</li><li>Write four lines under it: width and left gap, move to start, draw, close the shape.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="card"><svg viewBox="0 0 440 300" role="img" aria-label="One glyph card for the letter A with four lines: width, move, draw and close"></svg><figcaption>The numbers are examples. Source: Adobe Type 1 Font Format.</figcaption></figure></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://adobe-type-tools.github.io/font-tech-notes/pdfs/T1_SPEC.pdf" target="_blank" rel="noopener">Adobe: Type 1 Font Format ↗</a></p></div></div>
+  </section>
+
+  <section id="a6s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> What the compiler needs</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Source font</b><span>MakeOTF takes only the glyph outlines from it.</span></li><li><b>Features file</b><span>Holds layout rules for the font, such as kerning.</span></li><li><b>FontMenuNameDB</b><span>A list of the names that appear in font menus, looked up by the font’s PostScript name.</span></li><li><b>GlyphOrderAndAliasDB</b><span>A list that sets the order of the glyphs, can rename them and can give them Unicode values.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>You hand the movers the cards. They also need the labels for the new cabinet: what to call it, which drawer each card goes in, and what to write on the index.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>If a name or a glyph label is wrong or missing, the font can convert without an error and still behave badly in menus or text. These files are where most real conversion decisions are made.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw the Type 1 font as a box on the left.</li><li>Draw three small notes feeding into the arrow: names, glyph order, features.</li><li>Write .otf on the right.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://adobe-type-tools.github.io/afdko/MakeOTFUserGuide.html" target="_blank" rel="noopener">Adobe: MakeOTF user guide ↗</a></p></div></div>
+  </section>
+
+  <section id="a6s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> What to check afterwards</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>AFM</b><span>Adobe Font Metrics. A text file listing each glyph’s width.</span></li><li><b>Width check</b><span>Compare every AFM width with the new font’s advance.</span></li><li><b>Regression</b><span>A change that breaks something that used to work, such as a line that now wraps differently.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Counting the cards after the move. If the count matches, nothing fell out of the box.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Printed pages are laid out from widths. If one width changes, a line can break in a new place and a whole book can drift. The Workbench steps 4 to 7 do this check on a real font.</p></div></div>
+    <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="compare"><svg viewBox="0 0 440 300" role="img" aria-label="Two columns of glyph widths compared, with one row marked as different"></svg><figcaption>Example numbers.</figcaption></figure></div></div>
+  </section>
+
+  <section id="a6s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="6" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Type 1 stores each glyph as a short drawing recipe that begins with its width.</li><li>MakeOTF takes the outlines from the Type 1 font. You supply names, glyph order and features.</li><li>After converting, compare the AFM widths with the new font’s advances.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="6" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>

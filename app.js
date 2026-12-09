@@ -9,14 +9,15 @@
   ];
   var LESSONS = [
     'Glyph anatomy and coordinate systems', 'Ink bounds, advance and side bearings', 'Curves and overshoot',
-    'TTF, OTF and WOFF2', 'OpenType table architecture', 'Inspecting fonts with TTX',
+    'TTF, OTF and WOFF2', 'OpenType table architecture', 'Type 1 fonts and how they become OpenType',
+    'Inspecting fonts with TTX',
     'Characters, codepoints and glyph IDs', 'Character mapping and script coverage', 'Multiscript typography',
     'Engineering environment', 'Reading and modifying metadata', 'Automated font inspection',
     'GSUB and glyph substitution', 'GPOS and contextual positioning', 'Ligatures and feature development',
     'Axes, masters and interpolation', 'Variation tables and named instances', 'Responsive and kinetic typography',
     'UFO and designspace sources', 'Compiling fonts with Fontmake', 'Quality assurance and validation',
     'HarfBuzz and text shaping', 'Clusters, advances and positioning', 'Rasterization and hinting',
-    'Compression and WOFF2', 'Subsetting and unicode-range', 'Performance and font delivery',
+    'Subsetting and unicode-range', 'Performance and font delivery',
     'Generative typography systems', 'Building a font inspection tool', 'Final project: Computational type laboratory'
   ];
   var HUES = [250, 285, 320, 350, 65, 95, 135, 170, 205, 228];
@@ -32,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   var WAITING = ['The letter template and pixels', 'Spacing, metrics and optical correction'];
   var SECTIONS = ['Glyph position and metrics', 'Ink bounds and advance', 'The letter template', 'Plot a point', 'Character to glyph', 'Quiz', 'Your notes'];
@@ -44,26 +45,26 @@
     '3': { label: 'Lesson 03', short: 'L03', title: LESSONS[2], crumb: 'Module 01', sections: ['Points and handles', 'Quadratic curve', 'Cubic curve', 'Joins, counters and overshoot', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'arc', icons: ['dot', 'arc', 'lever', 'pen', 'check'] },
     '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['Inside a font file', 'Two kinds of outline', 'TTF or OTF', 'WOFF2', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'note', icons: ['note', 'arc', 'book', 'bounds', 'check'] },
     '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['The required tables', 'From character to shape', 'Measurements', 'Names and style', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'list', icons: ['list', 'crosshair', 'rsb', 'book', 'check'] },
-    '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['What is TTX', 'Dumping a font', 'Reading the XML', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'pen', 'list', 'hand', 'check', 'note'] },
-    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check', 'note'] },
-    '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['The cmap table', 'Script coverage', 'Mapping strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['Writing systems', 'Complex scripts', 'Shaping requirements', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'grid', 'hand', 'check', 'note'] },
-    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 04', sections: ['Python setup', 'FontTools basics', 'Your first script', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'hand', 'check', 'note'] },
-    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
-    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
-    '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
-    '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GPOS', 'Pair positioning', 'Mark attachment', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'pen', 'list', 'hand', 'check', 'note'] },
-    '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 05', sections: ['Ligature basics', 'Feature code', 'Testing features', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'lever', 'check', 'hand', 'check', 'note'] },
-    '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 06', sections: ['Variation axes', 'Masters', 'Interpolation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 06', sections: ['fvar and gvar', 'Named instances', 'Stat table', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '18': { label: 'Lesson 18', short: 'L18', title: LESSONS[17], crumb: 'Module 06', sections: ['Responsive type', 'Animation axes', 'Kinetic typography', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'play', icons: ['play', 'arc', 'pen', 'hand', 'check', 'note'] },
-    '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 07', sections: ['UFO format', 'Designspace files', 'Source management', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'note', icons: ['note', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 07', sections: ['Fontmake basics', 'Build configs', 'Compilation pipeline', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'pen', 'check', 'hand', 'check', 'note'] },
-    '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 07', sections: ['Fontbakery', 'Quality checks', 'Validation workflow', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
-    '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 08', sections: ['What is HarfBuzz', 'Shaping pipeline', 'Script shaping', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'hand', icons: ['hand', 'lever', 'pen', 'hand', 'check', 'note'] },
-    '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 08', sections: ['Clusters', 'Advance widths', 'Glyph positioning', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'lsb', 'rsb', 'hand', 'check', 'note'] },
-    '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 08', sections: ['Rasterization', 'Hinting basics', 'Grid fitting', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'dot', 'hand', 'check', 'note'] },
-    '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 09', sections: ['Font compression', 'WOFF2 internals', 'Brotli encoding', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'bounds', icons: ['bounds', 'pen', 'list', 'hand', 'check', 'note'] },
+    '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['Same letters, new cabinet', 'Inside a Type 1 font', 'What the compiler needs', 'What to check afterwards', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'note', 'pen', 'list', 'check'] },
+    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 03', sections: ['What is TTX', 'Dumping a font', 'Reading the XML', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'pen', 'list', 'hand', 'check', 'note'] },
+    '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check', 'note'] },
+    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Script coverage', 'Mapping strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 04', sections: ['Writing systems', 'Complex scripts', 'Shaping requirements', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'grid', 'hand', 'check', 'note'] },
+    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 04', sections: ['Python setup', 'FontTools basics', 'Your first script', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'hand', 'check', 'note'] },
+    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
+    '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
+    '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
+    '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 05', sections: ['What is GPOS', 'Pair positioning', 'Mark attachment', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'pen', 'list', 'hand', 'check', 'note'] },
+    '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 06', sections: ['Ligature basics', 'Feature code', 'Testing features', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'lever', 'check', 'hand', 'check', 'note'] },
+    '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 06', sections: ['Variation axes', 'Masters', 'Interpolation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '18': { label: 'Lesson 18', short: 'L18', title: LESSONS[17], crumb: 'Module 06', sections: ['fvar and gvar', 'Named instances', 'Stat table', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 07', sections: ['Responsive type', 'Animation axes', 'Kinetic typography', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'play', icons: ['play', 'arc', 'pen', 'hand', 'check', 'note'] },
+    '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 07', sections: ['UFO format', 'Designspace files', 'Source management', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'note', icons: ['note', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 07', sections: ['Fontmake basics', 'Build configs', 'Compilation pipeline', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'pen', 'check', 'hand', 'check', 'note'] },
+    '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 08', sections: ['Fontbakery', 'Quality checks', 'Validation workflow', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
+    '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 08', sections: ['What is HarfBuzz', 'Shaping pipeline', 'Script shaping', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'hand', icons: ['hand', 'lever', 'pen', 'hand', 'check', 'note'] },
+    '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 08', sections: ['Clusters', 'Advance widths', 'Glyph positioning', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'lsb', 'rsb', 'hand', 'check', 'note'] },
+    '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 09', sections: ['Rasterization', 'Hinting basics', 'Grid fitting', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'dot', 'hand', 'check', 'note'] },
     '26': { label: 'Lesson 26', short: 'L26', title: LESSONS[25], crumb: 'Module 09', sections: ['Subsetting', 'Unicode range', 'Subset strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lsb', icons: ['lsb', 'dot', 'pen', 'hand', 'check', 'note'] },
     '27': { label: 'Lesson 27', short: 'L27', title: LESSONS[26], crumb: 'Module 09', sections: ['Loading strategies', 'Font display', 'Performance metrics', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'flag', icons: ['flag', 'pen', 'check', 'hand', 'check', 'note'] },
     '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 10', sections: ['Generative design', 'Parameter systems', 'Typography as code', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'play', icons: ['play', 'grid', 'pen', 'hand', 'check', 'note'] },
@@ -165,7 +166,7 @@
   }
   function renderDashboard() {
     var counts = [0, 0, 0, 0];
-    ['1', '2', '3', '4', '5'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
+    ['1', '2', '3', '4', '5', '6'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
     var desc = ['Finished reading every step', 'Paper steps done and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
     document.getElementById('stages').innerHTML = STAGE_NAMES.map(function (n, i) {
       return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
@@ -401,6 +402,13 @@
       { q: 'How many handles does one segment of a CFF curve use?', a: 2, why: 'CFF uses cubic curves: two handles.' },
       { q: 'WOFF2 squeezes all the tables into how many compressed streams?', a: 1, why: 'The tables are compressed together as one Brotli stream.' }
     ],
+    '6': [
+      { q: 'A Type 1 font uses a 1,000-unit em. A glyph is 600 units wide and is set at 20 px. How many pixels wide is its advance?', a: 12, why: '600 × 20 ÷ 1000 = 12 px.' },
+      { q: 'A Type 1 font program has a readable part and a sealed (eexec) part. How many parts is that?', a: 2, why: 'The readable part comes first. After it, the sealed part holds the glyph recipes.' },
+      { q: 'A glyph card says: width 600, left sidebearing 50. Its ink ends at x = 540. What is the right sidebearing?', a: 60, why: 'RSB = width − ink right edge = 600 − 540 = 60.' },
+      { q: 'A glyph is 722 wide in the Type 1 font. After MakeOTF builds the OpenType font, what advance should that glyph have?', a: 722, why: 'The width travels with the outline, so conversion keeps it. You check this rather than assume it.' },
+      { q: 'The AFM lists 855 widths and 3 of them differ in the new OpenType font. How many match?', a: 852, why: '855 − 3 = 852.' }
+    ],
     '5': [
       { q: 'A TrueType-outline font has 250 glyphs. How many offsets are in loca?', a: 251, why: 'One per glyph plus one extra at the end: 250 + 1.' },
       { q: 'loca entry 7 is 900 and entry 8 is 960. How many bytes long is glyph 7?', a: 60, why: '960 − 900 = 60.' },
@@ -544,7 +552,7 @@
     curStepN = n; if (typeof updateSide === 'function') updateSide();
     document.querySelectorAll('#outline a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.o === String(n) ? 'true' : 'false'); });
     var C = LSN[curKey], parts = ['<b>' + C.crumb + '</b>'];
-    if (curKey === '1' || curKey === '2' || curKey === '3' || curKey === '4' || curKey === '5') parts.push('<span>Lesson 0' + curKey + '</span>');
+    if (curKey === '1' || curKey === '2' || curKey === '3' || curKey === '4' || curKey === '5' || curKey === '6') parts.push('<span>Lesson 0' + curKey + '</span>');
     parts.push('<span class="cur">' + (curKey === 'o' ? 'Section ' : 'Step ') + n + ' of ' + C.sections.length + ' · ' + C.sections[n - 1] + '</span>');
     document.getElementById('crumb').innerHTML = parts.join('<span class="sep">›</span>');
   }
@@ -1398,6 +1406,9 @@
     woff: ['A font: a directory and its tables.', 'glyf and loca can be rearranged first so they pack smaller.', 'All the tables are squeezed into one Brotli stream.', 'The packed file begins with the signature wOF2.', 'The browser unpacks it. The font works the same, though the bytes may differ.'],
     quad: ['Two on-curve points and one handle.', 'Join them with dashed lines.', 'Halve both lines and join the halves.', 'Halve the new line. That spot is the top, 350.', 'The curve passes through it.'],
     cubic: ['Two on-curve points and two handles.', 'Join them with three dashed lines.', 'Halve all three and join the halves.', 'Halve those two and join again.', 'Halve once more. That spot is the top, 450.', 'The curve passes through it.'],
+    cabinet: ['A Type 1 font is a box of recipe cards, one card per letter.', 'Each card holds the shape of one letter: its outline.', 'An OpenType font is a filing cabinet. It holds the same cards, plus an index and labels.', 'MakeOTF, the compiler, moves the cards across.', 'The labels are not on the cards. You supply them: names, glyph order and features.'],
+    card: ['One card in the box: the recipe for the letter A. These numbers are examples.', 'First line: how wide the letter is, and the gap before it.', 'Next: move to where the drawing starts.', 'Then lines and curves draw the outline.', 'Close the shape, and the card ends.'],
+    compare: ['Two lists of widths: the old AFM, and the new OpenType font.', 'Compare them row by row.', 'One row differs. That glyph changed width, so it needs a look.'],
     oshape: ['Start with the cap height line.', 'The outer loop passes slightly above and below the flat lines.', 'The inner loop cuts out the counter.', 'The two loops run in opposite directions.', 'The shaded slivers are the overshoot.']
   };
   var STEP_PTS = { quad: [[100, 0], [350, 700], [600, 0]], cubic: [[100, 0], [100, 600], [600, 600], [600, 0]] };
@@ -1412,6 +1423,37 @@
     svg.appendChild(el('polygon', { points: [x2, y2, x2 - 10 * Math.cos(a - .4), y2 - 10 * Math.sin(a - .4), x2 - 10 * Math.cos(a + .4), y2 - 10 * Math.sin(a + .4)].join(' '), fill: COL.base, class: 'stp-new' }));
   }
   var FIG_DRAW = {
+    cabinet: function (svg, step) {
+      T(svg, 90, 22, 'Type 1', { a: 'middle', size: 16, fill: '#111' });
+      figBox(svg, 20, 34, 140, 200, '', { fill: '#efefec' });
+      ['A', 'B', 'C'].forEach(function (c, i) { figBox(svg, 34, 50 + i * 54, 112, 44, c, { fill: step >= 2 ? '#f6c9c6' : '#fff' }, 2, step); });
+      if (step >= 3) {
+        T(svg, 330, 22, 'OpenType', { a: 'middle', size: 16, fill: '#111' });
+        [['CFF cards', '#f6c9c6'], ['cmap', step >= 5 ? '#d6e4fb' : '#fff'], ['name', step >= 5 ? '#d6e4fb' : '#fff'], ['hmtx', '#fff']].forEach(function (d, i) { figBox(svg, 230, 34 + i * 50, 200, 46, d[0], { fill: d[1] }, step >= 5 && i > 0 && i < 3 ? 5 : 3, step); });
+      }
+      if (step >= 4) { figArrow(svg, 164, 120, 226, 84); T(svg, 195, 148, 'MakeOTF', { a: 'middle', size: 11, fill: COL.base }); }
+      if (step >= 5) T(svg, 330, 252, 'you supply these labels', { a: 'middle', size: 14, fill: '#111' });
+    },
+    card: function (svg, step) {
+      figBox(svg, 60, 14, 320, 276, '', { fill: '#fff' });
+      T(svg, 80, 48, 'A', { size: 24, fill: '#111' });
+      var rows = [['width 722, left gap 15', 2], ['move to the start', 3], ['line, line, curve, line ...', 4], ['close the shape', 5]];
+      rows.forEach(function (r, i) {
+        if (step >= r[1]) { var y = 76 + i * 48; figBox(svg, 76, y, 288, 38, r[0], { fill: step === r[1] ? '#f6c9c6' : '#fff', size: 14 }, r[1], step); }
+      });
+      if (step >= 5) T(svg, 220, 280, 'end of card', { a: 'middle', size: 13, fill: '#595959' });
+    },
+    compare: function (svg, step) {
+      var rows = [['A', 722, 722], ['B', 667, 667], ['C', 722, 700]];
+      T(svg, 50, 32, 'glyph', { a: 'middle', size: 14, fill: '#111' }); T(svg, 145, 32, 'AFM', { a: 'middle', size: 14, fill: '#111' }); T(svg, 255, 32, 'OpenType', { a: 'middle', size: 14, fill: '#111' });
+      rows.forEach(function (r, i) {
+        var y = 46 + i * 54, bad = i === 2 && step >= 3;
+        figBox(svg, 10, y, 80, 48, r[0], { fill: '#efefec' });
+        figBox(svg, 90, y, 110, 48, String(r[1]), {});
+        figBox(svg, 200, y, 110, 48, String(r[2]), { fill: bad ? '#f6c9c6' : '#fff' }, 3, step);
+        if (step >= 2) T(svg, 322, y + 30, i === 2 ? (step >= 3 ? 'differs' : '') : 'same', { size: 13, fill: i === 2 ? COL.base : '#0f766e' });
+      });
+    },
     lookup: function (svg, step) {
       figBox(svg, 20, 30, 80, 56, 'A  (65)', { fill: '#efefec' }, 1, step);
       if (step >= 2) { figArrow(svg, 104, 58, 142, 58); figBox(svg, 146, 30, 110, 56, 'cmap', {}, 2, step); T(svg, 201, 106, 'glyph ID 36', { a: 'middle', fill: '#111', size: 14 }); }
@@ -1759,7 +1801,7 @@
     var host = document.getElementById('gathered'); if (!host) return;
     host.innerHTML = '';
     var seen = {};
-    ['0', '1', '2', '3', '4', '5'].forEach(function (k) {
+    ['0', '1', '2', '3', '4', '5', '6'].forEach(function (k) {
       var rows = [];
       document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec]').forEach(function (sec) {
         if (S.lessons[k].read.indexOf(+sec.dataset.sec) < 0) return;
