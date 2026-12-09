@@ -1424,15 +1424,15 @@
   }
   var FIG_DRAW = {
     cabinet: function (svg, step) {
-      T(svg, 90, 22, 'Type 1', { a: 'middle', size: 16, fill: '#111' });
-      figBox(svg, 20, 34, 140, 200, '', { fill: '#efefec' });
-      ['A', 'B', 'C'].forEach(function (c, i) { figBox(svg, 34, 50 + i * 54, 112, 44, c, { fill: step >= 2 ? '#f6c9c6' : '#fff' }, 2, step); });
+      T(svg, 80, 22, 'Type 1', { a: 'middle', size: 16, fill: '#111' });
+      figBox(svg, 20, 34, 120, 200, '', { fill: '#efefec' });
+      ['A', 'B', 'C'].forEach(function (c, i) { figBox(svg, 32, 50 + i * 54, 96, 44, c, { fill: step >= 2 ? '#f6c9c6' : '#fff' }, 2, step); });
       if (step >= 3) {
-        T(svg, 330, 22, 'OpenType', { a: 'middle', size: 16, fill: '#111' });
-        [['CFF cards', '#f6c9c6'], ['cmap', step >= 5 ? '#d6e4fb' : '#fff'], ['name', step >= 5 ? '#d6e4fb' : '#fff'], ['hmtx', '#fff']].forEach(function (d, i) { figBox(svg, 230, 34 + i * 50, 200, 46, d[0], { fill: d[1] }, step >= 5 && i > 0 && i < 3 ? 5 : 3, step); });
+        T(svg, 345, 22, 'OpenType', { a: 'middle', size: 16, fill: '#111' });
+        [['CFF cards', '#f6c9c6'], ['cmap', step >= 5 ? '#d6e4fb' : '#fff'], ['name', step >= 5 ? '#d6e4fb' : '#fff'], ['hmtx', '#fff']].forEach(function (d, i) { figBox(svg, 255, 34 + i * 50, 175, 46, d[0], { fill: d[1] }, step >= 5 && i > 0 && i < 3 ? 5 : 3, step); });
       }
-      if (step >= 4) { figArrow(svg, 164, 120, 226, 84); T(svg, 195, 148, 'MakeOTF', { a: 'middle', size: 11, fill: COL.base }); }
-      if (step >= 5) T(svg, 330, 252, 'you supply these labels', { a: 'middle', size: 14, fill: '#111' });
+      if (step >= 4) { figArrow(svg, 146, 120, 249, 84); T(svg, 198, 146, 'MakeOTF', { a: 'middle', size: 11, fill: COL.base }); }
+      if (step >= 5) T(svg, 345, 252, 'you supply these labels', { a: 'middle', size: 14, fill: '#111' });
     },
     card: function (svg, step) {
       figBox(svg, 60, 14, 320, 276, '', { fill: '#fff' });
