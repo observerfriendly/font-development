@@ -19,6 +19,7 @@
     <a href="#dashboard" data-nav="dashboard">Dashboard</a>
     <a href="#lesson-0" data-nav="lesson" id="navLesson">Get started</a>
     <a href="#reference" data-nav="reference">Reference</a>
+    <a href="#notes" data-nav="notes">All notes <span class="nav-count" id="navNotesCount">0</span></a>
   </nav>
   <button class="btn btn-s notes-btn" id="notesBtn" type="button" aria-expanded="false" aria-controls="notesPanel" hidden>Notes <span id="notesCount">0</span></button>
   <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
@@ -991,6 +992,14 @@
 </section>
 
 <!-- ============ REFERENCE ============ -->
+<section id="view-notes" class="view" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Your practice notes</p>
+    <h1>All notes</h1>
+    <p class="lede" id="nvLede"></p>
+    <div id="nvList"></div>
+  </div>
+</section>
 <section id="view-reference" class="view" hidden>
   <div class="wrap">
     <div class="ref-head">

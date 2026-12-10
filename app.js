@@ -1656,7 +1656,7 @@
     return C.short + ' · ' + (a.sec ? String(a.sec).padStart(2, '0') + ' ' + C.sections[a.sec - 1] : 'General');
   }
   function allNotes() { return S.annot.filter(function (a) { return (a.text || '').trim() || a.quote; }); }
-  function annotCount() { document.getElementById('notesCount').textContent = allNotes().length; }
+  function annotCount() { var n = allNotes().length; document.getElementById('notesCount').textContent = n; var nn = document.getElementById('navNotesCount'); if (nn) nn.textContent = n; }
   function noteBubble(a) {
     var li = document.createElement('li'); li.className = 'yb ynote'; li.dataset.id = a.id;
     li.innerHTML = '<div class="yn-top"><button type="button" class="yn-sec"></button><button type="button" class="yn-del" aria-label="Delete note" title="Delete note">\u00d7</button></div>' +
@@ -1824,25 +1824,54 @@
     if (!host.children.length) host.innerHTML = '<p class="muted">Nothing yet. Terms appear here as you read each lesson section.</p>';
   }
 
+  function renderNotesView() {
+    var rows = allNotes(), box = document.getElementById('nvList'), lede = document.getElementById('nvLede'); box.innerHTML = '';
+    var groups = {}; rows.forEach(function (a) { var k = a.lesson || 'o'; (groups[k] = groups[k] || []).push(a); });
+    var keys = Object.keys(groups).sort(function (x, y) { return (x === 'o' ? 99 : +x) - (y === 'o' ? 99 : +y); });
+    lede.textContent = rows.length ? rows.length + (rows.length === 1 ? ' note' : ' notes') + ' across ' + keys.length + (keys.length === 1 ? ' lesson' : ' lessons') + '. Select a note\u2019s label to jump to that spot.' : 'No notes yet. Highlight text in any lesson and choose Add note.';
+    keys.forEach(function (k) {
+      var g = groups[k].slice().sort(function (p, q) { return String(q.at).localeCompare(String(p.at)); });
+      var sec = document.createElement('section'); sec.className = 'nv-group';
+      var h = document.createElement('h2'); h.textContent = LSN[k].label + ' (' + g.length + ')'; sec.appendChild(h);
+      g.forEach(function (a) {
+        var d = document.createElement('article'); d.className = 'nv-note';
+        var top = document.createElement('div'); top.className = 'nv-top';
+        var jump = document.createElement('a'); jump.className = 'nv-jump'; jump.href = '#lesson-' + k; jump.textContent = secName(a);
+        jump.addEventListener('click', function () { setTimeout(function () { var art = document.querySelector('article.lsn[data-lesson="' + k + '"]'), el = art && (a.sec ? art.querySelector('[data-sec="' + a.sec + '"]') : null); if (el) el.scrollIntoView(); }, 150); });
+        var meta = document.createElement('span'); meta.className = 'nv-meta';
+        var dt = a.at ? new Date(a.at) : null; meta.textContent = (a.tag || 'Note') + (dt && !isNaN(dt) ? ' \u00b7 ' + dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
+        top.appendChild(jump); top.appendChild(meta); d.appendChild(top);
+        if (a.quote) { var q = document.createElement('blockquote'); q.textContent = a.quote; d.appendChild(q); }
+        var p = document.createElement('p'); p.textContent = a.text || ''; d.appendChild(p);
+        sec.appendChild(d);
+      });
+      box.appendChild(sec);
+    });
+    annotCount();
+  }
+
   /* ---------- Routing ---------- */
   function curLesson() {
     var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
     if (m) return m[1];
     return /^#start/.test(h) ? '0' : null;
   }
-  function route() { return curLesson() !== null ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : 'dashboard'; }
+  function route() { return curLesson() !== null ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : /^#notes/.test(location.hash) ? 'notes' : 'dashboard'; }
   var lessonReady = false;
   function show() {
     var r = route();
     document.getElementById('view-dashboard').hidden = r !== 'dashboard';
     document.getElementById('view-lesson').hidden = r !== 'lesson';
     document.getElementById('view-reference').hidden = r !== 'reference';
+    document.getElementById('view-notes').hidden = r !== 'notes';
     var nl = document.getElementById('navLesson'); nl.href = '#lesson-' + S.last; nl.textContent = LSN[S.last].label;
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === r ? 'page' : 'false'); });
     stopObserving(); pauseAnims();
     document.getElementById('notesBtn').hidden = r !== 'lesson';
     if (r !== 'lesson') { setPanel(false); document.getElementById('selBtn').hidden = true; }
-    if (r === 'dashboard') {
+    if (r === 'notes') {
+      renderNotesView(); document.title = 'All notes \u00b7 Font Development'; window.scrollTo(0, 0);
+    } else if (r === 'dashboard') {
       renderDashboard(); document.title = 'Font Development'; window.scrollTo(0, 0);
     } else if (r === 'reference') {
       if (!ref.ready) { initReference(); decorateIcons(); }

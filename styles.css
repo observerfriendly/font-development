@@ -494,3 +494,14 @@ html{scroll-padding-top:120px}
 .fpill.fp-good{background:var(--soft)}
 .fpill.fp-later{border-style:dashed;color:var(--muted);border-color:var(--muted)}
 .fpill .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* All notes page */
+.nav-count{display:inline-block;min-width:18px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:12px;line-height:18px;text-align:center}
+.nv-group{margin:32px 0 0}
+.nv-group h2{font-size:20px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.nv-note{padding:14px 0;border-bottom:1px solid var(--rule);max-width:760px}
+.nv-top{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.nv-jump{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.nv-meta{color:var(--muted)}
+.nv-note blockquote{margin:8px 0 0;padding:2px 0 2px 12px;border-left:3px solid var(--rule);color:var(--muted);font-size:15px}
+.nv-note p{margin:8px 0 0;font-size:16px;line-height:1.5}
