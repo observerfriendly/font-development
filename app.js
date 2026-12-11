@@ -920,11 +920,25 @@
       });
     }).catch(function () { syncStatus('Offline: sync will resume when you are back online.'); });
   }
+  function syncLink(code) { return 'https://font-development.vercel.app/#sync=' + code; }
+  /* Opening a #sync=CODE link joins this device, then returns to the dashboard. */
+  function joinFromLink() {
+    var m = /^#sync=([A-Za-z0-9]{4}(?:-[A-Za-z0-9]{4}){3})$/.exec(location.hash);
+    if (!m) return false;
+    var c = m[1].toUpperCase();
+    history.replaceState(null, '', '#dashboard');
+    if (syncCode() === c) { syncStatus('This device is already linked.'); return true; }
+    try { localStorage.setItem(KEY + ':before-sync', JSON.stringify(S)); } catch (err) {}
+    setSyncCode(c); renderSyncUi(); syncStatus('Linking this device…'); syncPull(true);
+    setTimeout(function () { var el = document.getElementById('sync'); if (el) el.scrollIntoView({ block: 'center' }); }, 300);
+    return true;
+  }
   function renderSyncUi() {
     var code = syncCode();
     document.getElementById('syncOff').hidden = !!code;
     document.getElementById('syncOn').hidden = !code;
     document.getElementById('syncCodeShow').textContent = code;
+    var link = document.getElementById('syncLink'); if (link) link.textContent = code ? syncLink(code) : '';
   }
   function initSync() {
     if (!document.getElementById('syncOn')) return;
@@ -941,8 +955,14 @@
     document.getElementById('syncStop').addEventListener('click', function () {
       setSyncCode(''); renderSyncUi(); syncStatus('Sync off on this device. Your progress stays here.');
     });
+    document.getElementById('syncShare').addEventListener('click', function () {
+      var url = syncLink(syncCode());
+      if (navigator.share) { navigator.share({ title: 'Link Font Development', url: url }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { syncStatus('Link copied. Paste it into Messages or Notes, then open it on your other devices.'); },
+        function () { syncStatus('Copy this link: ' + url); });
+    });
     renderSyncUi();
-    if (syncCode()) syncPull(false);
+    if (!joinFromLink() && syncCode()) syncPull(false);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) syncPull(false); });
   }
 

@@ -85,8 +85,12 @@
         </form>
       </div>
       <div id="syncOn" hidden>
-        <p class="small">Sync code: <code id="syncCodeShow"></code> · enter it on your other devices. Keep it private: anyone with it can see your progress and notes.</p>
-        <button class="btn btn-s" id="syncStop" type="button">Turn off on this device</button>
+        <p class="small"><b>This device is linked.</b> To link another device, open this link on it: <code id="syncLink" class="sync-link"></code></p>
+        <div class="row">
+          <button class="btn btn-s btn-p" id="syncShare" type="button">Send link to my devices</button>
+          <button class="btn btn-s" id="syncStop" type="button">Turn off on this device</button>
+        </div>
+        <p class="muted small">Or type the code on the other device: <code id="syncCodeShow"></code>. Keep both private: anyone with them can see your progress and notes.</p>
       </div>
       <p class="muted small" id="syncMsg" role="status" aria-live="polite"></p>
     </div>

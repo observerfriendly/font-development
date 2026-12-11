@@ -523,3 +523,4 @@ html{scroll-padding-top:120px}
 .sync-input{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:8px 10px;border:2px solid var(--ink);min-width:0;width:16em;max-width:100%;text-transform:uppercase}
 .sync code{font-size:15px;letter-spacing:.04em}
 .sync [hidden]{display:none!important}
+.sync-link{word-break:break-all}
