@@ -74,7 +74,22 @@
     <div class="series" id="series"></div>
 
     <h2 class="sec-h"><span class="num">04</span> Backup</h2>
-    <p class="muted">Your progress is saved in this browser only. Export a file to keep a copy or move to another device.</p>
+    <p class="muted">Your progress is saved on this device. Turn on sync to share it with your phone, laptop and the Mac app, or export a file to keep a copy.</p>
+    <div class="sync" id="sync">
+      <div id="syncOff">
+        <button class="btn btn-s btn-p" id="syncStart" type="button">Turn on sync</button>
+        <form id="syncJoin" class="row" autocomplete="off">
+          <label class="sr" for="syncInput">Sync code from another device</label>
+          <input id="syncInput" class="sync-input" placeholder="Code from another device" spellcheck="false" autocapitalize="characters">
+          <button class="btn btn-s" type="submit">Join</button>
+        </form>
+      </div>
+      <div id="syncOn" hidden>
+        <p class="small">Sync code: <code id="syncCodeShow"></code> · enter it on your other devices. Keep it private: anyone with it can see your progress and notes.</p>
+        <button class="btn btn-s" id="syncStop" type="button">Turn off on this device</button>
+      </div>
+      <p class="muted small" id="syncMsg" role="status" aria-live="polite"></p>
+    </div>
     <div class="row">
       <button class="btn btn-s" id="exportBtn" type="button">Export backup</button>
       <label class="btn btn-s" for="importFile">Import backup</label>

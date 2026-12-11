@@ -134,6 +134,8 @@
   var S = load();
   var saveTimer = null, saveEl;
   function save() {
+    S.savedAt = Date.now();
+    if (typeof syncPush === 'function') syncPush();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       var ok = true;
@@ -879,6 +881,71 @@
       r.readAsText(f); e.target.value = '';
     });
   }
+  /* ---------- Sync across devices (optional; needs a sync code) ---------- */
+  var SYNC_KEY = 'fd:sync';
+  var SYNC_API = location.protocol === 'https:' ? '/api/progress' : 'https://font-development.vercel.app/api/progress';
+  var syncTimer = null;
+  function syncCode() { try { return (JSON.parse(localStorage.getItem(SYNC_KEY) || '{}').code) || ''; } catch (e) { return ''; } }
+  function setSyncCode(c) { try { if (c) localStorage.setItem(SYNC_KEY, JSON.stringify({ code: c })); else localStorage.removeItem(SYNC_KEY); } catch (e) {} }
+  function newSyncCode() {
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = new Uint8Array(16), out = [];
+    crypto.getRandomValues(b);
+    for (var i = 0; i < 16; i++) { out.push(abc[b[i] % abc.length]); if (i % 4 === 3 && i < 15) out.push('-'); }
+    return out.join('');
+  }
+  function syncStatus(t) { var el = document.getElementById('syncMsg'); if (el) el.textContent = t; }
+  function syncPush() {
+    var code = syncCode(); if (!code) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      fetch(SYNC_API + '?code=' + code, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ state: S, savedAt: S.savedAt || Date.now() }) })
+        .then(function (r) { syncStatus(r.ok ? 'Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Sync failed; will retry on the next change.'); })
+        .catch(function () { syncStatus('Offline: changes are saved here and will sync later.'); });
+    }, 1500);
+  }
+  /* Newest copy wins. With takeRemote, a device joining a code adopts the online copy. */
+  function syncPull(takeRemote) {
+    var code = syncCode(); if (!code) return Promise.resolve();
+    return fetch(SYNC_API + '?code=' + code, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404) { syncPush(); return; }
+      if (!r.ok) throw new Error('http');
+      return r.json().then(function (d) {
+        if (takeRemote || (d.savedAt || 0) > (S.savedAt || 0)) {
+          S = merge(defaults(), migrate(d.state)); S.savedAt = d.savedAt;
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+          renderDashboard(); initLabValues();
+          syncStatus('Up to date with your other devices.');
+        } else if ((S.savedAt || 0) > (d.savedAt || 0)) { syncPush(); }
+        else syncStatus('Up to date with your other devices.');
+      });
+    }).catch(function () { syncStatus('Offline: sync will resume when you are back online.'); });
+  }
+  function renderSyncUi() {
+    var code = syncCode();
+    document.getElementById('syncOff').hidden = !!code;
+    document.getElementById('syncOn').hidden = !code;
+    document.getElementById('syncCodeShow').textContent = code;
+  }
+  function initSync() {
+    if (!document.getElementById('syncOn')) return;
+    document.getElementById('syncStart').addEventListener('click', function () {
+      setSyncCode(newSyncCode()); renderSyncUi(); syncStatus('Sync on. Enter this code on your other devices.'); syncPush();
+    });
+    document.getElementById('syncJoin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = document.getElementById('syncInput').value.trim().toUpperCase().replace(/\s+/g, '');
+      if (!/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(c)) { syncStatus('That code doesn’t look right. It has 4 groups of 4 characters.'); return; }
+      try { localStorage.setItem(KEY + ':before-sync', JSON.stringify(S)); } catch (err) {}
+      setSyncCode(c); renderSyncUi(); syncStatus('Connecting…'); syncPull(true);
+    });
+    document.getElementById('syncStop').addEventListener('click', function () {
+      setSyncCode(''); renderSyncUi(); syncStatus('Sync off on this device. Your progress stays here.');
+    });
+    renderSyncUi();
+    if (syncCode()) syncPull(false);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) syncPull(false); });
+  }
+
   function initLabValues() {
     ['size:fSize', 'upm:fUpm', 'x:fX', 'y:fY', 'base:fBase'].forEach(function (p) { var a = p.split(':'); document.getElementById(a[1]).value = S.lab[a[0]]; });
     if (lessonReady) { applyLayers(); drawLetter(); }
@@ -2113,6 +2180,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     saveEl = document.getElementById('saveState');
     initBackup();
+    initSync();
     initLessonVideos(); renderSeries();
     window.addEventListener('hashchange', show);
     if (!location.hash) history.replaceState(null, '', '#dashboard');
