@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -52,7 +52,7 @@
     '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['Inside a font file', 'Two kinds of outline', 'TTF or OTF', 'WOFF2', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'note', icons: ['note', 'arc', 'book', 'bounds', 'check'] },
     '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['The required tables', 'From character to shape', 'Measurements', 'Names and style', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'list', icons: ['list', 'crosshair', 'rsb', 'book', 'check'] },
     '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['Same letters, new cabinet', 'Inside a Type 1 font', 'What the compiler needs', 'What to check afterwards', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'note', 'pen', 'list', 'check'] },
-    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 03', sections: ['What is TTX', 'Dumping a font', 'Reading the XML', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'pen', 'list', 'hand', 'check', 'note'] },
+    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 02', sections: ['Font to text and back', 'Dumping a font', 'Reading the XML', 'Asking the XML questions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'list', 'pen', 'crosshair', 'check'] },
     '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check', 'note'] },
     '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Script coverage', 'Mapping strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
     '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 04', sections: ['Writing systems', 'Complex scripts', 'Shaping requirements', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'grid', 'hand', 'check', 'note'] },
@@ -417,6 +417,13 @@
       { q: 'A glyph card says: width 600, left sidebearing 50. Its ink ends at x = 540. What is the right sidebearing?', a: 60, why: 'RSB = width − ink right edge = 600 − 540 = 60.' },
       { q: 'A glyph is 722 wide in the Type 1 font. After MakeOTF builds the OpenType font, what advance should that glyph have?', a: 722, why: 'The width travels with the outline, so conversion keeps it. You check this rather than assume it.' },
       { q: 'The AFM lists 855 widths and 3 of them differ in the new OpenType font. How many match?', a: 852, why: '855 − 3 = 852.' }
+    ],
+    '7': [
+      { q: 'The cmap line says code="0x41". What is that number in decimal?', a: 65, why: '0x41 = 4 × 16 + 1 = 65, the code for capital A.' },
+      { q: 'Lato\u2019s H has width 1527 and xMax 1344. What is its right side bearing?', a: 183, why: 'RSB = advance − xMax = 1527 − 1344 = 183.' },
+      { q: 'Lato\u2019s H has 12 points and all of them say on="1". How many are handles (off-curve)?', a: 0, why: 'Straight lines need no handles, so none are off-curve.' },
+      { q: 'unitsPerEm is 2000. A glyph is 1000 units wide, set at 24 px. How many pixels wide is it?', a: 12, why: '1000 × 24 ÷ 2000 = 12 px.' },
+      { q: 'An XSLT list has 52 rows in the old font and 52 in the new one. 49 rows match exactly. How many widths changed?', a: 3, why: '52 − 49 = 3. Those three are the ones to investigate.' }
     ],
     '5': [
       { q: 'A TrueType-outline font has 250 glyphs. How many offsets are in loca?', a: 251, why: 'One per glyph plus one extra at the end: 250 + 1.' },

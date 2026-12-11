@@ -751,6 +751,68 @@
   </section>
 </article>
 
+<article class="lsn" data-lesson="7" hidden>
+  <p class="eyebrow">Module 02 · Font file architecture · Lesson 07</p>
+  <h1>Inspecting fonts with TTX</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to turn any font into readable text, find a glyph’s width and outline in it, and build a font back from the text.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a7s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Font to text and back</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>TTX</b><span>A command from the FontTools library. It turns a font into an XML text file, and back.</span></li><li><b>Dump</b><span>Font to text. The result is a .ttx file.</span></li><li><b>Compile</b><span>Text to font. TTX reads the .ttx file and writes a working font.</span></li><li><b>XML</b><span>Text made of nested, named tags, such as <code>&lt;head&gt;…&lt;/head&gt;</code>.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A translator for a sealed binder. Lesson 04’s tables are written in bytes no person can read. TTX reads them aloud as plain text, and can turn your edited text back into bytes.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Every table from Lesson 05 becomes something you can read, search, compare and edit in a text editor. It is the fastest way to answer “what is really inside this font?”</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>TTX comes with FontTools. In Terminal, run <code>pip install fonttools</code>, then <code>ttx --version</code>. A number such as <code>4.69.1</code> means it is ready. Lesson 11 sets up the full environment.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a closed box on the left and write “font.ttf (bytes)”.</li><li>Draw a page of lines on the right and write “font.ttx (text)”.</li><li>Draw an arrow along the top labelled “dump” and one along the bottom labelled “compile”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/ttx.html" target="_blank" rel="noopener">FontTools: TTX ↗</a></p></div></div>
+  </section>
+
+  <section id="a7s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Dumping a font</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>ttx -l font.ttf</b><span>Lists the tables: tag, checksum, length and offset. Nothing is written.</span></li><li><b>ttx -t head font.ttf</b><span>Dumps only the head table. Repeat <code>-t</code> for more tables.</span></li><li><b>ttx font.ttf</b><span>Dumps every table. Large fonts make very large files.</span></li><li><b>ttx -m font.ttf font.ttx</b><span>Merges your edited tables into a copy of the original and builds a new font.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Asking an archive for just the pages you need. The list (<code>-l</code>) is the catalogue; <code>-t</code> fetches single pages.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A full dump of a big font can run to hundreds of thousands of lines. Asking for one or two tables keeps the file small enough to read.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Part of <code>ttx -l Lato-Regular.ttf</code> (Lato 2.0, OFL):</p><p><code>head&nbsp; 0x0BB083D7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 54&nbsp;&nbsp;&nbsp;&nbsp; 268</code><br><code>hmtx&nbsp; 0x90C51A25&nbsp;&nbsp; 12092&nbsp;&nbsp;&nbsp;&nbsp; 488</code><br><code>glyf&nbsp; 0x42649D8E&nbsp; 397998&nbsp;&nbsp; 33352</code></p><p class="small muted">Tag, checksum, length in bytes, offset in bytes. These are the same columns as the table directory in Lesson 04.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write three rows: head, hmtx, glyf.</li><li>Next to each, write its length from the output above.</li><li>Circle the biggest one. That is where the outlines live.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a7s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Reading the XML</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Element</b><span>A named tag, such as <code>&lt;mtx&gt;</code> or <code>&lt;TTGlyph&gt;</code>.</span></li><li><b>Attribute</b><span>A named value inside a tag, such as <code>width="1527"</code>.</span></li><li><b>&lt;mtx&gt;</b><span>One hmtx entry: a glyph’s advance width and left side bearing.</span></li><li><b>&lt;pt on="1"&gt;</b><span>One outline point. <code>on="1"</code> is on the curve; <code>on="0"</code> is a handle.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Labelled boxes inside labelled boxes. The outer box is the table, the next is one glyph, the inner ones are its points.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s capital H, from <code>-t hmtx</code> and <code>-t glyf</code> (unitsPerEm is 2000):</p><p><code>&lt;mtx name="H" width="1527" lsb="183"/&gt;</code><br><code>&lt;TTGlyph name="H" xMin="183" yMin="0" xMax="1344" yMax="1433"&gt;</code><br><code>&nbsp;&nbsp;&lt;pt x="1344" y="1433" on="1"/&gt;</code> … 12 points, all <code>on="1"</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lesson 02, in real numbers. The left side bearing 183 equals xMin. The right side bearing is advance − xMax = 1527 − 1344 = 183. An H made of straight lines needs no handles, so every point is on the curve.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> The <code>&lt;instructions&gt;</code> block under each glyph. That is hinting, covered in Lesson 25.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a box 1527 wide. Draw the H inside it from x = 183 to x = 1344.</li><li>Label both gaps 183.</li><li>Number the 12 points of the H, going round the outline.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/glyf" target="_blank" rel="noopener">Microsoft: glyf ↗</a> · <a href="https://github.com/latofonts/lato-source" target="_blank" rel="noopener">Lato sources ↗</a></p></div></div>
+  </section>
+
+  <section id="a7s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Asking the XML questions</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>XPath</b><span>A path that points at parts of an XML file, such as <code>//hmtx/mtx[@name="H"]/@width</code>.</span></li><li><b>XSLT</b><span>A stylesheet that walks through XML and writes something new from it: a list, a table or a web page.</span></li><li><b>xmllint and xsltproc</b><span>Two small commands that run XPath and XSLT. Both come with macOS.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>XPath is a street address: it takes you to one house. XSLT is a mail merge: it visits every house on the list and fills in the same letter for each.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>xmllint --xpath 'string(//hmtx/mtx[@name="H"]/@width)' lato.ttx</code> → <code>1527</code></p><p class="small muted">A five-line XSLT stylesheet that loops over <code>//hmtx/mtx</code> and writes <code>name,width</code> per glyph turns Lato’s single-letter glyphs into a 52-row list: <code>A,1354</code> · <code>B,1293</code> · <code>C,1336</code> …</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Run the same stylesheet on the old font and the new one, then compare the two lists. That is Lesson 06’s width check, done in seconds instead of by eye. The same skill later works on UFO and publishing XML.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> XSLT 2.0 and 3.0, which need Saxon. macOS ships XSLT 1.0, which is enough for these checks.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.w3.org/TR/xpath-10/" target="_blank" rel="noopener">W3C: XPath 1.0 ↗</a> · <a href="https://www.w3.org/TR/xslt-10/" target="_blank" rel="noopener">W3C: XSLT 1.0 ↗</a></p></div></div>
+  </section>
+
+  <section id="a7s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="7" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>TTX dumps a font to XML and compiles XML back to a font.</li><li><code>-l</code> lists the tables; <code>-t</code> dumps just the ones you need.</li><li>hmtx and glyf in the XML give you widths, side bearings and points.</li><li>XPath finds one value; XSLT turns a whole table into a list you can compare.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="7" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
