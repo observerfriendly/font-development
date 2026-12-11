@@ -1,42 +1,216 @@
 {
-  "n": 27, "readMin": 5, "rowIcon": "flag", "pill": ["must", 2],
-  "lede": "By the end you will be able to choose a font format and loading strategy, and measure when text actually appears.",
-  "sections": [
-    {"title": "Delivery formats", "icon": "flag", "pill": ["must", 1], "blocks": [
-      ["words", [["WOFF", "A font wrapped with zlib compression, table by table."], ["WOFF2", "Brotli compression over the whole font, plus transforms for glyf and loca (Lesson 04)."]]],
-      ["think", "Vacuum-packing the suitcase from Lesson 26: same clothes, less space."],
-      ["real", "<p class=\"small muted\">Nimbus Sans Regular, measured with FontTools 4.69.1 and Brotli 1.2.1:</p><p><code>.otf&nbsp;&nbsp; 82,264 bytes</code><br><code>.woff&nbsp; 60,912 bytes</code><br><code>.woff2 53,552 bytes</code> (28,712 fewer than the .otf)</p>"],
-      ["why", "WOFF2 is the smallest and supported by every current browser. Ship WOFF2 for the web; keep .otf or .ttf for desktop and composition systems."],
-      ["draw", ["Draw three bars: 82,264, 60,912, 53,552.", "Label them otf, woff, woff2."]],
-      ["source", [["W3C: WOFF2", "https://www.w3.org/TR/WOFF2/"]]]
-    ]},
-    {"title": "font-display", "icon": "play", "pill": ["must", 2], "blocks": [
-      ["words", [["font-display: block", "Hide text until the web font arrives (up to a short limit)."], ["font-display: swap", "Show text at once in a fallback font, then swap when the web font arrives."], ["LCP", "Largest Contentful Paint: when the main content first appears."]]],
-      ["think", "A restaurant: block keeps you waiting at the door until your table is ready; swap seats you at the bar straight away."],
-      ["real", "<p class=\"small muted\">Real Chromium runs, slow throttled network, full 82 KB font:</p><p><code>block: text visible 2,890 ms · LCP 2,884 ms · CLS 0</code><br><code>swap&nbsp;: text visible&nbsp;&nbsp; 869 ms · LCP&nbsp;&nbsp; 864 ms · CLS 0.0009</code></p>"],
-      ["why", "With swap, readers see text two seconds sooner on a slow connection. The cost is a small shift when the font swaps in (CLS), which matching fallback metrics can shrink."],
-      ["draw", ["Draw a timeline from 0 to 3,000 ms.", "Mark when text appears with swap (869) and with block (2,890)."]]
-    ]},
-    {"title": "Loading strategies", "icon": "pen", "pill": ["good", 2], "blocks": [
-      ["words", [["Preload", "<code>&lt;link rel=\"preload\" as=\"font\" crossorigin&gt;</code>: start fetching the font before the CSS asks for it."], ["Subset + swap", "Combining Lesson 26’s smaller file with swap."]]],
-      ["think", "Phoning ahead so your table is ready when you arrive."],
-      ["real", "<p class=\"small muted\">Time until the web font is visible (swap):</p><p><code>full 82 KB font&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2,886 ms</code><br><code>latin subset 18 KB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,634 ms</code><br><code>latin subset + preload&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,235 ms</code></p>"],
-      ["why", "Each step helps: subsetting cuts download time, preload starts it sooner. Preload only fonts used on the first screen, or it delays everything else."],
-      ["skip", "Font loading APIs, caching headers and self-hosting versus font services."]
-    ]},
-    {"title": "Measuring performance", "icon": "check", "pill": ["good", 2], "blocks": [
-      ["words", [["Throttling", "Slowing the test network on purpose, to see what slow-connection users see."], ["Median of runs", "Running each test several times and taking the middle result."]]],
-      ["think", "Timing a commute on a rainy day, three times, and quoting the middle one."],
-      ["real", "<p class=\"small muted\">Method behind the numbers above: Playwright 1.65.2, headless Chromium 159, 400 kbit/s up and down, 400 ms added latency, cache off, 3 runs each, median reported.</p>"],
-      ["why", "Font performance claims mean little without the method. Write down the network, browser and run count with every number, as above."]
-    ]}
-  ],
-  "recap": ["Ship WOFF2 for the web; it is the smallest format.", "swap shows text sooner; block hides it until the font arrives.", "Subsetting and preload each shorten the wait.", "Measure with throttling and repeated runs, and record the method."],
-  "quiz": [
-    {"q": "The .otf is 82,264 bytes and the .woff2 is 53,552. How many bytes smaller is the woff2?", "a": 28712, "why": "82264 − 53552 = 28712."},
-    {"q": "Text appeared at 2,890 ms with block and 869 ms with swap. How many ms sooner with swap?", "a": 2021, "why": "2890 − 869 = 2021."},
-    {"q": "Web font visible: 1,634 ms for the subset, 1,235 ms with preload. How many ms did preload save?", "a": 399, "why": "1634 − 1235 = 399."},
-    {"q": "Full font 2,886 ms vs latin subset 1,634 ms. How many ms did subsetting save?", "a": 1252, "why": "2886 − 1634 = 1252."},
-    {"q": "Each test was run how many times before taking the median?", "a": 3, "why": "Three runs, median reported."}
-  ]
+ "n": 27,
+ "readMin": 5,
+ "rowIcon": "flag",
+ "pill": [
+  "must",
+  2
+ ],
+ "lede": "By the end you will be able to choose a font format and loading strategy, and measure when text actually appears.",
+ "sections": [
+  {
+   "title": "Delivery formats",
+   "icon": "flag",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "WOFF",
+       "A font wrapped with zlib compression, table by table."
+      ],
+      [
+       "WOFF2",
+       "Brotli compression over the whole font, plus transforms for glyf and loca (Lesson 04)."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Vacuum-packing the suitcase from Lesson 26: same clothes, less space."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Nimbus Sans Regular, measured with FontTools 4.69.1 and Brotli 1.2.1:</p><p><code>.otf&nbsp;&nbsp; 82,264 bytes</code><br><code>.woff&nbsp; 60,912 bytes</code><br><code>.woff2 53,552 bytes</code> (28,712 fewer than the .otf)</p>"
+    ],
+    [
+     "why",
+     "WOFF2 is the smallest and supported by every current browser. Ship WOFF2 for the web; keep .otf or .ttf for desktop and composition systems."
+    ],
+    [
+     "draw",
+     [
+      "Draw three bars: 82,264, 60,912, 53,552.",
+      "Label them otf, woff, woff2."
+     ]
+    ],
+    [
+     "source",
+     [
+      [
+       "W3C: WOFF2",
+       "https://www.w3.org/TR/WOFF2/"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "font-display",
+   "icon": "play",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "font-display: block",
+       "Hide text until the web font arrives (up to a short limit)."
+      ],
+      [
+       "font-display: swap",
+       "Show text at once in a fallback font, then swap when the web font arrives."
+      ],
+      [
+       "LCP",
+       "Largest Contentful Paint: when the main content first appears."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A restaurant: block keeps you waiting at the door until your table is ready; swap seats you at the bar straight away."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Real Chromium runs, slow throttled network, full 82 KB font:</p><p><code>block: text visible 2,890 ms · LCP 2,884 ms · CLS 0</code><br><code>swap&nbsp;: text visible&nbsp;&nbsp; 869 ms · LCP&nbsp;&nbsp; 864 ms · CLS 0.0009</code></p>"
+    ],
+    [
+     "why",
+     "With swap, readers see text two seconds sooner on a slow connection. The cost is a small shift when the font swaps in (CLS), which matching fallback metrics can shrink."
+    ],
+    [
+     "draw",
+     [
+      "Draw a timeline from 0 to 3,000 ms.",
+      "Mark when text appears with swap (869) and with block (2,890)."
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Loading strategies",
+   "icon": "pen",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Preload",
+       "<code>&lt;link rel=\"preload\" as=\"font\" crossorigin&gt;</code>: start fetching the font before the CSS asks for it."
+      ],
+      [
+       "Subset + swap",
+       "Combining Lesson 26’s smaller file with swap."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Phoning ahead so your table is ready when you arrive."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Time until the web font is visible (swap):</p><p><code>full 82 KB font&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2,886 ms</code><br><code>latin subset 18 KB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,634 ms</code><br><code>latin subset + preload&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,235 ms</code></p>"
+    ],
+    [
+     "why",
+     "Each step helps: subsetting cuts download time, preload starts it sooner. Preload only fonts used on the first screen, or it delays everything else."
+    ],
+    [
+     "skip",
+     "Font loading APIs, caching headers and self-hosting versus font services."
+    ]
+   ]
+  },
+  {
+   "title": "Measuring performance",
+   "icon": "check",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Throttling",
+       "Slowing the test network on purpose, to see what slow-connection users see."
+      ],
+      [
+       "Median of runs",
+       "Running each test several times and taking the middle result."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Timing a commute on a rainy day, three times, and quoting the middle one."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Method behind the numbers above: Playwright 1.65.2, headless Chromium 159, 400 kbit/s up and down, 400 ms added latency, cache off, 3 runs each, median reported.</p>"
+    ],
+    [
+     "why",
+     "Font performance claims mean little without the method. Write down the network, browser and run count with every number, as above."
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "Ship WOFF2 for the web; it is the smallest format.",
+  "swap shows text sooner; block hides it until the font arrives.",
+  "Subsetting and preload each shorten the wait.",
+  "Measure with throttling and repeated runs, and record the method."
+ ],
+ "quiz": [
+  {
+   "q": "The .otf is 82,264 bytes and the .woff2 is 53,552. How many bytes smaller is the woff2?",
+   "a": 28712,
+   "why": "82264 − 53552 = 28712."
+  },
+  {
+   "q": "Text appeared at 2,890 ms with block and 869 ms with swap. How many ms sooner with swap?",
+   "a": 2021,
+   "why": "2890 − 869 = 2021."
+  },
+  {
+   "q": "Web font visible: 1,634 ms for the subset, 1,235 ms with preload. How many ms did preload save?",
+   "a": 399,
+   "why": "1634 − 1235 = 399."
+  },
+  {
+   "q": "Full font 2,886 ms vs latin subset 1,634 ms. How many ms did subsetting save?",
+   "a": 1252,
+   "why": "2886 − 1634 = 1252."
+  },
+  {
+   "q": "Swap shows text at 869 ms but the web font arrives at 2,886 ms. For how many ms do readers see the fallback font?",
+   "a": 2017,
+   "why": "2886 − 869 = 2017 ms, which is why matching fallback metrics matters."
+  }
+ ]
 }

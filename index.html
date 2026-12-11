@@ -1588,64 +1588,6 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="20" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
-<article class="lsn" data-lesson="21" hidden>
-  <p class="eyebrow">Module 07 · Font production · Lesson 21</p>
-  <h1>Compiling fonts with Fontmake</h1>
-  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-  <p class="lede">By the end you will be able to build a variable font from a designspace with one command, and read the build log to see each step.</p>
-  <div class="meta"><span class="meta-stages"></span></div>
-
-  <section id="a21s1" data-sec="1">
-    <h2 class="sec-h"><span class="num">01</span> Fontmake basics</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Fontmake</b><span>A command that compiles UFO and designspace sources into fonts. It uses ufo2ft and FontTools underneath.</span></li><li><b>-m</b><span>Build from a designspace (many masters). <code>-u</code> builds from a single UFO.</span></li><li><b>-o</b><span>Output kind: <code>otf</code>, <code>ttf</code> or <code>variable</code>.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An oven with presets: put the recipe in, choose bake or grill, collect the result.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>fontmake -m ep08-build.designspace -o variable --output-path SourceSerif4-Handgloves-VF.ttf</code></p><p class="small muted">fontmake 3.12.2 · exit code 0 · 3.6 seconds · 13,972 bytes (a test build with only the glyphs of “Handgloves”)</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>One command, run the same way every time, replaces a series of manual steps in an editor. That repeatability is what makes a build auditable.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a box labelled designspace + 9 UFOs on the left.</li><li>Draw an oven labelled fontmake.</li><li>Draw a single .ttf coming out.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://github.com/googlefonts/fontmake" target="_blank" rel="noopener">fontmake on GitHub ↗</a></p></div></div>
-  </section>
-
-  <section id="a21s2" data-sec="2">
-    <h2 class="sec-h"><span class="num">02</span> The compilation pipeline</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Pre-processing</b><span>Cleaning glyphs before compiling, such as removing overlaps or decomposing.</span></li><li><b>cu2qu</b><span>Converts cubic curves (Lesson 03) to quadratic ones for TrueType outlines.</span></li><li><b>Base master</b><span>The master at the default location. Every other master is stored as deltas from it.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An assembly line: each station does one job, in order, and the log is the line’s timesheet.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">From the real build log:</p><p><code>Loading 9 DesignSpace source UFOs</code><br><code>Pre-processing glyphs</code><br><code>cu2qu: New spline lengths: 2: 32, 3: 64, 4: 1</code><br><code>Building OpenType tables for … (×9)</code><br><code>Index of base master: 4</code><br><code>Generating fvar · avar · MVAR · HVAR · gvar</code><br><code>Compiling variable features</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When a build fails or looks wrong, the log tells you which station broke. “Index of base master: 4” says the middle of the 3 × 3 grid (counting from 0) is the default.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw five stations in a row: load, pre-process, curves, tables, variations.</li><li>Write one log line under each.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
-  </section>
-
-  <section id="a21s3" data-sec="3">
-    <h2 class="sec-h"><span class="num">03</span> Build options that matter</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>--no-production-names</b><span>Keeps readable glyph names (a, H) instead of renaming them for production.</span></li><li><b>-i</b><span>Also writes static instances defined in the designspace.</span></li><li><b>--output-path</b><span>Where the font is written.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Oven settings. The same recipe gives a different result at a different setting, so write the settings down.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">MVAR in the log shows metrics varying across the 9 masters, for example x-height:</p><p><code>xhgt: OS/2.sxHeight [500, 508, 516, 470, 475, 487, 448, 452, 460]</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Options change the output’s names and tables. Keep the exact command, as the build log above does, next to the font it made.</p></div></div>
-    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Build configuration files, filters and custom ufo2ft steps.</p></div></div>
-  </section>
-
-  <section id="a21s4" data-sec="4">
-    <h2 class="sec-h"><span class="num">04</span> Checking the build</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Exit code</b><span>0 means the command finished without error. It doesn’t mean the font is right.</span></li><li><b>Regression check</b><span>Comparing the new build with a known-good font (Lessons 13 and 18).</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The oven timer rang. Now taste the cake.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">This build against the published Source Serif 4, 10 glyphs at 4 locations:</p><p><code>max point deviation 0 · point counts identical · advances identical</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A clean build plus a zero-difference comparison is the evidence a reviewer wants. Either alone is not enough.</p></div></div>
-  </section>
-
-  <section id="a21s5" data-sec="5">
-    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
-    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
-    <form class="quizf" data-quiz="21" novalidate>
-      <ol class="qs"></ol>
-      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
-    </form>
-    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>fontmake -m designspace -o variable builds a variable font in one command.</li><li>The log shows each step: load, pre-process, cu2qu, tables, variations, features.</li><li>Record the exact command and options with the output.</li><li>Exit code 0 is not acceptance; compare with a known-good font.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="21" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
-  </section>
-</article>
 <article class="lsn" data-lesson="22" hidden>
   <p class="eyebrow">Module 07 · Font production · Lesson 22</p>
   <h1>Quality assurance and validation</h1>
@@ -1702,6 +1644,178 @@
     </form>
     <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Font Bakery runs a standard list of checks; check-universal fits any font.</li><li>Read FAIL and WARN; SKIP means the check didn’t apply.</li><li>Triage every FAIL into fix, check or accept, with reasons.</li><li>Compare against a baseline to catch regressions.</li></ul></div></div>
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="22" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="25" hidden>
+  <p class="eyebrow">Module 08 · Text rendering · Lesson 25</p>
+  <h1>Rasterization and hinting</h1>
+  <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to explain how outlines become pixels, what hinting changes, and why it can change text width on screen.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a25s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Rasterization</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Rasterizer</b><span>Software that fills an outline into pixels. FreeType is the common open-source one.</span></li><li><b>Pixels per em (ppem)</b><span>The font size in pixels. At 12 ppem, Lato’s 2000-unit em is 12 pixels tall.</span></li><li><b>Antialiasing</b><span>Grey edge pixels that smooth the shape.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Tracing a drawing onto graph paper: the smaller the squares, the closer the copy.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s H at 12 px, rendered 1-bit by FreeType 2.13.2:</p><p><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>███████</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>At small sizes a letter has only a few pixels. Where the outline’s edges fall on the grid decides whether a stem is one crisp pixel or two blurry half-pixels.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an 8 × 8 grid.</li><li>Fill in the H from the output above.</li><li>Mark the crossbar row.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://freetype.org/freetype2/docs/glyphs/" target="_blank" rel="noopener">FreeType: glyph conventions ↗</a></p></div></div>
+  </section>
+
+  <section id="a25s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Hinting basics</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Hinting</b><span>Instructions in the font that nudge outlines onto the pixel grid at small sizes.</span></li><li><b>fpgm, prep, cvt</b><span>TrueType hinting tables: shared functions, setup program, and control values such as standard stem widths.</span></li><li><b>gasp</b><span>Says, per size range, whether to use hinting and smoothing.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A tailor adjusting a suit to the wearer: the pattern is the same, but seams move so it sits right.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s hinting tables (FontTools):</p><p><code>fpgm 2,967 bytes · prep 185 bytes · cvt 115 values</code><br><code>gasp {65535: 15}</code>: all sizes, all four flags on</p><p class="small muted">The <code>&lt;instructions&gt;</code> block you skipped in Lesson 07 is the per-glyph part.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Type 1 fonts carry hints in a different form (Lesson 06). Converting to TrueType outlines means hinting must be redone or auto-generated, or small text on screen changes.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Writing TrueType instructions, and autohinters such as ttfautohint.</p></div></div>
+  </section>
+
+  <section id="a25s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Grid fitting changes widths</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Grid fitting</b><span>Rounding positions and widths to whole pixels.</span></li><li><b>Hinted advance</b><span>The advance after rounding; it can differ from the outline’s true width.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Rounding prices to the nearest pound: each item is a little off, and a long receipt drifts.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s H, FreeType, hinted vs unhinted advance:</p><p><code>9 px:&nbsp; 7.0 vs 6.875</code><br><code>12 px: 9.0 vs 9.156 · height 8 rows vs 9</code><br><code>16 px: 12.0 vs 12.219</code><br><code>48 px: 37.0 vs 36.641</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>100 H’s at 12 px: 900 px hinted, 915.6 px unhinted. Screen previews can break lines differently from print, which uses unrounded widths. Judge line breaks on the print path.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a ruler from 0 to 10 px.</li><li>Mark 9.156 and 9.0 on it.</li><li>Write “× 100 = 15.6 px drift”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a25s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Print vs screen</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Device independent</b><span>Layout done in font units, not pixels. Print and PDF work this way.</span></li><li><b>Resolution</b><span>Print has many more dots per inch, so hinting matters much less.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A pencil sketch vs a mosaic. The sketch keeps every curve; the mosaic has to choose tiles.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>For a publishing migration, accept on device-independent widths (Lessons 13 and 24). Use hinted screen output only to check readability, never to measure line breaks.</p></div></div>
+  </section>
+
+  <section id="a25s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="25" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A rasterizer fills outlines into pixels at a given ppem.</li><li>Hinting nudges outlines to the grid using fpgm, prep, cvt and per-glyph instructions.</li><li>Grid fitting rounds advances, so screen widths can differ from print.</li><li>Measure layout in font units; use screen rendering for readability.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="25" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="28" hidden>
+  <p class="eyebrow">Module 10 · Creative engineering · Lesson 28</p>
+  <h1>Generative typography systems</h1>
+  <p class="fp-row"><span class="fpill fp-later" title="Difficulty 2 of 3"><b>Later</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to read a glyph’s outline in code, change it with a rule, and repeat the result exactly with a seed.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a28s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Outlines as data</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Pen</b><span>A FontTools object that receives a glyph’s drawing commands: moveTo, lineTo, curveTo, closePath.</span></li><li><b>RecordingPen</b><span>A pen that stores those commands as a list you can read and change.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A pen plotter’s instruction tape. Record the tape, edit it, play it back.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s o, drawn into a RecordingPen:</p><p><code>moveTo ×2 · qCurveTo ×8 · closePath ×2</code>: two contours (outside and counter), quadratic curves (Lesson 03)<br><code>36 points in total</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Once a glyph is a list of numbers, any rule can change it: jitter, round, stretch, swap curves for lines. That is generative typography.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an o with two contours.</li><li>Write the tape beside it: move, 4 curves, close; move, 4 curves, close.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/pens/index.html" target="_blank" rel="noopener">FontTools: pens ↗</a></p></div></div>
+  </section>
+
+  <section id="a28s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Rules and randomness</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Rule</b><span>A function from old points to new points, such as “move each point up to 20 units in any direction”.</span></li><li><b>Seed</b><span>The starting number of a random generator. The same seed gives the same “random” numbers every time.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Shuffling a deck in exactly the same way each time: it looks random, but you can deal the same hand again.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Jitter every point of the o by up to ±20 units in x and y, seed 7:</p><p><code>36 points moved · largest move 26.3 units</code><br><code>first three offsets with seed 7: −7.05, −13.97, 6.04, and the same again on a rerun</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>±20 in both x and y can move a point up to √(20² + 20²) ≈ 28 units diagonally, which is why the largest move is over 20. Seeds make generative work reviewable: anyone can rebuild the exact same output.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a point and a 40 × 40 box around it.</li><li>Mark the farthest corner and write “≈ 28”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a28s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Data-driven type</h2>
+    <p class="fp-row"><span class="fpill fp-later" title="Difficulty 2 of 3"><b>Later</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Data-driven</b><span>Mapping a value (weight, size, position) to a number from data.</span></li><li><b>Ink area</b><span>The filled area of a glyph in square font units, from FontTools’ StatisticsPen.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A bar chart made from letters: the data sets how heavy or wide each one is.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">“Type” in Lato, ink area per letter:</p><p><code>T 427,996 · y 389,555 · p 530,717 · e 423,070</code></p><p class="small muted">The Kinetic wave from Episode 09 maps a sine wave to wght per letter: 200, 332, 628, 865, 865, 628, 332.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Variable axes (Lessons 17–19) make data-driven type practical: you change a number, not a drawing. Keep it for headlines and graphics; body text must stay consistent.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Writing generated glyphs back into a font, and creative-coding libraries.</p></div></div>
+  </section>
+
+  <section id="a28s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Keeping it honest</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Reproducible</b><span>Someone else can rebuild the same output from your code, inputs and seed.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A recipe card with exact quantities, not “a pinch of this”.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Record the font, version, rule and seed beside every generated image. The same habit you use for builds (Lesson 21) and measurements (Lesson 27).</p></div></div>
+  </section>
+
+  <section id="a28s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="28" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A pen turns a glyph into a list of drawing commands.</li><li>A rule changes the points; a seed makes randomness repeatable.</li><li>Variable axes let data drive type without redrawing.</li><li>Record font, rule and seed so anyone can reproduce the result.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="28" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="21" hidden>
+  <p class="eyebrow">Module 07 · Font production · Lesson 21</p>
+  <h1>Compiling fonts with Fontmake</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to build a variable font from a designspace with one command, and read the build log to see each step.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a21s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Fontmake basics</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Fontmake</b><span>A command that compiles UFO and designspace sources into fonts. It uses ufo2ft and FontTools underneath.</span></li><li><b>-m</b><span>Build from a designspace (many masters). <code>-u</code> builds from a single UFO.</span></li><li><b>-o</b><span>Output kind: <code>otf</code>, <code>ttf</code> or <code>variable</code>.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An oven with presets: put the recipe in, choose bake or grill, collect the result.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>fontmake -m ep08-build.designspace -o variable --output-path SourceSerif4-Handgloves-VF.ttf</code></p><p class="small muted">fontmake 3.12.2 · exit code 0 · 3.6 seconds · 13,972 bytes (a test build with only the glyphs of “Handgloves”)</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>One command, run the same way every time, replaces a series of manual steps in an editor. That repeatability is what makes a build auditable.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a box labelled designspace + 9 UFOs on the left.</li><li>Draw an oven labelled fontmake.</li><li>Draw a single .ttf coming out.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://github.com/googlefonts/fontmake" target="_blank" rel="noopener">fontmake on GitHub ↗</a></p></div></div>
+  </section>
+
+  <section id="a21s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> The compilation pipeline</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Pre-processing</b><span>Cleaning glyphs before compiling, such as removing overlaps or decomposing.</span></li><li><b>cu2qu</b><span>Converts cubic curves (Lesson 03) to quadratic ones for TrueType outlines.</span></li><li><b>Base master</b><span>The master at the default location. Every other master is stored as deltas from it.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An assembly line: each station does one job, in order, and the log is the line’s timesheet.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">From the real build log:</p><p><code>Loading 9 DesignSpace source UFOs</code><br><code>Pre-processing glyphs</code><br><code>cu2qu: New spline lengths: 2: 32, 3: 64, 4: 1</code><br><code>Building OpenType tables for … (×9)</code><br><code>Index of base master: 4</code><br><code>Generating fvar · avar · MVAR · HVAR · gvar</code><br><code>Compiling variable features</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When a build fails or looks wrong, the log tells you which station broke. “Index of base master: 4” says the middle of the 3 × 3 grid (counting from 0) is the default.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw five stations in a row: load, pre-process, curves, tables, variations.</li><li>Write one log line under each.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a21s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Build options that matter</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>--no-production-names</b><span>Keeps readable glyph names (a, H) instead of renaming them for production.</span></li><li><b>-i</b><span>Also writes static instances defined in the designspace.</span></li><li><b>--output-path</b><span>Where the font is written.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Oven settings. The same recipe gives a different result at a different setting, so write the settings down.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">MVAR in the log shows metrics varying across the 9 masters, for example x-height:</p><p><code>xhgt: OS/2.sxHeight [500, 508, 516, 470, 475, 487, 448, 452, 460]</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Options change the output’s names and tables. Keep the exact command, as the build log above does, next to the font it made.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Build configuration files, filters and custom ufo2ft steps.</p></div></div>
+  </section>
+
+  <section id="a21s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Checking the build</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Exit code</b><span>0 means the command finished without error. It doesn’t mean the font is right.</span></li><li><b>Regression check</b><span>Comparing the new build with a known-good font (Lessons 13 and 18).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The oven timer rang. Now taste the cake.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">This build against the published Source Serif 4, 10 glyphs at 4 locations:</p><p><code>max point deviation 0 · point counts identical · advances identical</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A clean build plus a zero-difference comparison is the evidence a reviewer wants. Either alone is not enough.</p></div></div>
+  </section>
+
+  <section id="a21s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="21" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>fontmake -m designspace -o variable builds a variable font in one command.</li><li>The log shows each step: load, pre-process, cu2qu, tables, variations, features.</li><li>Record the exact command and options with the output.</li><li>Exit code 0 is not acceptance; compare with a known-good font.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="21" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
 <article class="lsn" data-lesson="23" hidden>
@@ -1804,9 +1918,9 @@
     <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
     <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Extents</b><span>A glyph’s ink box: x and y bearing, width and height (Lesson 02’s ink bounds).</span></li><li><b>--show-extents</b><span>hb-shape option that prints them as &lt;x_bearing, y_bearing, width, height&gt;.</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The footprint of each step, not just its length.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>hb-shape Lato-Regular.ttf "fifty" --show-extents</code><br><code>[fi=0+1145 &lt;49,1471,945,-1471&gt; | f_t=2+1369 &lt;47,1454,1302,-1470&gt; | y=4+1031 &lt;21,1013,994,-1356&gt;]</code></p><p class="small muted">Lato even has an ft ligature: “fifty” is 5 characters, 3 glyphs.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>hb-shape Lato-Regular.ttf "fifty" --show-extents</code><br><code>[uniFB01=0+1145 &lt;49,1471,945,-1471&gt; | glyph00091=2+1369 &lt;47,1454,1302,-1470&gt; | y=4+1031 &lt;21,1013,994,-1356&gt;]</code></p><p class="small muted">Glyph 91 has no name (glyph00091), but its cluster covers f + t: Lato has an ft ligature too. “fifty” is 5 characters, 3 glyphs.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Extents tell you whether ink reaches past the advance, which matters for clipping, tight layouts and accents on capitals.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw the fi glyph’s box 945 wide inside an advance of 1145.</li><li>Label the left bearing 49 and the space left on the right.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw the fi glyph (uniFB01)’s box 945 wide inside an advance of 1145.</li><li>Label the left bearing 49 and the space left on the right.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
   </section>
 
   <section id="a24s5" data-sec="5">
@@ -1818,63 +1932,6 @@
     </form>
     <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Clusters link each glyph back to its characters.</li><li>Advances add up to the line width and drive line breaks.</li><li>Offsets move a glyph without moving the pen.</li><li>Extents give each glyph’s ink box.</li></ul></div></div>
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="24" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
-  </section>
-</article>
-<article class="lsn" data-lesson="25" hidden>
-  <p class="eyebrow">Module 08 · Text rendering · Lesson 25</p>
-  <h1>Rasterization and hinting</h1>
-  <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-  <p class="lede">By the end you will be able to explain how outlines become pixels, what hinting changes, and why it can change text width on screen.</p>
-  <div class="meta"><span class="meta-stages"></span></div>
-
-  <section id="a25s1" data-sec="1">
-    <h2 class="sec-h"><span class="num">01</span> Rasterization</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Rasterizer</b><span>Software that fills an outline into pixels. FreeType is the common open-source one.</span></li><li><b>Pixels per em (ppem)</b><span>The font size in pixels. At 12 ppem, Lato’s 2000-unit em is 12 pixels tall.</span></li><li><b>Antialiasing</b><span>Grey edge pixels that smooth the shape.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Tracing a drawing onto graph paper: the smaller the squares, the closer the copy.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s H at 12 px, rendered 1-bit by FreeType 2.13.2:</p><p><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>███████</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>At small sizes a letter has only a few pixels. Where the outline’s edges fall on the grid decides whether a stem is one crisp pixel or two blurry half-pixels.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an 8 × 8 grid.</li><li>Fill in the H from the output above.</li><li>Mark the crossbar row.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://freetype.org/freetype2/docs/glyphs/" target="_blank" rel="noopener">FreeType: glyph conventions ↗</a></p></div></div>
-  </section>
-
-  <section id="a25s2" data-sec="2">
-    <h2 class="sec-h"><span class="num">02</span> Hinting basics</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Hinting</b><span>Instructions in the font that nudge outlines onto the pixel grid at small sizes.</span></li><li><b>fpgm, prep, cvt</b><span>TrueType hinting tables: shared functions, setup program, and control values such as standard stem widths.</span></li><li><b>gasp</b><span>Says, per size range, whether to use hinting and smoothing.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A tailor adjusting a suit to the wearer: the pattern is the same, but seams move so it sits right.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s hinting tables (FontTools):</p><p><code>fpgm 2,967 bytes · prep 185 bytes · cvt 115 values</code><br><code>gasp {65535: 15}</code>: all sizes, all four flags on</p><p class="small muted">The <code>&lt;instructions&gt;</code> block you skipped in Lesson 07 is the per-glyph part.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Type 1 fonts carry hints in a different form (Lesson 06). Converting to TrueType outlines means hinting must be redone or auto-generated, or small text on screen changes.</p></div></div>
-    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Writing TrueType instructions, and autohinters such as ttfautohint.</p></div></div>
-  </section>
-
-  <section id="a25s3" data-sec="3">
-    <h2 class="sec-h"><span class="num">03</span> Grid fitting changes widths</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Grid fitting</b><span>Rounding positions and widths to whole pixels.</span></li><li><b>Hinted advance</b><span>The advance after rounding; it can differ from the outline’s true width.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Rounding prices to the nearest pound: each item is a little off, and a long receipt drifts.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s H, FreeType, hinted vs unhinted advance:</p><p><code>9 px:&nbsp; 7.0 vs 6.875</code><br><code>12 px: 9.0 vs 9.156 · height 8 rows vs 9</code><br><code>16 px: 12.0 vs 12.219</code><br><code>48 px: 37.0 vs 36.641</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>100 H’s at 12 px: 900 px hinted, 915.6 px unhinted. Screen previews can break lines differently from print, which uses unrounded widths. Judge line breaks on the print path.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a ruler from 0 to 10 px.</li><li>Mark 9.156 and 9.0 on it.</li><li>Write “× 100 = 15.6 px drift”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
-  </section>
-
-  <section id="a25s4" data-sec="4">
-    <h2 class="sec-h"><span class="num">04</span> Print vs screen</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Device independent</b><span>Layout done in font units, not pixels. Print and PDF work this way.</span></li><li><b>Resolution</b><span>Print has many more dots per inch, so hinting matters much less.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A pencil sketch vs a mosaic. The sketch keeps every curve; the mosaic has to choose tiles.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>For a publishing migration, accept on device-independent widths (Lessons 13 and 24). Use hinted screen output only to check readability, never to measure line breaks.</p></div></div>
-  </section>
-
-  <section id="a25s5" data-sec="5">
-    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
-    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
-    <form class="quizf" data-quiz="25" novalidate>
-      <ol class="qs"></ol>
-      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
-    </form>
-    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A rasterizer fills outlines into pixels at a given ppem.</li><li>Hinting nudges outlines to the grid using fpgm, prep, cvt and per-glyph instructions.</li><li>Grid fitting rounds advances, so screen widths can differ from print.</li><li>Measure layout in font units; use screen rendering for readability.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="25" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
 <article class="lsn" data-lesson="26" hidden>
@@ -1911,7 +1968,7 @@
     <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
     <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>By text</b><span><code>--text="…"</code>: only the characters of one page. Smallest, most fragile.</span></li><li><b>By range</b><span><code>--unicodes=U+0000-00FF,…</code>: a whole script block. Safe for changing content.</span></li><li><b>Fallback gap</b><span>A character the subset doesn’t have; the browser borrows it from another font (Lesson 09).</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Packing only today’s outfit is lightest, until the weather changes.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">The page-only subset (3,740 bytes) on a page whose text later changed: the new characters fell back to another font, in the middle of words.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Real Chromium run: the page-only subset (3,740 bytes, 35 glyphs) on a page that also contains the word “Łódź”. Ł, ó and ź aren’t in the subset, and the screenshot shows the whole word set in a different, serif fallback font next to the Nimbus Sans text.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Page-only subsets suit fixed text such as a logo or headline. For content that editors change, subset by script ranges. Always keep features you need (liga, kern) with <code>--layout-features</code>.</p></div></div>
     <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Subsetting variable fonts, and keeping hinting or name records.</p></div></div>
   </section>
@@ -1994,63 +2051,6 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="27" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
-<article class="lsn" data-lesson="28" hidden>
-  <p class="eyebrow">Module 10 · Creative engineering · Lesson 28</p>
-  <h1>Generative typography systems</h1>
-  <p class="fp-row"><span class="fpill fp-later" title="Difficulty 2 of 3"><b>Later</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-  <p class="lede">By the end you will be able to read a glyph’s outline in code, change it with a rule, and repeat the result exactly with a seed.</p>
-  <div class="meta"><span class="meta-stages"></span></div>
-
-  <section id="a28s1" data-sec="1">
-    <h2 class="sec-h"><span class="num">01</span> Outlines as data</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Pen</b><span>A FontTools object that receives a glyph’s drawing commands: moveTo, lineTo, curveTo, closePath.</span></li><li><b>RecordingPen</b><span>A pen that stores those commands as a list you can read and change.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A pen plotter’s instruction tape. Record the tape, edit it, play it back.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s o, drawn into a RecordingPen:</p><p><code>moveTo ×2 · qCurveTo ×8 · closePath ×2</code>: two contours (outside and counter), quadratic curves (Lesson 03)<br><code>36 points in total</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Once a glyph is a list of numbers, any rule can change it: jitter, round, stretch, swap curves for lines. That is generative typography.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an o with two contours.</li><li>Write the tape beside it: move, 4 curves, close; move, 4 curves, close.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/pens/index.html" target="_blank" rel="noopener">FontTools: pens ↗</a></p></div></div>
-  </section>
-
-  <section id="a28s2" data-sec="2">
-    <h2 class="sec-h"><span class="num">02</span> Rules and randomness</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Rule</b><span>A function from old points to new points, such as “move each point up to 20 units in any direction”.</span></li><li><b>Seed</b><span>The starting number of a random generator. The same seed gives the same “random” numbers every time.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Shuffling a deck in exactly the same way each time: it looks random, but you can deal the same hand again.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Jitter every point of the o by up to ±20 units in x and y, seed 7:</p><p><code>36 points moved · largest move 26.3 units</code><br><code>first three offsets with seed 7: −7.05, −13.97, 6.04, and the same again on a rerun</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>±20 in both x and y can move a point up to √(20² + 20²) ≈ 28 units diagonally, which is why the largest move is over 20. Seeds make generative work reviewable: anyone can rebuild the exact same output.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a point and a 40 × 40 box around it.</li><li>Mark the farthest corner and write “≈ 28”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
-  </section>
-
-  <section id="a28s3" data-sec="3">
-    <h2 class="sec-h"><span class="num">03</span> Data-driven type</h2>
-    <p class="fp-row"><span class="fpill fp-later" title="Difficulty 2 of 3"><b>Later</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Data-driven</b><span>Mapping a value (weight, size, position) to a number from data.</span></li><li><b>Ink area</b><span>The filled area of a glyph in square font units, from FontTools’ StatisticsPen.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A bar chart made from letters: the data sets how heavy or wide each one is.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">“Type” in Lato, ink area per letter:</p><p><code>T 427,996 · y 389,555 · p 530,717 · e 423,070</code></p><p class="small muted">The Kinetic wave from Episode 09 maps a sine wave to wght per letter: 200, 332, 628, 865, 865, 628, 332.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Variable axes (Lessons 17–19) make data-driven type practical: you change a number, not a drawing. Keep it for headlines and graphics; body text must stay consistent.</p></div></div>
-    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Writing generated glyphs back into a font, and creative-coding libraries.</p></div></div>
-  </section>
-
-  <section id="a28s4" data-sec="4">
-    <h2 class="sec-h"><span class="num">04</span> Keeping it honest</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Reproducible</b><span>Someone else can rebuild the same output from your code, inputs and seed.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A recipe card with exact quantities, not “a pinch of this”.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Record the font, version, rule and seed beside every generated image. The same habit you use for builds (Lesson 21) and measurements (Lesson 27).</p></div></div>
-  </section>
-
-  <section id="a28s5" data-sec="5">
-    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
-    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
-    <form class="quizf" data-quiz="28" novalidate>
-      <ol class="qs"></ol>
-      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
-    </form>
-    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A pen turns a glyph into a list of drawing commands.</li><li>A rule changes the points; a seed makes randomness repeatable.</li><li>Variable axes let data drive type without redrawing.</li><li>Record font, rule and seed so anyone can reproduce the result.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="28" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
-  </section>
-</article>
 <article class="lsn" data-lesson="29" hidden>
   <p class="eyebrow">Module 10 · Creative engineering · Lesson 29</p>
   <h1>Building a font inspection tool</h1>
@@ -2083,7 +2083,7 @@
     <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
     <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>JSON report</b><span>Machine-readable results, one entry per font and check, saved next to the build.</span></li><li><b>Exit code</b><span>0 when every required check passes; non-zero otherwise, so scripts and CI stop.</span></li><li><b>Severity</b><span>Required checks fail the build; advisory checks only warn.</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A smoke alarm (exit code) and a written incident log (JSON): one stops people, the other explains why.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>python font_inspect.py fonts/*.otf --report report.json</code><br><code>BrokenSans-Regular.otf&nbsp; FAIL nbsp-present, FAIL family-names-match</code><br><code>4 passed · 1 failed · exit code 1</code></p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">EXAMPLE, not a real run: what your finished tool’s summary should look like for the five Lesson 13 fonts.</p><p><code>python font_inspect.py fonts/*.otf --report report.json</code><br><code>BrokenSans-Regular.otf&nbsp; FAIL nbsp-present, FAIL family-names-match</code><br><code>4 passed · 1 failed · exit code 1</code></p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>An exit code lets the tool guard a pipeline automatically. The JSON report is the evidence you attach to a sign-off (Lesson 22).</p></div></div>
     <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a traffic light: green = exit 0, red = exit 1.</li><li>Draw a page labelled report.json beside it.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
   </section>

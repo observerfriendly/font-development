@@ -4,9 +4,20 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
+function quizFromApp(n) {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const start = src.indexOf('var QUIZ_SETS = {');
+  const end = src.indexOf('\n  };', start);
+  const sets = new Function('return ' + src.slice(start + 'var QUIZ_SETS = '.length, end + 4))();
+  if (!sets[n]) throw new Error('No quiz for lesson ' + n);
+  return sets[n];
+}
+
 (async () => {
   const n = process.argv[2], shot = process.argv[3];
-  const spec = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'lessons', n + '.json'), 'utf8'));
+  // Answers come from the lesson spec when there is one (L10+), otherwise from app.js QUIZ_SETS (hand-written L01–09).
+  const specFile = path.join(__dirname, '..', 'lessons', n + '.json');
+  const spec = fs.existsSync(specFile) ? JSON.parse(fs.readFileSync(specFile, 'utf8')) : { quiz: quizFromApp(n) };
   const url = 'file://' + path.resolve(__dirname, '..', 'index.html');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });

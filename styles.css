@@ -511,3 +511,8 @@ html{scroll-padding-top:120px}
 .ep{margin:0 0 14px}.ep figcaption{font-size:14px;margin-top:2px}
 .series{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 22px;margin:12px 0 28px}
 .series-card .ep{margin-bottom:4px}.series-card p{margin:0}
+/* Phones: the nav scrolls within itself instead of pushing the page wider than the screen */
+@media (max-width:760px){
+  .top nav{min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
+}

@@ -1,41 +1,221 @@
 {
-  "n": 30, "readMin": 6, "rowIcon": "flag", "pill": ["must", 3],
-  "lede": "Put the whole course together: migrate one Type 1 font to OpenType and prove, with evidence, that nothing a reader would notice has changed.",
-  "sections": [
-    {"title": "The brief", "icon": "flag", "pill": ["must", 1], "blocks": [
-      ["words", [["Source", "A Type 1 font: .pfb or .t1 outlines plus .afm metrics (Lessons 05–06)."], ["Target", "An OpenType .otf with the same names, widths, kerning and coverage."], ["Acceptance", "Written evidence that the target can replace the source."]]],
-      ["think", "Moving house: everything must arrive, in the right rooms, and you check the inventory before signing."],
-      ["real", "<p class=\"small muted\">Practice pair already on your disk from this course:</p><p><code>NimbusRoman-Regular.t1 · NimbusRoman-Regular.afm · NimbusRoman-Regular.otf</code></p>"],
-      ["why", "This is the real job: every lesson so far is one step of it."],
-      ["draw", ["Draw two boxes: Type 1 on the left, OpenType on the right.", "Draw an arrow between them labelled “prove it”."]]
-    ]},
-    {"title": "The plan", "icon": "list", "pill": ["must", 2], "blocks": [
-      ["words", [["Step 1 · Inventory", "Names, glyph count, encoding, kerning pairs from the AFM (Lessons 05, 12)."], ["Step 2 · Convert", "Build the .otf and add features such as liga and kern (Lessons 14–16, 21)."], ["Step 3 · Compare", "Widths, coverage, names and shaping against the source (Lessons 09, 13, 23–24)."], ["Step 4 · Validate", "Your tool plus Font Bakery, with triage (Lessons 22, 29)."], ["Step 5 · Sign off", "One page: what was checked, the results, and any waivers."]]],
-      ["think", "Five rooms of the house, checked in order, each with its own list."],
-      ["real", "<p class=\"small muted\">Results you already have for this pair:</p><p><code>widths: 855 match · 0 differ</code><br><code>liga added: “fifty office” 12 characters → 9 glyphs</code><br><code>file: 107,092 → 107,212 bytes after adding liga</code></p>"],
-      ["why", "Working in this order means each step’s output is the next step’s input, and a failure points to one step."],
-      ["skip", "Hinting the converted font for screen (Lesson 25): note it as a known gap if the job is print-only."]
-    ]},
-    {"title": "The evidence pack", "icon": "note", "pill": ["must", 2], "blocks": [
-      ["words", [["Evidence pack", "A folder with the reports, commands and versions behind every claim."], ["Reproducible", "Someone else can rerun every command and get the same numbers."]]],
-      ["think", "A lab notebook: anyone can follow it and reach the same result."],
-      ["real", "<p class=\"small muted\">Suggested contents:</p><p><code>README.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; summary and sign-off</code><br><code>commands.txt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; every command, with tool versions</code><br><code>inspect.json&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; your tool’s report (Lesson 29)</code><br><code>fontbakery.txt&nbsp;&nbsp;&nbsp; results with triage (Lesson 22)</code><br><code>shaping/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; golden glyph runs, old vs new (Lesson 23)</code></p>"],
-      ["why", "A reviewer should be able to approve the migration from the pack alone, without asking you anything."],
-      ["draw", ["Draw a folder.", "List the five files inside it.", "Tick each one as you produce it."]]
-    ]},
-    {"title": "Presenting the result", "icon": "check", "pill": ["good", 1], "blocks": [
-      ["words", [["Sign-off", "A short statement: the target can replace the source for these uses, with these waivers."]]],
-      ["think", "The final inspection certificate: short, specific, signed."],
-      ["why", "Lead with the answer (pass, or pass with waivers), then the evidence. Keep the waivers specific and give a reason for each."],
-      ["source", [["Microsoft: OpenType specification", "https://learn.microsoft.com/en-us/typography/opentype/spec/"]]]
-    ]}
-  ],
-  "recap": ["Migration is inventory, convert, compare, validate, sign off.", "Every claim needs a command and a number behind it.", "Collect it all in an evidence pack someone else can rerun.", "Lead the sign-off with the answer and list each waiver with its reason."],
-  "quiz": [
-    {"q": "How many steps are in the migration plan?", "a": 5, "why": "Inventory, convert, compare, validate, sign off."},
-    {"q": "“fifty office” is 12 characters and shapes to 9 glyphs. How many characters did ligatures absorb?", "a": 3, "why": "12 − 9 = 3."},
-    {"q": "Adding liga grew the file from 107,092 to 107,212 bytes. By how many bytes?", "a": 120, "why": "107212 − 107092 = 120."},
-    {"q": "How many widths matched between the AFM and the OTF?", "a": 855, "why": "855 match, 0 differ."},
-    {"q": "How many files are in the suggested evidence pack (counting shaping/ as one)?", "a": 5, "why": "README, commands, inspect.json, fontbakery.txt, shaping/."}
-  ]
+ "n": 30,
+ "readMin": 6,
+ "rowIcon": "flag",
+ "pill": [
+  "must",
+  3
+ ],
+ "lede": "Put the whole course together: migrate one Type 1 font to OpenType and prove, with evidence, that nothing a reader would notice has changed.",
+ "sections": [
+  {
+   "title": "The brief",
+   "icon": "flag",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Source",
+       "A Type 1 font: .pfb or .t1 outlines plus .afm metrics (Lessons 05–06)."
+      ],
+      [
+       "Target",
+       "An OpenType .otf with the same names, widths, kerning and coverage."
+      ],
+      [
+       "Acceptance",
+       "Written evidence that the target can replace the source."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Moving house: everything must arrive, in the right rooms, and you check the inventory before signing."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Practice pair already on your disk from this course:</p><p><code>NimbusRoman-Regular.t1 · NimbusRoman-Regular.afm · NimbusRoman-Regular.otf</code></p>"
+    ],
+    [
+     "why",
+     "This is the real job: every lesson so far is one step of it."
+    ],
+    [
+     "draw",
+     [
+      "Draw two boxes: Type 1 on the left, OpenType on the right.",
+      "Draw an arrow between them labelled “prove it”."
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "The plan",
+   "icon": "list",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Step 1 · Inventory",
+       "Names, glyph count, encoding, kerning pairs from the AFM (Lessons 05, 12)."
+      ],
+      [
+       "Step 2 · Convert",
+       "Build the .otf and add features such as liga and kern (Lessons 14–16, 21)."
+      ],
+      [
+       "Step 3 · Compare",
+       "Widths, coverage, names and shaping against the source (Lessons 09, 13, 23–24)."
+      ],
+      [
+       "Step 4 · Validate",
+       "Your tool plus Font Bakery, with triage (Lessons 22, 29)."
+      ],
+      [
+       "Step 5 · Sign off",
+       "One page: what was checked, the results, and any waivers."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Five rooms of the house, checked in order, each with its own list."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Results you already have for this pair:</p><p><code>widths: 855 match · 0 differ</code><br><code>liga added: “fifty office” 12 characters → 9 glyphs</code><br><code>file: 107,092 → 107,212 bytes after adding liga</code></p>"
+    ],
+    [
+     "why",
+     "Working in this order means each step’s output is the next step’s input, and a failure points to one step."
+    ],
+    [
+     "skip",
+     "Hinting the converted font for screen (Lesson 25): note it as a known gap if the job is print-only."
+    ]
+   ]
+  },
+  {
+   "title": "The evidence pack",
+   "icon": "note",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Evidence pack",
+       "A folder with the reports, commands and versions behind every claim."
+      ],
+      [
+       "Reproducible",
+       "Someone else can rerun every command and get the same numbers."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A lab notebook: anyone can follow it and reach the same result."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Suggested contents:</p><p><code>README.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; summary and sign-off</code><br><code>commands.txt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; every command, with tool versions</code><br><code>inspect.json&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; your tool’s report (Lesson 29)</code><br><code>fontbakery.txt&nbsp;&nbsp;&nbsp; results with triage (Lesson 22)</code><br><code>shaping/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; golden glyph runs, old vs new (Lesson 23)</code></p>"
+    ],
+    [
+     "why",
+     "A reviewer should be able to approve the migration from the pack alone, without asking you anything."
+    ],
+    [
+     "draw",
+     [
+      "Draw a folder.",
+      "List the five files inside it.",
+      "Tick each one as you produce it."
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Presenting the result",
+   "icon": "check",
+   "pill": [
+    "good",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Sign-off",
+       "A short statement: the target can replace the source for these uses, with these waivers."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "The final inspection certificate: short, specific, signed."
+    ],
+    [
+     "why",
+     "Lead with the answer (pass, or pass with waivers), then the evidence. Keep the waivers specific and give a reason for each."
+    ],
+    [
+     "source",
+     [
+      [
+       "Microsoft: OpenType specification",
+       "https://learn.microsoft.com/en-us/typography/opentype/spec/"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "Migration is inventory, convert, compare, validate, sign off.",
+  "Every claim needs a command and a number behind it.",
+  "Collect it all in an evidence pack someone else can rerun.",
+  "Lead the sign-off with the answer and list each waiver with its reason."
+ ],
+ "quiz": [
+  {
+   "q": "The source AFM lists 855 widths. If the converted OTF matched 853 of them, how many must you investigate before sign-off?",
+   "a": 2,
+   "why": "855 − 853 = 2; every mismatch needs a fix or a written waiver."
+  },
+  {
+   "q": "“fifty office” is 12 characters and shapes to 9 glyphs. How many characters did ligatures absorb?",
+   "a": 3,
+   "why": "12 − 9 = 3."
+  },
+  {
+   "q": "Adding liga grew the file from 107,092 to 107,212 bytes. By how many bytes?",
+   "a": 120,
+   "why": "107212 − 107092 = 120."
+  },
+  {
+   "q": "How many widths matched between the AFM and the OTF?",
+   "a": 855,
+   "why": "855 match, 0 differ."
+  },
+  {
+   "q": "Font Bakery reports 5 FAILs. You fix 2 and accept 2 with written reasons. How many are still unresolved, blocking sign-off?",
+   "a": 1,
+   "why": "5 − 2 − 2 = 1."
+  }
+ ]
 }

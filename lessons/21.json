@@ -1,42 +1,225 @@
 {
-  "n": 21, "readMin": 5, "rowIcon": "stamp", "pill": ["must", 2],
-  "lede": "By the end you will be able to build a variable font from a designspace with one command, and read the build log to see each step.",
-  "sections": [
-    {"title": "Fontmake basics", "icon": "stamp", "pill": ["must", 1], "blocks": [
-      ["words", [["Fontmake", "A command that compiles UFO and designspace sources into fonts. It uses ufo2ft and FontTools underneath."], ["-m", "Build from a designspace (many masters). <code>-u</code> builds from a single UFO."], ["-o", "Output kind: <code>otf</code>, <code>ttf</code> or <code>variable</code>."]]],
-      ["think", "An oven with presets: put the recipe in, choose bake or grill, collect the result."],
-      ["real", "<p><code>fontmake -m ep08-build.designspace -o variable --output-path SourceSerif4-Handgloves-VF.ttf</code></p><p class=\"small muted\">fontmake 3.12.2 · exit code 0 · 3.6 seconds · 13,972 bytes (a test build with only the glyphs of “Handgloves”)</p>"],
-      ["why", "One command, run the same way every time, replaces a series of manual steps in an editor. That repeatability is what makes a build auditable."],
-      ["draw", ["Draw a box labelled designspace + 9 UFOs on the left.", "Draw an oven labelled fontmake.", "Draw a single .ttf coming out."]],
-      ["source", [["fontmake on GitHub", "https://github.com/googlefonts/fontmake"]]]
-    ]},
-    {"title": "The compilation pipeline", "icon": "list", "pill": ["must", 2], "blocks": [
-      ["words", [["Pre-processing", "Cleaning glyphs before compiling, such as removing overlaps or decomposing."], ["cu2qu", "Converts cubic curves (Lesson 03) to quadratic ones for TrueType outlines."], ["Base master", "The master at the default location. Every other master is stored as deltas from it."]]],
-      ["think", "An assembly line: each station does one job, in order, and the log is the line’s timesheet."],
-      ["real", "<p class=\"small muted\">From the real build log:</p><p><code>Loading 9 DesignSpace source UFOs</code><br><code>Pre-processing glyphs</code><br><code>cu2qu: New spline lengths: 2: 32, 3: 64, 4: 1</code><br><code>Building OpenType tables for … (×9)</code><br><code>Index of base master: 4</code><br><code>Generating fvar · avar · MVAR · HVAR · gvar</code><br><code>Compiling variable features</code></p>"],
-      ["why", "When a build fails or looks wrong, the log tells you which station broke. “Index of base master: 4” says the middle of the 3 × 3 grid (counting from 0) is the default."],
-      ["draw", ["Draw five stations in a row: load, pre-process, curves, tables, variations.", "Write one log line under each."]]
-    ]},
-    {"title": "Build options that matter", "icon": "pen", "pill": ["good", 2], "blocks": [
-      ["words", [["--no-production-names", "Keeps readable glyph names (a, H) instead of renaming them for production."], ["-i", "Also writes static instances defined in the designspace."], ["--output-path", "Where the font is written."]]],
-      ["think", "Oven settings. The same recipe gives a different result at a different setting, so write the settings down."],
-      ["real", "<p class=\"small muted\">MVAR in the log shows metrics varying across the 9 masters, for example x-height:</p><p><code>xhgt: OS/2.sxHeight [500, 508, 516, 470, 475, 487, 448, 452, 460]</code></p>"],
-      ["why", "Options change the output’s names and tables. Keep the exact command, as the build log above does, next to the font it made."],
-      ["skip", "Build configuration files, filters and custom ufo2ft steps."]
-    ]},
-    {"title": "Checking the build", "icon": "check", "pill": ["must", 2], "blocks": [
-      ["words", [["Exit code", "0 means the command finished without error. It doesn’t mean the font is right."], ["Regression check", "Comparing the new build with a known-good font (Lessons 13 and 18)."]]],
-      ["think", "The oven timer rang. Now taste the cake."],
-      ["real", "<p class=\"small muted\">This build against the published Source Serif 4, 10 glyphs at 4 locations:</p><p><code>max point deviation 0 · point counts identical · advances identical</code></p>"],
-      ["why", "A clean build plus a zero-difference comparison is the evidence a reviewer wants. Either alone is not enough."]
-    ]}
-  ],
-  "recap": ["fontmake -m designspace -o variable builds a variable font in one command.", "The log shows each step: load, pre-process, cu2qu, tables, variations, features.", "Record the exact command and options with the output.", "Exit code 0 is not acceptance; compare with a known-good font."],
-  "quiz": [
-    {"q": "The build loaded how many source UFOs?", "a": 9, "why": "“Loading 9 DesignSpace source UFOs”."},
-    {"q": "“Index of base master: 4”. Counting from 0, which master number is that if you count from 1?", "a": 5, "why": "Index 4 is the 5th master: the centre of the 3 × 3 grid."},
-    {"q": "cu2qu split curves into 32 two-piece, 64 three-piece and 1 four-piece splines. How many curves in total?", "a": 97, "why": "32 + 64 + 1 = 97."},
-    {"q": "x-height runs from 448 to 516 across the masters. What is the difference?", "a": 68, "why": "516 − 448 = 68."},
-    {"q": "Which exit code means the command finished without error?", "a": 0, "why": "0. It still doesn’t prove the font is right."}
-  ]
+ "n": 21,
+ "readMin": 5,
+ "rowIcon": "stamp",
+ "pill": [
+  "must",
+  2
+ ],
+ "lede": "By the end you will be able to build a variable font from a designspace with one command, and read the build log to see each step.",
+ "sections": [
+  {
+   "title": "Fontmake basics",
+   "icon": "stamp",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Fontmake",
+       "A command that compiles UFO and designspace sources into fonts. It uses ufo2ft and FontTools underneath."
+      ],
+      [
+       "-m",
+       "Build from a designspace (many masters). <code>-u</code> builds from a single UFO."
+      ],
+      [
+       "-o",
+       "Output kind: <code>otf</code>, <code>ttf</code> or <code>variable</code>."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "An oven with presets: put the recipe in, choose bake or grill, collect the result."
+    ],
+    [
+     "real",
+     "<p><code>fontmake -m ep08-build.designspace -o variable --output-path SourceSerif4-Handgloves-VF.ttf</code></p><p class=\"small muted\">fontmake 3.12.2 · exit code 0 · 3.6 seconds · 13,972 bytes (a test build with only the glyphs of “Handgloves”)</p>"
+    ],
+    [
+     "why",
+     "One command, run the same way every time, replaces a series of manual steps in an editor. That repeatability is what makes a build auditable."
+    ],
+    [
+     "draw",
+     [
+      "Draw a box labelled designspace + 9 UFOs on the left.",
+      "Draw an oven labelled fontmake.",
+      "Draw a single .ttf coming out."
+     ]
+    ],
+    [
+     "source",
+     [
+      [
+       "fontmake on GitHub",
+       "https://github.com/googlefonts/fontmake"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "The compilation pipeline",
+   "icon": "list",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Pre-processing",
+       "Cleaning glyphs before compiling, such as removing overlaps or decomposing."
+      ],
+      [
+       "cu2qu",
+       "Converts cubic curves (Lesson 03) to quadratic ones for TrueType outlines."
+      ],
+      [
+       "Base master",
+       "The master at the default location. Every other master is stored as deltas from it."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "An assembly line: each station does one job, in order, and the log is the line’s timesheet."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">From the real build log:</p><p><code>Loading 9 DesignSpace source UFOs</code><br><code>Pre-processing glyphs</code><br><code>cu2qu: New spline lengths: 2: 32, 3: 64, 4: 1</code><br><code>Building OpenType tables for … (×9)</code><br><code>Index of base master: 4</code><br><code>Generating fvar · avar · MVAR · HVAR · gvar</code><br><code>Compiling variable features</code></p>"
+    ],
+    [
+     "why",
+     "When a build fails or looks wrong, the log tells you which station broke. “Index of base master: 4” says the middle of the 3 × 3 grid (counting from 0) is the default."
+    ],
+    [
+     "draw",
+     [
+      "Draw five stations in a row: load, pre-process, curves, tables, variations.",
+      "Write one log line under each."
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Build options that matter",
+   "icon": "pen",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "--no-production-names",
+       "Keeps readable glyph names (a, H) instead of renaming them for production."
+      ],
+      [
+       "-i",
+       "Also writes static instances defined in the designspace."
+      ],
+      [
+       "--output-path",
+       "Where the font is written."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Oven settings. The same recipe gives a different result at a different setting, so write the settings down."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">MVAR in the log shows metrics varying across the 9 masters, for example x-height:</p><p><code>xhgt: OS/2.sxHeight [500, 508, 516, 470, 475, 487, 448, 452, 460]</code></p>"
+    ],
+    [
+     "why",
+     "Options change the output’s names and tables. Keep the exact command, as the build log above does, next to the font it made."
+    ],
+    [
+     "skip",
+     "Build configuration files, filters and custom ufo2ft steps."
+    ]
+   ]
+  },
+  {
+   "title": "Checking the build",
+   "icon": "check",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Exit code",
+       "0 means the command finished without error. It doesn’t mean the font is right."
+      ],
+      [
+       "Regression check",
+       "Comparing the new build with a known-good font (Lessons 13 and 18)."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "The oven timer rang. Now taste the cake."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">This build against the published Source Serif 4, 10 glyphs at 4 locations:</p><p><code>max point deviation 0 · point counts identical · advances identical</code></p>"
+    ],
+    [
+     "why",
+     "A clean build plus a zero-difference comparison is the evidence a reviewer wants. Either alone is not enough."
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "fontmake -m designspace -o variable builds a variable font in one command.",
+  "The log shows each step: load, pre-process, cu2qu, tables, variations, features.",
+  "Record the exact command and options with the output.",
+  "Exit code 0 is not acceptance; compare with a known-good font."
+ ],
+ "quiz": [
+  {
+   "q": "A 3 × 3 master grid would become how many masters if you added a width axis with 2 positions?",
+   "a": 18,
+   "why": "3 × 3 × 2 = 18: masters multiply with every axis."
+  },
+  {
+   "q": "“Index of base master: 4”. Counting from 0, which master number is that if you count from 1?",
+   "a": 5,
+   "why": "Index 4 is the 5th master: the centre of the 3 × 3 grid."
+  },
+  {
+   "q": "cu2qu split curves into 32 two-piece, 64 three-piece and 1 four-piece splines. How many curves in total?",
+   "a": 97,
+   "why": "32 + 64 + 1 = 97."
+  },
+  {
+   "q": "x-height runs from 448 to 516 across the masters. What is the difference?",
+   "a": 68,
+   "why": "516 − 448 = 68."
+  },
+  {
+   "q": "Which exit code means the command finished without error?",
+   "a": 0,
+   "why": "0. It still doesn’t prove the font is right."
+  }
+ ]
 }

@@ -437,46 +437,32 @@
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
     '30': [
-      { q: 'How many steps are in the migration plan?', a: 5, why: 'Inventory, convert, compare, validate, sign off.' },
+      { q: 'The source AFM lists 855 widths. If the converted OTF matched 853 of them, how many must you investigate before sign-off?', a: 2, why: '855 − 853 = 2; every mismatch needs a fix or a written waiver.' },
       { q: '“fifty office” is 12 characters and shapes to 9 glyphs. How many characters did ligatures absorb?', a: 3, why: '12 − 9 = 3.' },
       { q: 'Adding liga grew the file from 107,092 to 107,212 bytes. By how many bytes?', a: 120, why: '107212 − 107092 = 120.' },
       { q: 'How many widths matched between the AFM and the OTF?', a: 855, why: '855 match, 0 differ.' },
-      { q: 'How many files are in the suggested evidence pack (counting shaping/ as one)?', a: 5, why: 'README, commands, inspect.json, fontbakery.txt, shaping/.' }
+      { q: 'Font Bakery reports 5 FAILs. You fix 2 and accept 2 with written reasons. How many are still unresolved, blocking sign-off?', a: 1, why: '5 − 2 − 2 = 1.' }
     ],
     '29': [
-      { q: 'The Lesson 13 tool ran how many checks?', a: 7, why: '7 checks.' },
-      { q: 'How many checks did BrokenSans fail?', a: 2, why: 'nbsp and family names.' },
+      { q: '7 checks run on 5 fonts. How many check results does the JSON report hold?', a: 35, why: '7 × 5 = 35, one per font and check.' },
+      { q: 'Of those 35 results, BrokenSans failed 2 and every other check passed. How many passed?', a: 33, why: '35 − 2 = 33.' },
       { q: '5 fonts, one fails. How many passed?', a: 4, why: '5 − 1 = 4.' },
       { q: 'What exit code should the tool return when every required check passes?', a: 0, why: '0 means success.' },
-      { q: 'The AFM vs OTF comparison found how many differing widths?', a: 0, why: '855 match, 0 differ.' }
-    ],
-    '28': [
-      { q: 'Lato’s o has how many contours?', a: 2, why: 'Two moveTo commands: outside and counter.' },
-      { q: 'How many qCurveTo commands does the o use?', a: 8, why: 'qCurveTo × 8.' },
-      { q: 'Points move up to ±20 units in x and in y. What is the largest possible diagonal move, rounded to a whole unit?', a: 28, why: '√(20² + 20²) ≈ 28.3.' },
-      { q: 'Which letter of “Type” has the most ink: T, y, p or e? Answer with its ink area in thousands (round).', a: 531, why: 'p: 530,717, about 531 thousand.' },
-      { q: 'The wave’s heaviest letters reach which wght? (round to whole number)', a: 865, why: '865.3 → 865.' }
+      { q: 'A required check fails on one font and an advisory check warns on another. What exit code should the tool return: 0 or 1?', a: 1, why: 'Any required failure means non-zero; warnings alone wouldn’t.' }
     ],
     '27': [
       { q: 'The .otf is 82,264 bytes and the .woff2 is 53,552. How many bytes smaller is the woff2?', a: 28712, why: '82264 − 53552 = 28712.' },
       { q: 'Text appeared at 2,890 ms with block and 869 ms with swap. How many ms sooner with swap?', a: 2021, why: '2890 − 869 = 2021.' },
       { q: 'Web font visible: 1,634 ms for the subset, 1,235 ms with preload. How many ms did preload save?', a: 399, why: '1634 − 1235 = 399.' },
       { q: 'Full font 2,886 ms vs latin subset 1,634 ms. How many ms did subsetting save?', a: 1252, why: '2886 − 1634 = 1252.' },
-      { q: 'Each test was run how many times before taking the median?', a: 3, why: 'Three runs, median reported.' }
+      { q: 'Swap shows text at 869 ms but the web font arrives at 2,886 ms. For how many ms do readers see the fallback font?', a: 2017, why: '2886 − 869 = 2017 ms, which is why matching fallback metrics matters.' }
     ],
     '26': [
       { q: 'The latin subset is 18,100 bytes and latin-ext is 9,636. How much did the page with “Łódź” download?', a: 27736, why: '18100 + 9636 = 27736.' },
       { q: 'The full woff2 has 855 glyphs and latin has 236. How many glyphs were dropped?', a: 619, why: '855 − 236 = 619.' },
       { q: 'The latin subset maps 225 codepoints but has 236 glyphs. How many extra glyphs (ligatures and the like) came along?', a: 11, why: '236 − 225 = 11, kept by closure.' },
-      { q: 'How many script subsets did the split use (latin, latin-ext, greek, cyrillic)?', a: 4, why: 'Four files.' },
-      { q: 'On the English page, how many of the four subset files were downloaded?', a: 1, why: 'Only latin.' }
-    ],
-    '25': [
-      { q: 'At 12 px, Lato’s unhinted H advance is 9.156 px. What is the hinted advance?', a: 9, why: 'Rounded to 9.0 px.' },
-      { q: '100 H’s: 915.6 px unhinted, 900 px hinted. What is the drift in pixels, rounded down to a whole number?', a: 15, why: '915.6 − 900 = 15.6, which rounds down to 15.' },
-      { q: 'The 1-bit H at 12 px is how many rows tall?', a: 8, why: '8 rows in the bitmap.' },
-      { q: 'How many values does Lato’s cvt table hold?', a: 115, why: 'cvt: 115 values.' },
-      { q: 'Lato’s em is 2000 units and the size is 12 ppem. How many font units per pixel? (round)', a: 167, why: '2000 ÷ 12 = 166.7, about 167.' }
+      { q: 'The page-only subset has 35 glyphs for 29 codepoints. A new word adds 3 characters the subset lacks. How many codepoints would a rebuilt subset need?', a: 32, why: '29 + 3 = 32. Rebuilding is why page-only subsets suit fixed text.' },
+      { q: 'A site serves latin (18,100 bytes) and latin-ext (9,636 bytes). A Greek page loads neither. How many bytes does it download from these two files?', a: 0, why: 'unicode-range only downloads files whose ranges the page uses.' }
     ],
     '24': [
       { q: 'In “office”, the ffi glyph has cluster 1 and the next glyph has cluster 4. How many characters does ffi cover?', a: 3, why: '4 − 1 = 3.' },
@@ -490,7 +476,28 @@
       { q: 'How many glyphs does “Wave” shape to?', a: 4, why: 'W, a, v, e.' },
       { q: 'Lato’s em is 2000 units. At 20 px, how many pixels wide is “Wave” with kerning? (round to whole pixels)', a: 50, why: '4991 × 20 ÷ 2000 = 49.9, about 50 px.' },
       { q: 'Which glyph ID does e + combining acute become in Lato?', a: 2256, why: 'Normalization composes it to é, glyph 2256 (Lesson 08).' },
-      { q: 'How many pipeline steps are listed: segment, normalize, cmap, GSUB, GPOS?', a: 5, why: 'Five.' }
+      { q: 'In “Wave”, the kerned W advance is 1958 and the unkerned is 2071. How many units of kerning sit between W and a?', a: -113, why: '1958 − 2071 = −113: the pair is pulled together.' }
+    ],
+    '21': [
+      { q: 'A 3 × 3 master grid would become how many masters if you added a width axis with 2 positions?', a: 18, why: '3 × 3 × 2 = 18: masters multiply with every axis.' },
+      { q: '“Index of base master: 4”. Counting from 0, which master number is that if you count from 1?', a: 5, why: 'Index 4 is the 5th master: the centre of the 3 × 3 grid.' },
+      { q: 'cu2qu split curves into 32 two-piece, 64 three-piece and 1 four-piece splines. How many curves in total?', a: 97, why: '32 + 64 + 1 = 97.' },
+      { q: 'x-height runs from 448 to 516 across the masters. What is the difference?', a: 68, why: '516 − 448 = 68.' },
+      { q: 'Which exit code means the command finished without error?', a: 0, why: '0. It still doesn’t prove the font is right.' }
+    ],
+    '28': [
+      { q: 'Lato’s o has how many contours?', a: 2, why: 'Two moveTo commands: outside and counter.' },
+      { q: 'How many qCurveTo commands does the o use?', a: 8, why: 'qCurveTo × 8.' },
+      { q: 'Points move up to ±20 units in x and in y. What is the largest possible diagonal move, rounded to a whole unit?', a: 28, why: '√(20² + 20²) ≈ 28.3.' },
+      { q: 'Which letter of “Type” has the most ink: T, y, p or e? Answer with its ink area in thousands (round).', a: 531, why: 'p: 530,717, about 531 thousand.' },
+      { q: 'The wave’s heaviest letters reach which wght? (round to whole number)', a: 865, why: '865.3 → 865.' }
+    ],
+    '25': [
+      { q: 'At 12 px, Lato’s unhinted H advance is 9.156 px. What is the hinted advance?', a: 9, why: 'Rounded to 9.0 px.' },
+      { q: '100 H’s: 915.6 px unhinted, 900 px hinted. What is the drift in pixels, rounded down to a whole number?', a: 15, why: '915.6 − 900 = 15.6, which rounds down to 15.' },
+      { q: 'The 1-bit H at 12 px is how many rows tall?', a: 8, why: '8 rows in the bitmap.' },
+      { q: 'How many values does Lato’s cvt table hold?', a: 115, why: 'cvt: 115 values.' },
+      { q: 'Lato’s em is 2000 units and the size is 12 ppem. How many font units per pixel? (round)', a: 167, why: '2000 ÷ 12 = 166.7, about 167.' }
     ],
     '22': [
       { q: 'Font Bakery ran 127 checks on Lato. 68 passed and 43 were skipped. How many produced FAIL, WARN or INFO?', a: 16, why: '127 − 68 − 43 = 16 (5 + 7 + 4).' },
@@ -498,13 +505,6 @@
       { q: 'Of the checks that actually applied (127 − 43 skipped), how many is that?', a: 84, why: '127 − 43 = 84.' },
       { q: 'How many ERROR or FATAL results were there?', a: 0, why: 'ERROR 0, FATAL 0.' },
       { q: 'A rebuild gives 6 FAILs where the baseline had 5. How many new FAILs to investigate?', a: 1, why: '6 − 5 = 1 regression.' }
-    ],
-    '21': [
-      { q: 'The build loaded how many source UFOs?', a: 9, why: '“Loading 9 DesignSpace source UFOs”.' },
-      { q: '“Index of base master: 4”. Counting from 0, which master number is that if you count from 1?', a: 5, why: 'Index 4 is the 5th master: the centre of the 3 × 3 grid.' },
-      { q: 'cu2qu split curves into 32 two-piece, 64 three-piece and 1 four-piece splines. How many curves in total?', a: 97, why: '32 + 64 + 1 = 97.' },
-      { q: 'x-height runs from 448 to 516 across the masters. What is the difference?', a: 68, why: '516 − 448 = 68.' },
-      { q: 'Which exit code means the command finished without error?', a: 0, why: '0. It still doesn’t prove the font is right.' }
     ],
     '20': [
       { q: 'The a.glif has 63 points and 27 are on-curve. How many are handles?', a: 36, why: '63 − 27 = 36.' },
@@ -767,7 +767,7 @@
     curStepN = n; if (typeof updateSide === 'function') updateSide();
     document.querySelectorAll('#outline a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.o === String(n) ? 'true' : 'false'); });
     var C = LSN[curKey], parts = ['<b>' + C.crumb + '</b>'];
-    if (curKey === '1' || curKey === '2' || curKey === '3' || curKey === '4' || curKey === '5' || curKey === '6') parts.push('<span>Lesson 0' + curKey + '</span>');
+    if (/^Lesson /.test(C.label || '')) parts.push('<span>' + C.label + '</span>');
     parts.push('<span class="cur">' + (curKey === 'o' ? 'Section ' : 'Step ') + n + ' of ' + C.sections.length + ' · ' + C.sections[n - 1] + '</span>');
     document.getElementById('crumb').innerHTML = parts.join('<span class="sep">›</span>');
   }
