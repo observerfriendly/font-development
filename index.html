@@ -995,6 +995,66 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="10" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="11" hidden>
+  <p class="eyebrow">Module 04 · Python and FontTools · Lesson 11</p>
+  <h1>Engineering environment</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+  <p class="lede">By the end you will have a project folder with its own Python, FontTools installed, and a five-line script that reports on any font.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a11s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> A folder with its own Python</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Python</b><span>The language most font tools are written in. macOS can install it with Homebrew or uv.</span></li><li><b>Virtual environment</b><span>A private copy of Python inside one project folder, usually called .venv.</span></li><li><b>Terminal</b><span>The app where you type commands such as <code>python3 --version</code>.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A workbench per job. Each project gets its own drawer of tools, so upgrading a tool for one job never breaks another.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>In Terminal: <code>mkdir font-lab &amp;&amp; cd font-lab</code>, then <code>python3 -m venv .venv</code>, then <code>source .venv/bin/activate</code>. The prompt now starts with <code>(.venv)</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Font work depends on exact tool versions. A width check that passes with one FontTools version should pass again next month, on any machine.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a folder labelled font-lab.</li><li>Inside it, draw a smaller box labelled .venv with “python” and “fonttools” in it.</li><li>Next to it, draw a second folder with its own .venv.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Python: venv ↗</a></p></div></div>
+  </section>
+
+  <section id="a11s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Installing FontTools</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>pip</b><span>Python’s installer. <code>pip install fonttools</code> fetches the library and the <code>ttx</code> command.</span></li><li><b>Extras</b><span>Optional parts in brackets: <code>fonttools[woff,unicode,ufo]</code> adds WOFF2, Unicode data and UFO support.</span></li><li><b>Version</b><span>Check with <code>ttx --version</code>. This course uses 4.69.1.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Buying one toolbox that already has the screwdriver (ttx), the measuring tape (subset) and the level (inspection) inside.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>With the environment active: <code>pip install "fonttools[woff,unicode,ufo]"</code>, then <code>ttx --version</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lessons 07 to 10 used ttx; everything from here on uses the same library from Python, where you can loop over thousands of glyphs at once.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/" target="_blank" rel="noopener">FontTools documentation ↗</a></p></div></div>
+  </section>
+
+  <section id="a11s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Your first script</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>TTFont</b><span>The FontTools object for one font file. You open it with <code>TTFont("file.ttf")</code>.</span></li><li><b>font["head"]</b><span>Gives you one table, with its fields as Python attributes.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Asking the font questions out loud instead of reading its whole file.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">first.py:</p><p><code>from fontTools.ttLib import TTFont</code><br><code>font = TTFont(sys.argv[1])</code><br><code>print("Family:", font["name"].getBestFamilyName())</code><br><code>print("Glyphs:", font["maxp"].numGlyphs)</code><br><code>print("UPM:", font["head"].unitsPerEm)</code></p><p class="small muted">Run <code>python first.py Lato-Regular.ttf</code>:</p><p><code>Family: Lato · Glyphs: 3023 · UPM: 2000</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The same numbers you found by hand in Lessons 05, 07 and 08, now in one command. Point it at a folder of 300 fonts and you have an inventory.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write three questions: family name? glyph count? units per em?</li><li>Next to each, write the table that answers it: name, maxp, head.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/ttLib/index.html" target="_blank" rel="noopener">FontTools: ttLib ↗</a></p></div></div>
+  </section>
+
+  <section id="a11s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Keeping it repeatable</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>requirements.txt</b><span>A file listing the exact versions, such as <code>fonttools==4.69.1</code>.</span></li><li><b>Git</b><span>Version control. It records every change to your scripts and fonts with a message.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A recipe card for the workbench. Anyone can rebuild the same bench from it.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p><code>pip freeze &gt; requirements.txt</code>, then <code>git init</code> and <code>git add . &amp;&amp; git commit -m "First script"</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>In migration work you must be able to show which tool version produced a result. A pinned file and a commit history are that proof.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a card labelled requirements.txt with one line: fonttools==4.69.1.</li><li>Draw a timeline of three dots labelled with commit messages.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a11s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Four short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="11" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Give each project its own virtual environment.</li><li>pip install fonttools brings the library and ttx.</li><li>TTFont opens a font; font["tag"] gives one table.</li><li>Pin versions and use Git so results can be reproduced.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="11" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

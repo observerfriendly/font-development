@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -56,7 +56,7 @@
     '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Glyphs without a codepoint', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check'] },
     '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Subtables and formats', 'Script coverage', 'When a character is missing', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check'] },
     '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 00', sections: ['Many ways to write', 'Joining scripts: Arabic', 'Reordering and conjuncts: Devanagari', 'Setting many scripts together', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'lever', 'grid', 'check'] },
-    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 04', sections: ['Python setup', 'FontTools basics', 'Your first script', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'hand', 'check', 'note'] },
+    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 00', sections: ['A folder with its own Python', 'Installing FontTools', 'Your first script', 'Keeping it repeatable', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'check', 'check'] },
     '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
     '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
     '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
@@ -434,6 +434,12 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '11': [
+      { q: 'The script reports 3,023 glyphs. What is the highest glyph ID?', a: 3022, why: 'IDs count from 0: 3023 − 1 = 3022.' },
+      { q: 'font.keys() returns 17 names, one of which is GlyphOrder (not a real table). How many tables does Lato have?', a: 16, why: '17 − 1 = 16, the same count ttx -l lists.' },
+      { q: 'FontTools version 4.69.1: what is the major version number?', a: 4, why: 'The first number is the major version.' },
+      { q: 'You run three projects, each with its own virtual environment. How many .venv folders is that?', a: 3, why: 'One per project.' }
+    ],
     '10': [
       { q: 'سلام has 4 characters and shapes to 3 glyphs. How many fewer glyphs than characters?', a: 1, why: '4 − 3 = 1: lam and alef became one glyph.' },
       { q: 'How many contextual forms can one Arabic letter have at most?', a: 4, why: 'Isolated, initial, medial and final.' },
