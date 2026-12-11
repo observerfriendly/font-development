@@ -505,3 +505,9 @@ html{scroll-padding-top:120px}
 .nv-meta{color:var(--muted)}
 .nv-note blockquote{margin:8px 0 0;padding:2px 0 2px 12px;border-left:3px solid var(--rule);color:var(--muted);font-size:15px}
 .nv-note p{margin:8px 0 0;font-size:16px;line-height:1.5}
+
+/* video series */
+.video video{position:absolute;inset:0;width:100%;height:100%;background:#111;display:block}
+.ep{margin:0 0 14px}.ep figcaption{font-size:14px;margin-top:2px}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 22px;margin:12px 0 28px}
+.series-card .ep{margin-bottom:4px}.series-card p{margin:0}

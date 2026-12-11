@@ -170,6 +170,43 @@
     var ri = LSN[k] && LSN[k].rowIcon ? icon(LSN[k].rowIcon) : '';
     return '<' + tag + ' class="lrow' + (on ? '' : ' off') + '"><span class="n">' + numLabel + '</span>' + ri + '<span class="t">' + title + '</span>' + strip + '<span class="status">' + label + '</span></' + (on ? 'a' : 'div') + '>';
   }
+  /* ---------- Video series: one table drives the lesson Watch blocks and the dashboard ---------- */
+  var VIDEO_BASE = 'https://b5lmd12katvpolkw.public.blob.vercel-storage.com/videos';
+  var EPISODES = [
+    { n: '01', title: 'Anatomy of a Font', len: '4:34', lessons: [1, 2, 3, 6] },
+    { n: '02', title: 'Inside OpenType', len: '4:30', lessons: [4, 5, 7] },
+    { n: '03', title: 'The Language of Glyphs', len: '4:30', lessons: [8, 9, 14] },
+    { n: '04', title: 'The Mathematics of Spacing', len: '4:28', lessons: [2, 15, 24] },
+    { n: '05', title: 'Building an OpenType Font', len: '4:20', lessons: [6, 16, 21] },
+    { n: '06', title: 'Automated Validation', len: '4:36', lessons: [6, 13, 22, 23, 25] },
+    { n: '07', title: 'Composition and Publishing', len: '4:21', lessons: [27] },
+    { n: '08', title: 'Inside a Variable Font', len: '4:29', lessons: [17, 18] },
+    { n: '09', title: 'Type That Moves', len: '4:24', lessons: [19] },
+    { n: '10', title: 'Squeezing the Font', len: '4:23', lessons: [4, 27] },
+    { n: '11', title: 'Only the Glyphs You Need', len: '4:23', lessons: [26, 27] }
+  ];
+  function episodesFor(lesson) { return EPISODES.filter(function (e) { return e.lessons.indexOf(lesson) !== -1; }); }
+  function videoHtml(e) {
+    return '<figure class="ep"><div class="video"><video controls preload="none" playsinline poster="' + VIDEO_BASE + '/ep' + e.n + '.jpg">' +
+      '<source src="' + VIDEO_BASE + '/ep' + e.n + '.mp4" type="video/mp4"></video></div>' +
+      '<figcaption><b>Episode ' + e.n + '</b> · ' + e.title + ' <span class="muted">· ' + e.len + '</span></figcaption></figure>';
+  }
+  function lessonLinks(list) {
+    return list.map(function (n) { return AVAILABLE[n] ? '<a href="#lesson-' + n + '">L' + String(n).padStart(2, '0') + '</a>' : 'L' + String(n).padStart(2, '0'); }).join(' · ');
+  }
+  function initLessonVideos() {
+    document.querySelectorAll('article.lsn').forEach(function (art) {
+      var eps = episodesFor(Number(art.dataset.lesson)), meta = art.querySelector('.meta');
+      if (!eps.length || !meta) return;
+      var blk = document.createElement('div'); blk.className = 'blk watch';
+      blk.innerHTML = '<p class="lbl">Watch</p><div class="bd">' + eps.map(videoHtml).join('') + '</div>';
+      meta.insertAdjacentElement('afterend', blk);
+    });
+  }
+  function renderSeries() {
+    var box = document.getElementById('series'); if (!box) return;
+    box.innerHTML = EPISODES.map(function (e) { return '<div class="series-card">' + videoHtml(e) + '<p class="small muted">Goes with ' + lessonLinks(e.lessons) + '</p></div>'; }).join('');
+  }
   function modHtml(h, iconPath, small, name, rows) {
     return '<div class="mod" style="' + hueStyle(h) + '"><div class="chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + iconPath + '"/></svg></i><span><small>' + small + '</small>' + name + '</span></div><div>' + rows + '</div></div>';
   }
@@ -1912,6 +1949,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     saveEl = document.getElementById('saveState');
     initBackup();
+    initLessonVideos(); renderSeries();
     window.addEventListener('hashchange', show);
     if (!location.hash) history.replaceState(null, '', '#dashboard');
     show();
