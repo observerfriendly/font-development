@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -71,8 +71,8 @@
     '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 00', sections: ['What HarfBuzz is', 'The shaping pipeline', 'Script-specific shaping', 'Shaping as a test tool', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'hand', icons: ['hand', 'list', 'pen', 'check', 'check'] },
     '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 00', sections: ['Clusters', 'Advances', 'Offsets', 'Glyph extents', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'crosshair', icons: ['crosshair', 'rsb', 'lsb', 'bounds', 'check'] },
     '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 00', sections: ['Rasterization', 'Hinting basics', 'Grid fitting changes widths', 'Print vs screen', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'rsb', 'check', 'check'] },
-    '26': { label: 'Lesson 26', short: 'L26', title: LESSONS[25], crumb: 'Module 09', sections: ['Subsetting', 'Unicode range', 'Subset strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lsb', icons: ['lsb', 'dot', 'pen', 'hand', 'check', 'note'] },
-    '27': { label: 'Lesson 27', short: 'L27', title: LESSONS[26], crumb: 'Module 09', sections: ['Loading strategies', 'Font display', 'Performance metrics', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'flag', icons: ['flag', 'pen', 'check', 'hand', 'check', 'note'] },
+    '26': { label: 'Lesson 26', short: 'L26', title: LESSONS[25], crumb: 'Module 00', sections: ['Subsetting', 'unicode-range', 'Subset strategies and their risks', 'Checking a subset', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'lsb', icons: ['lsb', 'list', 'pen', 'check', 'check'] },
+    '27': { label: 'Lesson 27', short: 'L27', title: LESSONS[26], crumb: 'Module 00', sections: ['Delivery formats', 'font-display', 'Loading strategies', 'Measuring performance', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'flag', icons: ['flag', 'play', 'pen', 'check', 'check'] },
     '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 10', sections: ['Generative design', 'Parameter systems', 'Typography as code', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'play', icons: ['play', 'grid', 'pen', 'hand', 'check', 'note'] },
     '29': { label: 'Lesson 29', short: 'L29', title: LESSONS[28], crumb: 'Module 10', sections: ['Tool architecture', 'Inspection views', 'Building the UI', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'grid', 'pen', 'hand', 'check', 'note'] },
     '30': { label: 'Lesson 30', short: 'L30', title: LESSONS[29], crumb: 'Module 10', sections: ['Project brief', 'Architecture', 'Implementation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'grid', 'pen', 'hand', 'check', 'note'] },
@@ -434,9 +434,23 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '27': [
+      { q: 'The .otf is 82,264 bytes and the .woff2 is 53,552. How many bytes smaller is the woff2?', a: 28712, why: '82264 − 53552 = 28712.' },
+      { q: 'Text appeared at 2,890 ms with block and 869 ms with swap. How many ms sooner with swap?', a: 2021, why: '2890 − 869 = 2021.' },
+      { q: 'Web font visible: 1,634 ms for the subset, 1,235 ms with preload. How many ms did preload save?', a: 399, why: '1634 − 1235 = 399.' },
+      { q: 'Full font 2,886 ms vs latin subset 1,634 ms. How many ms did subsetting save?', a: 1252, why: '2886 − 1634 = 1252.' },
+      { q: 'Each test was run how many times before taking the median?', a: 3, why: 'Three runs, median reported.' }
+    ],
+    '26': [
+      { q: 'The latin subset is 18,100 bytes and latin-ext is 9,636. How much did the page with “Łódź” download?', a: 27736, why: '18100 + 9636 = 27736.' },
+      { q: 'The full woff2 has 855 glyphs and latin has 236. How many glyphs were dropped?', a: 619, why: '855 − 236 = 619.' },
+      { q: 'The latin subset maps 225 codepoints but has 236 glyphs. How many extra glyphs (ligatures and the like) came along?', a: 11, why: '236 − 225 = 11, kept by closure.' },
+      { q: 'How many script subsets did the split use (latin, latin-ext, greek, cyrillic)?', a: 4, why: 'Four files.' },
+      { q: 'On the English page, how many of the four subset files were downloaded?', a: 1, why: 'Only latin.' }
+    ],
     '25': [
       { q: 'At 12 px, Lato’s unhinted H advance is 9.156 px. What is the hinted advance?', a: 9, why: 'Rounded to 9.0 px.' },
-      { q: '100 H’s: 915.6 px unhinted, 900 px hinted. How many whole pixels of drift?', a: 15, why: '915.6 − 900 = 15.6, so 15 whole pixels (about 16).' },
+      { q: '100 H’s: 915.6 px unhinted, 900 px hinted. What is the drift in pixels, rounded down to a whole number?', a: 15, why: '915.6 − 900 = 15.6, which rounds down to 15.' },
       { q: 'The 1-bit H at 12 px is how many rows tall?', a: 8, why: '8 rows in the bitmap.' },
       { q: 'How many values does Lato’s cvt table hold?', a: 115, why: 'cvt: 115 values.' },
       { q: 'Lato’s em is 2000 units and the size is 12 ppem. How many font units per pixel? (round)', a: 167, why: '2000 ÷ 12 = 166.7, about 167.' }

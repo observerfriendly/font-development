@@ -1,0 +1,43 @@
+{
+  "n": 26, "readMin": 5, "rowIcon": "lsb", "pill": ["must", 2],
+  "lede": "By the end you will be able to cut a font down to the characters a page needs, split it by script with unicode-range, and avoid the gaps subsetting can leave.",
+  "sections": [
+    {"title": "Subsetting", "icon": "lsb", "pill": ["must", 1], "blocks": [
+      ["words", [["Subset", "A copy of a font with only some glyphs kept."], ["pyftsubset", "FontTools’ subsetter: <code>pyftsubset font.otf --unicodes=… --flavor=woff2</code>."], ["Closure", "Glyphs kept because a rule needs them, such as the fi ligature when f and i are kept."]]],
+      ["think", "Packing for a weekend: take the clothes you’ll wear, not the whole wardrobe."],
+      ["real", "<p class=\"small muted\">Nimbus Sans Regular (82,264-byte .otf, 855 glyphs), cut with FontTools 4.69.1:</p><p><code>full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; woff2 52,988 bytes · 855 glyphs</code><br><code>latin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; woff2 18,100 bytes · 236 glyphs · 225 codepoints</code><br><code>this page only woff2&nbsp; 3,740 bytes · 35 glyphs · 29 codepoints</code></p>"],
+      ["why", "Most pages use a few dozen characters. The latin subset is a third the size of the full font, so text appears sooner (Lesson 27)."],
+      ["draw", ["Draw a big suitcase labelled 855 glyphs and a small bag labelled 236.", "Write the sizes: 52,988 and 18,100 bytes."]],
+      ["source", [["FontTools: subset", "https://fonttools.readthedocs.io/en/latest/subset/"]]]
+    ]},
+    {"title": "unicode-range", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["unicode-range", "A @font-face line saying which codepoints a file covers. The browser downloads it only if the page uses one."], ["Split font", "One family as several files: latin, latin-ext, greek, cyrillic."]]],
+      ["think", "A library with books in separate rooms. You only walk into the rooms whose books you need."],
+      ["real", "<p class=\"small muted\">Four script subsets: latin 18,100 · latin-ext 9,636 · greek 6,472 · cyrillic 11,160 bytes.</p><p class=\"small muted\">Real Chromium runs (median of 3):</p><p><code>English page → fetched latin only (18,100 bytes)</code><br><code>Page with “Łódź” → fetched latin + latin-ext (27,736 bytes)</code><br><code>Greek and cyrillic were never requested</code></p>"],
+      ["why", "The page pays only for the scripts it uses, yet the whole family stays available. One Polish word costs one extra 9.6 KB file, not the whole font."],
+      ["draw", ["Draw four rooms: latin, latin-ext, greek, cyrillic.", "Draw footsteps into latin for an English page.", "Add footsteps into latin-ext for the word Łódź."]],
+      ["source", [["MDN: unicode-range", "https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range"]]]
+    ]},
+    {"title": "Subset strategies and their risks", "icon": "pen", "pill": ["good", 2], "blocks": [
+      ["words", [["By text", "<code>--text=\"…\"</code>: only the characters of one page. Smallest, most fragile."], ["By range", "<code>--unicodes=U+0000-00FF,…</code>: a whole script block. Safe for changing content."], ["Fallback gap", "A character the subset doesn’t have; the browser borrows it from another font (Lesson 09)."]]],
+      ["think", "Packing only today’s outfit is lightest, until the weather changes."],
+      ["real", "<p class=\"small muted\">The page-only subset (3,740 bytes) on a page whose text later changed: the new characters fell back to another font, in the middle of words.</p>"],
+      ["why", "Page-only subsets suit fixed text such as a logo or headline. For content that editors change, subset by script ranges. Always keep features you need (liga, kern) with <code>--layout-features</code>."],
+      ["skip", "Subsetting variable fonts, and keeping hinting or name records."]
+    ]},
+    {"title": "Checking a subset", "icon": "check", "pill": ["good", 1], "blocks": [
+      ["words", [["Coverage check", "Lesson 09’s cmap count, run on the subset against the text it must serve."]]],
+      ["think", "Checking the bag against the itinerary before you leave."],
+      ["why", "Run every page’s characters through the subset’s cmap. Anything missing is a fallback waiting to happen, so catch it in the build, not in production."],
+      ["draw", ["Write a sentence on one line.", "Underneath, tick each letter the subset has and circle any it lacks."]]
+    ]}
+  ],
+  "recap": ["Subsetting keeps only the glyphs you need; closure keeps the glyphs rules depend on.", "unicode-range lets the browser fetch only the script files a page uses.", "Page-only subsets are tiny but break when content changes.", "Check subset coverage against the real text."],
+  "quiz": [
+    {"q": "The latin subset is 18,100 bytes and latin-ext is 9,636. How much did the page with “Łódź” download?", "a": 27736, "why": "18100 + 9636 = 27736."},
+    {"q": "The full woff2 has 855 glyphs and latin has 236. How many glyphs were dropped?", "a": 619, "why": "855 − 236 = 619."},
+    {"q": "The latin subset maps 225 codepoints but has 236 glyphs. How many extra glyphs (ligatures and the like) came along?", "a": 11, "why": "236 − 225 = 11, kept by closure."},
+    {"q": "How many script subsets did the split use (latin, latin-ext, greek, cyrillic)?", "a": 4, "why": "Four files."},
+    {"q": "On the English page, how many of the four subset files were downloaded?", "a": 1, "why": "Only latin."}
+  ]
+}

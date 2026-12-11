@@ -1,41 +1,218 @@
 {
-  "n": 25, "readMin": 5, "rowIcon": "grid", "pill": ["good", 2],
-  "lede": "By the end you will be able to explain how outlines become pixels, what hinting changes, and why it can change text width on screen.",
-  "sections": [
-    {"title": "Rasterization", "icon": "grid", "pill": ["must", 1], "blocks": [
-      ["words", [["Rasterizer", "Software that fills an outline into pixels. FreeType is the common open-source one."], ["Pixels per em (ppem)", "The font size in pixels. At 12 ppem, Lato’s 2000-unit em is 12 pixels tall."], ["Antialiasing", "Grey edge pixels that smooth the shape."]]],
-      ["think", "Tracing a drawing onto graph paper: the smaller the squares, the closer the copy."],
-      ["real", "<p class=\"small muted\">Lato’s H at 12 px, rendered 1-bit by FreeType 2.13.2:</p><p><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>███████</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code></p>"],
-      ["why", "At small sizes a letter has only a few pixels. Where the outline’s edges fall on the grid decides whether a stem is one crisp pixel or two blurry half-pixels."],
-      ["draw", ["Draw an 8 × 8 grid.", "Fill in the H from the output above.", "Mark the crossbar row."]],
-      ["source", [["FreeType: glyph conventions", "https://freetype.org/freetype2/docs/glyphs/"]]]
-    ]},
-    {"title": "Hinting basics", "icon": "pen", "pill": ["good", 2], "blocks": [
-      ["words", [["Hinting", "Instructions in the font that nudge outlines onto the pixel grid at small sizes."], ["fpgm, prep, cvt", "TrueType hinting tables: shared functions, setup program, and control values such as standard stem widths."], ["gasp", "Says, per size range, whether to use hinting and smoothing."]]],
-      ["think", "A tailor adjusting a suit to the wearer: the pattern is the same, but seams move so it sits right."],
-      ["real", "<p class=\"small muted\">Lato’s hinting tables (FontTools):</p><p><code>fpgm 2,967 bytes · prep 185 bytes · cvt 115 values</code><br><code>gasp {65535: 15}</code>: all sizes, all four flags on</p><p class=\"small muted\">The <code>&lt;instructions&gt;</code> block you skipped in Lesson 07 is the per-glyph part.</p>"],
-      ["why", "Type 1 fonts carry hints in a different form (Lesson 06). Converting to TrueType outlines means hinting must be redone or auto-generated, or small text on screen changes."],
-      ["skip", "Writing TrueType instructions, and autohinters such as ttfautohint."]
-    ]},
-    {"title": "Grid fitting changes widths", "icon": "rsb", "pill": ["must", 2], "blocks": [
-      ["words", [["Grid fitting", "Rounding positions and widths to whole pixels."], ["Hinted advance", "The advance after rounding; it can differ from the outline’s true width."]]],
-      ["think", "Rounding prices to the nearest pound: each item is a little off, and a long receipt drifts."],
-      ["real", "<p class=\"small muted\">Lato’s H, FreeType, hinted vs unhinted advance:</p><p><code>9 px:&nbsp; 7.0 vs 6.875</code><br><code>12 px: 9.0 vs 9.156 · height 8 rows vs 9</code><br><code>16 px: 12.0 vs 12.219</code><br><code>48 px: 37.0 vs 36.641</code></p>"],
-      ["why", "100 H’s at 12 px: 900 px hinted, 915.6 px unhinted. Screen previews can break lines differently from print, which uses unrounded widths. Judge line breaks on the print path."],
-      ["draw", ["Draw a ruler from 0 to 10 px.", "Mark 9.156 and 9.0 on it.", "Write “× 100 = 15.6 px drift”."]]
-    ]},
-    {"title": "Print vs screen", "icon": "check", "pill": ["good", 1], "blocks": [
-      ["words", [["Device independent", "Layout done in font units, not pixels. Print and PDF work this way."], ["Resolution", "Print has many more dots per inch, so hinting matters much less."]]],
-      ["think", "A pencil sketch vs a mosaic. The sketch keeps every curve; the mosaic has to choose tiles."],
-      ["why", "For a publishing migration, accept on device-independent widths (Lessons 13 and 24). Use hinted screen output only to check readability, never to measure line breaks."]
-    ]}
-  ],
-  "recap": ["A rasterizer fills outlines into pixels at a given ppem.", "Hinting nudges outlines to the grid using fpgm, prep, cvt and per-glyph instructions.", "Grid fitting rounds advances, so screen widths can differ from print.", "Measure layout in font units; use screen rendering for readability."],
-  "quiz": [
-    {"q": "At 12 px, Lato’s unhinted H advance is 9.156 px. What is the hinted advance?", "a": 9, "why": "Rounded to 9.0 px."},
-    {"q": "100 H’s: 915.6 px unhinted, 900 px hinted. How many whole pixels of drift?", "a": 15, "why": "915.6 − 900 = 15.6, so 15 whole pixels (about 16)."},
-    {"q": "The 1-bit H at 12 px is how many rows tall?", "a": 8, "why": "8 rows in the bitmap."},
-    {"q": "How many values does Lato’s cvt table hold?", "a": 115, "why": "cvt: 115 values."},
-    {"q": "Lato’s em is 2000 units and the size is 12 ppem. How many font units per pixel? (round)", "a": 167, "why": "2000 ÷ 12 = 166.7, about 167."}
-  ]
+ "n": 25,
+ "readMin": 5,
+ "rowIcon": "grid",
+ "pill": [
+  "good",
+  2
+ ],
+ "lede": "By the end you will be able to explain how outlines become pixels, what hinting changes, and why it can change text width on screen.",
+ "sections": [
+  {
+   "title": "Rasterization",
+   "icon": "grid",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Rasterizer",
+       "Software that fills an outline into pixels. FreeType is the common open-source one."
+      ],
+      [
+       "Pixels per em (ppem)",
+       "The font size in pixels. At 12 ppem, Lato’s 2000-unit em is 12 pixels tall."
+      ],
+      [
+       "Antialiasing",
+       "Grey edge pixels that smooth the shape."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Tracing a drawing onto graph paper: the smaller the squares, the closer the copy."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Lato’s H at 12 px, rendered 1-bit by FreeType 2.13.2:</p><p><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>███████</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code></p>"
+    ],
+    [
+     "why",
+     "At small sizes a letter has only a few pixels. Where the outline’s edges fall on the grid decides whether a stem is one crisp pixel or two blurry half-pixels."
+    ],
+    [
+     "draw",
+     [
+      "Draw an 8 × 8 grid.",
+      "Fill in the H from the output above.",
+      "Mark the crossbar row."
+     ]
+    ],
+    [
+     "source",
+     [
+      [
+       "FreeType: glyph conventions",
+       "https://freetype.org/freetype2/docs/glyphs/"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Hinting basics",
+   "icon": "pen",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Hinting",
+       "Instructions in the font that nudge outlines onto the pixel grid at small sizes."
+      ],
+      [
+       "fpgm, prep, cvt",
+       "TrueType hinting tables: shared functions, setup program, and control values such as standard stem widths."
+      ],
+      [
+       "gasp",
+       "Says, per size range, whether to use hinting and smoothing."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A tailor adjusting a suit to the wearer: the pattern is the same, but seams move so it sits right."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Lato’s hinting tables (FontTools):</p><p><code>fpgm 2,967 bytes · prep 185 bytes · cvt 115 values</code><br><code>gasp {65535: 15}</code>: all sizes, all four flags on</p><p class=\"small muted\">The <code>&lt;instructions&gt;</code> block you skipped in Lesson 07 is the per-glyph part.</p>"
+    ],
+    [
+     "why",
+     "Type 1 fonts carry hints in a different form (Lesson 06). Converting to TrueType outlines means hinting must be redone or auto-generated, or small text on screen changes."
+    ],
+    [
+     "skip",
+     "Writing TrueType instructions, and autohinters such as ttfautohint."
+    ]
+   ]
+  },
+  {
+   "title": "Grid fitting changes widths",
+   "icon": "rsb",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Grid fitting",
+       "Rounding positions and widths to whole pixels."
+      ],
+      [
+       "Hinted advance",
+       "The advance after rounding; it can differ from the outline’s true width."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Rounding prices to the nearest pound: each item is a little off, and a long receipt drifts."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Lato’s H, FreeType, hinted vs unhinted advance:</p><p><code>9 px:&nbsp; 7.0 vs 6.875</code><br><code>12 px: 9.0 vs 9.156 · height 8 rows vs 9</code><br><code>16 px: 12.0 vs 12.219</code><br><code>48 px: 37.0 vs 36.641</code></p>"
+    ],
+    [
+     "why",
+     "100 H’s at 12 px: 900 px hinted, 915.6 px unhinted. Screen previews can break lines differently from print, which uses unrounded widths. Judge line breaks on the print path."
+    ],
+    [
+     "draw",
+     [
+      "Draw a ruler from 0 to 10 px.",
+      "Mark 9.156 and 9.0 on it.",
+      "Write “× 100 = 15.6 px drift”."
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Print vs screen",
+   "icon": "check",
+   "pill": [
+    "good",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Device independent",
+       "Layout done in font units, not pixels. Print and PDF work this way."
+      ],
+      [
+       "Resolution",
+       "Print has many more dots per inch, so hinting matters much less."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A pencil sketch vs a mosaic. The sketch keeps every curve; the mosaic has to choose tiles."
+    ],
+    [
+     "why",
+     "For a publishing migration, accept on device-independent widths (Lessons 13 and 24). Use hinted screen output only to check readability, never to measure line breaks."
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "A rasterizer fills outlines into pixels at a given ppem.",
+  "Hinting nudges outlines to the grid using fpgm, prep, cvt and per-glyph instructions.",
+  "Grid fitting rounds advances, so screen widths can differ from print.",
+  "Measure layout in font units; use screen rendering for readability."
+ ],
+ "quiz": [
+  {
+   "q": "At 12 px, Lato’s unhinted H advance is 9.156 px. What is the hinted advance?",
+   "a": 9,
+   "why": "Rounded to 9.0 px."
+  },
+  {
+   "q": "100 H’s: 915.6 px unhinted, 900 px hinted. What is the drift in pixels, rounded down to a whole number?",
+   "a": 15,
+   "why": "915.6 − 900 = 15.6, which rounds down to 15."
+  },
+  {
+   "q": "The 1-bit H at 12 px is how many rows tall?",
+   "a": 8,
+   "why": "8 rows in the bitmap."
+  },
+  {
+   "q": "How many values does Lato’s cvt table hold?",
+   "a": 115,
+   "why": "cvt: 115 values."
+  },
+  {
+   "q": "Lato’s em is 2000 units and the size is 12 ppem. How many font units per pixel? (round)",
+   "a": 167,
+   "why": "2000 ÷ 12 = 166.7, about 167."
+  }
+ ]
 }
