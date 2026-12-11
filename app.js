@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -57,7 +57,7 @@
     '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Subtables and formats', 'Script coverage', 'When a character is missing', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check'] },
     '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 00', sections: ['Many ways to write', 'Joining scripts: Arabic', 'Reordering and conjuncts: Devanagari', 'Setting many scripts together', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'lever', 'grid', 'check'] },
     '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 00', sections: ['A folder with its own Python', 'Installing FontTools', 'Your first script', 'Keeping it repeatable', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'check', 'check'] },
-    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
+    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 00', sections: ['The name table', 'OS/2 and post', 'Changing metadata with a script', 'Checking every record agrees', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'pen', icons: ['pen', 'list', 'pen', 'check', 'check'] },
     '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
     '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
     '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 05', sections: ['What is GPOS', 'Pair positioning', 'Mark attachment', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'pen', 'list', 'hand', 'check', 'note'] },
@@ -434,6 +434,13 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '12': [
+      { q: 'Which name ID holds the PostScript name?', a: 6, why: 'ID 6, for example Lato-Regular.' },
+      { q: 'What usWeightClass does a Bold style normally have?', a: 700, why: 'Regular 400, Bold 700.' },
+      { q: 'fsSelection is 0b11000000. Bits are counted from 0 on the right. Which is the lowest bit that is on?', a: 6, why: 'The two 1s are bits 6 and 7; 6 is Regular.' },
+      { q: 'Lato’s name table has 30 records. You add 3 new records for a new platform. How many now?', a: 33, why: '30 + 3 = 33.' },
+      { q: 'fsType 0 means the font may be embedded. What fsType value does Lato have?', a: 0, why: 'Lato reports fsType 0: installable embedding.' }
+    ],
     '11': [
       { q: 'The script reports 3,023 glyphs. What is the highest glyph ID?', a: 3022, why: 'IDs count from 0: 3023 − 1 = 3022.' },
       { q: 'font.keys() returns 17 names, one of which is GlyphOrder (not a real table). How many tables does Lato have?', a: 16, why: '17 − 1 = 16, the same count ttx -l lists.' },

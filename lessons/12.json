@@ -1,0 +1,44 @@
+{
+  "n": 12, "readMin": 5, "rowIcon": "pen", "pill": ["must", 2],
+  "lede": "By the end you will be able to read a font’s names, weight and licence from its tables, and change them safely with a script.",
+  "sections": [
+    {"title": "The name table", "icon": "pen", "pill": ["must", 1], "blocks": [
+      ["words", [["Name record", "One piece of text with a number (name ID), a platform and a language."], ["ID 1 and 2", "Family and subfamily: “Lato” and “Regular”."], ["ID 4", "Full name: “Lato Regular”."], ["ID 6", "PostScript name: no spaces, such as “Lato-Regular”. Print and composition systems often look fonts up by it."], ["ID 13", "The licence description."]]],
+      ["think", "The label on a jar. The contents are the glyphs; the label tells every shelf system what the jar is called."],
+      ["real", "<p class=\"small muted\">Lato Regular, Windows English records (30 records in total):</p><p><code>1 Lato · 2 Regular · 4 Lato Regular · 6 Lato-Regular</code><br><code>5 Version 2.015; 2015-08-06</code><br><code>13 … with Reserved Font Name \"Lato\". Licensed under the SIL Open Font License, Version 1.1</code></p>"],
+      ["why", "A document or composition job asks for a font by name. If a converted font’s PostScript name changes, every job that names it breaks, even though the letters are identical."],
+      ["draw", ["Draw a jar with a label.", "Write four lines on the label: 1 family, 2 style, 4 full name, 6 PostScript name.", "Underline ID 6 and write “jobs look me up here”."]],
+      ["source", [["Microsoft: name", "https://learn.microsoft.com/en-us/typography/opentype/spec/name"]]]
+    ]},
+    {"title": "OS/2 and post", "icon": "list", "pill": ["good", 2], "blocks": [
+      ["words", [["usWeightClass", "Weight from 1 to 1000. Regular 400, Bold 700."], ["usWidthClass", "Width from 1 to 9. Normal is 5."], ["fsSelection", "A row of on/off flags such as italic, bold and regular."], ["fsType", "Embedding permissions. 0 means the font may be embedded in documents."], ["italicAngle", "In post. 0 for upright styles."]]],
+      ["think", "The specification sheet stuck to the back of the jar: weight, width, and what you are allowed to do with it."],
+      ["real", "<p><code>usWeightClass 400 · usWidthClass 5 · fsType 0 · achVendID tyPL</code><br><code>fsSelection 0b11000000</code> (bit 6 Regular, bit 7 Use typo metrics)<br><code>post italicAngle 0.0 · isFixedPitch 0</code></p>"],
+      ["why", "These values decide menu grouping, style linking (Regular ↔ Bold ↔ Italic) and whether a PDF may embed the font. A wrong weight class can put Bold above Black in a menu."],
+      ["skip", "Every fsSelection bit, and how OS/2 metrics differ between versions 0 to 5."],
+      ["source", [["Microsoft: OS/2", "https://learn.microsoft.com/en-us/typography/opentype/spec/os2"], ["Microsoft: post", "https://learn.microsoft.com/en-us/typography/opentype/spec/post"]]]
+    ]},
+    {"title": "Changing metadata with a script", "icon": "pen", "pill": ["must", 2], "blocks": [
+      ["words", [["setName", "<code>font[\"name\"].setName(text, nameID, platform, encoding, language)</code> adds or replaces one record."], ["save", "<code>font.save(\"new.ttf\")</code> writes a new file. Never overwrite the original."]]],
+      ["think", "Relabelling a copy of the jar, never the original on the shelf."],
+      ["real", "<p class=\"small muted\">Renaming a copy for practice:</p><p><code>for nid, text in ((1, \"Practice Sans\"), (4, \"Practice Sans Regular\"), (6, \"PracticeSans-Regular\")):</code><br><code>&nbsp;&nbsp;font[\"name\"].setName(text, nid, 3, 1, 0x409)</code><br><code>font.save(\"PracticeSans-Regular.ttf\")</code></p><p class=\"small muted\">Reopened: <code>Practice Sans | PracticeSans-Regular</code></p>"],
+      ["why", "Lato’s licence (ID 13) reserves the name “Lato”. A modified copy must use a different name. Reading ID 13 before you edit is part of the job."],
+      ["draw", ["Draw two jars: Original and Copy.", "Cross out the name on the copy and write the new one.", "Draw a padlock on the original."]],
+      ["source", [["SIL: Open Font License FAQ", "https://openfontlicense.org/ofl-faq/"]]]
+    ]},
+    {"title": "Checking every record agrees", "icon": "check", "pill": ["good", 2], "blocks": [
+      ["words", [["Platform 1 and 3", "Old Mac and Windows records. Both should carry the same names."], ["Consistency check", "A script that compares the same name ID across platforms and flags differences."]]],
+      ["think", "A jar labelled in two languages: both labels must say the same thing."],
+      ["why", "After a rename that touches only Windows records, the Mac record still says the old name, and some apps show it. That is why the script above should update both platforms."],
+      ["draw", ["Make a two-column table: Windows (3), Mac (1).", "Write ID 1, 4 and 6 down the side and fill in matching names.", "Circle any row where the columns would differ."]]
+    ]}
+  ],
+  "recap": ["The name table holds family, style, full and PostScript names.", "OS/2 and post hold weight, width, style flags, embedding rights and italic angle.", "Edit a copy with setName and save; never overwrite the original.", "Read the licence first; reserved names can’t be kept on modified fonts.", "Keep Mac and Windows records consistent."],
+  "quiz": [
+    {"q": "Which name ID holds the PostScript name?", "a": 6, "why": "ID 6, for example Lato-Regular."},
+    {"q": "What usWeightClass does a Bold style normally have?", "a": 700, "why": "Regular 400, Bold 700."},
+    {"q": "fsSelection is 0b11000000. Bits are counted from 0 on the right. Which is the lowest bit that is on?", "a": 6, "why": "The two 1s are bits 6 and 7; 6 is Regular."},
+    {"q": "Lato’s name table has 30 records. You add 3 new records for a new platform. How many now?", "a": 33, "why": "30 + 3 = 33."},
+    {"q": "fsType 0 means the font may be embedded. What fsType value does Lato have?", "a": 0, "why": "Lato reports fsType 0: installable embedding."}
+  ]
+}
