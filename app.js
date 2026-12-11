@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -65,9 +65,9 @@
     '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 00', sections: ['Variation axes', 'Masters', 'Interpolation', 'Bending the scale: avar', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'lever', 'check'] },
     '18': { label: 'Lesson 18', short: 'L18', title: LESSONS[17], crumb: 'Module 00', sections: ['fvar and gvar', 'Named instances', 'The STAT table', 'Checking a variable font', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'book', 'grid', 'check', 'check'] },
     '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 00', sections: ['Variable fonts in CSS', 'Out of range: clamping', 'Optical size', 'Motion and reflow', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'play', icons: ['play', 'lever', 'crosshair', 'hand', 'check'] },
-    '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 07', sections: ['UFO format', 'Designspace files', 'Source management', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'note', icons: ['note', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 07', sections: ['Fontmake basics', 'Build configs', 'Compilation pipeline', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'pen', 'check', 'hand', 'check', 'note'] },
-    '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 08', sections: ['Fontbakery', 'Quality checks', 'Validation workflow', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
+    '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 00', sections: ['The UFO format', 'Reading a .glif', 'Designspace files', 'Managing sources', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'note', icons: ['note', 'pen', 'grid', 'check', 'check'] },
+    '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 00', sections: ['Fontmake basics', 'The compilation pipeline', 'Build options that matter', 'Checking the build', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'stamp', icons: ['stamp', 'list', 'pen', 'check', 'check'] },
+    '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 00', sections: ['Font Bakery', 'Reading the results', 'Triage: what blocks a release', 'A validation workflow', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check'] },
     '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 08', sections: ['What is HarfBuzz', 'Shaping pipeline', 'Script shaping', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'hand', icons: ['hand', 'lever', 'pen', 'hand', 'check', 'note'] },
     '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 08', sections: ['Clusters', 'Advance widths', 'Glyph positioning', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'lsb', 'rsb', 'hand', 'check', 'note'] },
     '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 09', sections: ['Rasterization', 'Hinting basics', 'Grid fitting', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'dot', 'hand', 'check', 'note'] },
@@ -434,6 +434,27 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '22': [
+      { q: 'Font Bakery ran 127 checks on Lato. 68 passed and 43 were skipped. How many produced FAIL, WARN or INFO?', a: 16, why: '127 − 68 − 43 = 16 (5 + 7 + 4).' },
+      { q: 'How many FAILs did Lato get?', a: 5, why: 'FAIL: 5.' },
+      { q: 'Of the checks that actually applied (127 − 43 skipped), how many is that?', a: 84, why: '127 − 43 = 84.' },
+      { q: 'How many ERROR or FATAL results were there?', a: 0, why: 'ERROR 0, FATAL 0.' },
+      { q: 'A rebuild gives 6 FAILs where the baseline had 5. How many new FAILs to investigate?', a: 1, why: '6 − 5 = 1 regression.' }
+    ],
+    '21': [
+      { q: 'The build loaded how many source UFOs?', a: 9, why: '“Loading 9 DesignSpace source UFOs”.' },
+      { q: '“Index of base master: 4”. Counting from 0, which master number is that if you count from 1?', a: 5, why: 'Index 4 is the 5th master: the centre of the 3 × 3 grid.' },
+      { q: 'cu2qu split curves into 32 two-piece, 64 three-piece and 1 four-piece splines. How many curves in total?', a: 97, why: '32 + 64 + 1 = 97.' },
+      { q: 'x-height runs from 448 to 516 across the masters. What is the difference?', a: 68, why: '516 − 448 = 68.' },
+      { q: 'Which exit code means the command finished without error?', a: 0, why: '0. It still doesn’t prove the font is right.' }
+    ],
+    '20': [
+      { q: 'The a.glif has 63 points and 27 are on-curve. How many are handles?', a: 36, why: '63 − 27 = 36.' },
+      { q: 'The a’s <unicode hex="0061">: what is that codepoint in decimal?', a: 97, why: '0x61 = 6 × 16 + 1 = 97.' },
+      { q: 'The glyphs/ folder holds 11 .glif files plus contents.plist. How many files is that?', a: 12, why: '11 + 1 = 12.' },
+      { q: 'In the designspace weight map, which output does input 600 map to?', a: 594, why: '<map input="600" output="594"/>.' },
+      { q: 'How many <source> entries does a 3 × 3 master grid need?', a: 9, why: 'One per master: 9.' }
+    ],
     '19': [
       { q: 'Source Serif 4’s weight axis ends at 900. You ask for 1000. Which weight do you get?', a: 900, why: 'Values are clamped to the axis end.' },
       { q: '“Handgloves” is 5,188 units at wght 200 and 5,435 at 900. How many units wider?', a: 247, why: '5435 − 5188 = 247.' },

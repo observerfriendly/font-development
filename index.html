@@ -1529,6 +1529,181 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="19" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="20" hidden>
+  <p class="eyebrow">Module 07 · Font production · Lesson 20</p>
+  <h1>UFO and designspace sources</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to find your way around a UFO font source and a designspace file, and query both with the XML skills from Lesson 07.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a20s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> The UFO format</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>UFO</b><span>Unified Font Object: a font source as a folder of small text files, one per glyph.</span></li><li><b>fontinfo.plist</b><span>The font’s names, metrics and units per em.</span></li><li><b>.glif</b><span>One glyph in XML: its codepoint, advance and outline points.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A recipe book in loose-leaf pages, one page per dish, instead of a sealed tin of finished food (the .otf).</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">One Source Serif master, SourceSerif_c0.ufo:</p><p><code>fontinfo.plist · glyphs/ · layercontents.plist · lib.plist · metainfo.plist</code><br><code>glyphs/: a.glif d.glif e.glif g.glif H_.glif l.glif n.glif o.glif s.glif … contents.plist</code></p><p class="small muted">H_.glif is the capital H: the underscore marks capitals so file names don’t clash on disks that ignore case.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Sources are what you edit, review and keep in Git (Lesson 11). Binary fonts are what you ship. A migration should end with editable sources, not only converted binaries.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a folder labelled .ufo.</li><li>Inside, draw a page labelled fontinfo.plist and a stack of pages labelled glyphs/.</li><li>Write a.glif and H_.glif on two of the pages.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://unifiedfontobject.org/versions/ufo3/" target="_blank" rel="noopener">UFO 3 specification ↗</a></p></div></div>
+  </section>
+
+  <section id="a20s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Reading a .glif</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>&lt;unicode hex&gt;</b><span>The glyph’s codepoint, so cmap can be built from it.</span></li><li><b>&lt;advance width&gt;</b><span>Its advance (Lesson 02).</span></li><li><b>&lt;point type&gt;</b><span>type="curve" or "line" is on the curve; a point with no type is a handle.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The same labelled boxes as TTX in Lesson 07, written by the designer’s tool instead of dumped from a font.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>&lt;glyph name="a" format="2"&gt;</code><br><code>&nbsp;&nbsp;&lt;unicode hex="0061"/&gt;</code><br><code>&nbsp;&nbsp;&lt;advance width="564"/&gt;</code><br><code>&nbsp;&nbsp;&lt;point x="208" y="-12" type="curve" smooth="yes"/&gt;</code><br><code>&nbsp;&nbsp;&lt;point x="292" y="-12"/&gt;</code> …</p><p class="small muted">XPath from Lesson 07: <code>xmllint --xpath 'count(//point)' a.glif</code> → 63 · <code>count(//point[@type])</code> → 27 on-curve</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Because .glif is XML, the same XPath and XSLT you used on TTX dumps work on sources: count points, list widths, check every master has the same structure.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the a’s three facts: codepoint 0061, advance 564, 63 points.</li><li>Split 63 into 27 on-curve and 36 handles.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a20s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Designspace files</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Designspace</b><span>An XML file that places each UFO master in the design space and defines the axes.</span></li><li><b>&lt;axis&gt;</b><span>Tag, range, default and an optional map (the avar from Lesson 17).</span></li><li><b>&lt;source&gt;</b><span>One master: which UFO file, and its location on each axis.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A seating plan for the masters: who sits where on the map of styles.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>&lt;axis tag="wght" name="weight" minimum="200" maximum="900" default="400"&gt;</code><br><code>&nbsp;&nbsp;&lt;map input="600" output="594"/&gt;</code> …<br><code>&lt;source filename="…/SourceSerif_c0.ufo"&gt;</code><br><code>&nbsp;&nbsp;&lt;dimension name="weight" xvalue="0"/&gt;</code><br><code>&nbsp;&nbsp;&lt;dimension name="optical" xvalue="8"/&gt;</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Everything the compiler needs to build a variable font is in this one readable file. A wrong location here moves a whole master and every style built from it.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw the 3 × 3 grid from Lesson 17.</li><li>Write c0 in the bottom-left square with “weight 0, optical 8”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/designspaceLib/" target="_blank" rel="noopener">fontTools: designspaceLib ↗</a></p></div></div>
+  </section>
+
+  <section id="a20s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Managing sources</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Source of truth</b><span>The files everything else is built from: UFOs, designspace, features.</span></li><li><b>Build artefact</b><span>A file made by a build, such as the .ttf. Rebuild it rather than edit it.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Keep the recipe, not just the cake: you can always bake another cake.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Text sources give clean Git diffs: a moved point is a one-line change. That makes review and audit possible, which a binary font can’t offer.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Glyphs and FontLab source formats, and converting them to UFO.</p></div></div>
+  </section>
+
+  <section id="a20s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="20" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A UFO is a folder of text files; each glyph is a .glif.</li><li>.glif holds the codepoint, advance and points, in XML.</li><li>A designspace places the masters and defines the axes.</li><li>Edit and version the sources; rebuild the binaries.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="20" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="21" hidden>
+  <p class="eyebrow">Module 07 · Font production · Lesson 21</p>
+  <h1>Compiling fonts with Fontmake</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to build a variable font from a designspace with one command, and read the build log to see each step.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a21s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Fontmake basics</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Fontmake</b><span>A command that compiles UFO and designspace sources into fonts. It uses ufo2ft and FontTools underneath.</span></li><li><b>-m</b><span>Build from a designspace (many masters). <code>-u</code> builds from a single UFO.</span></li><li><b>-o</b><span>Output kind: <code>otf</code>, <code>ttf</code> or <code>variable</code>.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An oven with presets: put the recipe in, choose bake or grill, collect the result.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>fontmake -m ep08-build.designspace -o variable --output-path SourceSerif4-Handgloves-VF.ttf</code></p><p class="small muted">fontmake 3.12.2 · exit code 0 · 3.6 seconds · 13,972 bytes (a test build with only the glyphs of “Handgloves”)</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>One command, run the same way every time, replaces a series of manual steps in an editor. That repeatability is what makes a build auditable.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a box labelled designspace + 9 UFOs on the left.</li><li>Draw an oven labelled fontmake.</li><li>Draw a single .ttf coming out.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://github.com/googlefonts/fontmake" target="_blank" rel="noopener">fontmake on GitHub ↗</a></p></div></div>
+  </section>
+
+  <section id="a21s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> The compilation pipeline</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Pre-processing</b><span>Cleaning glyphs before compiling, such as removing overlaps or decomposing.</span></li><li><b>cu2qu</b><span>Converts cubic curves (Lesson 03) to quadratic ones for TrueType outlines.</span></li><li><b>Base master</b><span>The master at the default location. Every other master is stored as deltas from it.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An assembly line: each station does one job, in order, and the log is the line’s timesheet.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">From the real build log:</p><p><code>Loading 9 DesignSpace source UFOs</code><br><code>Pre-processing glyphs</code><br><code>cu2qu: New spline lengths: 2: 32, 3: 64, 4: 1</code><br><code>Building OpenType tables for … (×9)</code><br><code>Index of base master: 4</code><br><code>Generating fvar · avar · MVAR · HVAR · gvar</code><br><code>Compiling variable features</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When a build fails or looks wrong, the log tells you which station broke. “Index of base master: 4” says the middle of the 3 × 3 grid (counting from 0) is the default.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw five stations in a row: load, pre-process, curves, tables, variations.</li><li>Write one log line under each.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a21s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Build options that matter</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>--no-production-names</b><span>Keeps readable glyph names (a, H) instead of renaming them for production.</span></li><li><b>-i</b><span>Also writes static instances defined in the designspace.</span></li><li><b>--output-path</b><span>Where the font is written.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Oven settings. The same recipe gives a different result at a different setting, so write the settings down.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">MVAR in the log shows metrics varying across the 9 masters, for example x-height:</p><p><code>xhgt: OS/2.sxHeight [500, 508, 516, 470, 475, 487, 448, 452, 460]</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Options change the output’s names and tables. Keep the exact command, as the build log above does, next to the font it made.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Build configuration files, filters and custom ufo2ft steps.</p></div></div>
+  </section>
+
+  <section id="a21s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Checking the build</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Exit code</b><span>0 means the command finished without error. It doesn’t mean the font is right.</span></li><li><b>Regression check</b><span>Comparing the new build with a known-good font (Lessons 13 and 18).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The oven timer rang. Now taste the cake.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">This build against the published Source Serif 4, 10 glyphs at 4 locations:</p><p><code>max point deviation 0 · point counts identical · advances identical</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A clean build plus a zero-difference comparison is the evidence a reviewer wants. Either alone is not enough.</p></div></div>
+  </section>
+
+  <section id="a21s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="21" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>fontmake -m designspace -o variable builds a variable font in one command.</li><li>The log shows each step: load, pre-process, cu2qu, tables, variations, features.</li><li>Record the exact command and options with the output.</li><li>Exit code 0 is not acceptance; compare with a known-good font.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="21" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="22" hidden>
+  <p class="eyebrow">Module 07 · Font production · Lesson 22</p>
+  <h1>Quality assurance and validation</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to run Font Bakery, read its results, and decide which findings block a release.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a22s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Font Bakery</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Font Bakery</b><span>A command-line tool that runs hundreds of quality checks on fonts.</span></li><li><b>Profile</b><span>A set of checks for one purpose. check-universal applies to any font.</span></li><li><b>Result levels</b><span>FATAL, ERROR, FAIL, WARN, INFO, SKIP, PASS.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A vehicle inspection: a long, standard list, run the same way at every garage.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p><code>pip install fontbakery</code>, then <code>fontbakery check-universal MyFont.ttf</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Your own checks (Lesson 13) cover your job’s needs. Font Bakery adds hundreds of checks collected from many projects, so you don’t have to think of everything yourself.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a ladder of seven rungs labelled FATAL at the top to PASS at the bottom.</li><li>Shade the top three rungs red.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fontbakery.readthedocs.io/" target="_blank" rel="noopener">Font Bakery documentation ↗</a></p></div></div>
+  </section>
+
+  <section id="a22s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Reading the results</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>FAIL</b><span>A real problem by the profile’s rules.</span></li><li><b>WARN</b><span>Probably worth looking at, not always wrong.</span></li><li><b>SKIP</b><span>The check didn’t apply, such as a variable-font check on a static font.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>An inspection sheet: some items are “fix before driving”, some are “keep an eye on it”, some don’t apply to your car.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted"><code>fontbakery check-universal Lato-Regular.ttf</code> (Font Bakery 1.1.0):</p><p><code>127 check executions</code><br><code>ERROR 0 · FATAL 0 · FAIL 5 · WARN 7 · INFO 4 · SKIP 43 · PASS 68</code></p><p class="small muted">The five FAILs: zero-width-bases, missing-case-counterparts, trailing-space (in a name record), mac-names, transformed-components.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Even a widely used, well-made font fails some checks. The skill is judging each finding, not chasing a perfect score.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a bar 127 units long.</li><li>Split it into PASS 68, SKIP 43 and the rest.</li><li>Label the 5 FAILs separately.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a22s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Triage: what blocks a release</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Triage</b><span>Sorting findings into: must fix, fix later, accepted with a reason.</span></li><li><b>Waiver</b><span>A written decision to accept a finding, with the reason.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A doctor’s triage: treat what is urgent first, write down why the rest can wait.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Triage for Lato’s 5 FAILs, from a publishing point of view:</p><p><code>trailing-space in a name&nbsp;&nbsp; → fix: trivial and affects menus</code><br><code>mac-names&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; → accept: old Mac records do no harm here (Lesson 12)</code><br><code>missing-case-counterparts → check: does any job need those letters?</code></p><p class="small muted">These decisions are examples of reasoning, not Font Bakery’s advice.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A migration sign-off should list every FAIL with a decision. That list is what an acceptance reviewer reads.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw three columns: Fix, Check, Accept.</li><li>Put each of the 5 FAILs in a column.</li><li>Write a one-line reason under the Accept column.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a22s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> A validation workflow</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Pipeline</b><span>Build → inspect → Font Bakery → compare → sign off, run the same way every time.</span></li><li><b>Baseline</b><span>The saved results from the last accepted build.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A production line with a quality gate at the end: nothing leaves until the gate is green or a waiver is signed.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Comparing today’s results with the baseline shows what changed. A new FAIL after a rebuild is a regression, even if the total looks fine.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Running Font Bakery in CI, and writing your own Font Bakery checks.</p></div></div>
+  </section>
+
+  <section id="a22s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="22" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Font Bakery runs a standard list of checks; check-universal fits any font.</li><li>Read FAIL and WARN; SKIP means the check didn’t apply.</li><li>Triage every FAIL into fix, check or accept, with reasons.</li><li>Compare against a baseline to catch regressions.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="22" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

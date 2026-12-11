@@ -1,0 +1,42 @@
+{
+  "n": 22, "readMin": 5, "rowIcon": "check", "pill": ["must", 2],
+  "lede": "By the end you will be able to run Font Bakery, read its results, and decide which findings block a release.",
+  "sections": [
+    {"title": "Font Bakery", "icon": "check", "pill": ["must", 1], "blocks": [
+      ["words", [["Font Bakery", "A command-line tool that runs hundreds of quality checks on fonts."], ["Profile", "A set of checks for one purpose. check-universal applies to any font."], ["Result levels", "FATAL, ERROR, FAIL, WARN, INFO, SKIP, PASS."]]],
+      ["think", "A vehicle inspection: a long, standard list, run the same way at every garage."],
+      ["setup", "<code>pip install fontbakery</code>, then <code>fontbakery check-universal MyFont.ttf</code>."],
+      ["why", "Your own checks (Lesson 13) cover your job’s needs. Font Bakery adds hundreds of checks collected from many projects, so you don’t have to think of everything yourself."],
+      ["draw", ["Draw a ladder of seven rungs labelled FATAL at the top to PASS at the bottom.", "Shade the top three rungs red."]],
+      ["source", [["Font Bakery documentation", "https://fontbakery.readthedocs.io/"]]]
+    ]},
+    {"title": "Reading the results", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["FAIL", "A real problem by the profile’s rules."], ["WARN", "Probably worth looking at, not always wrong."], ["SKIP", "The check didn’t apply, such as a variable-font check on a static font."]]],
+      ["think", "An inspection sheet: some items are “fix before driving”, some are “keep an eye on it”, some don’t apply to your car."],
+      ["real", "<p class=\"small muted\"><code>fontbakery check-universal Lato-Regular.ttf</code> (Font Bakery 1.1.0):</p><p><code>127 check executions</code><br><code>ERROR 0 · FATAL 0 · FAIL 5 · WARN 7 · INFO 4 · SKIP 43 · PASS 68</code></p><p class=\"small muted\">The five FAILs: zero-width-bases, missing-case-counterparts, trailing-space (in a name record), mac-names, transformed-components.</p>"],
+      ["why", "Even a widely used, well-made font fails some checks. The skill is judging each finding, not chasing a perfect score."],
+      ["draw", ["Draw a bar 127 units long.", "Split it into PASS 68, SKIP 43 and the rest.", "Label the 5 FAILs separately."]]
+    ]},
+    {"title": "Triage: what blocks a release", "icon": "pen", "pill": ["must", 2], "blocks": [
+      ["words", [["Triage", "Sorting findings into: must fix, fix later, accepted with a reason."], ["Waiver", "A written decision to accept a finding, with the reason."]]],
+      ["think", "A doctor’s triage: treat what is urgent first, write down why the rest can wait."],
+      ["real", "<p class=\"small muted\">Triage for Lato’s 5 FAILs, from a publishing point of view:</p><p><code>trailing-space in a name&nbsp;&nbsp; → fix: trivial and affects menus</code><br><code>mac-names&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; → accept: old Mac records do no harm here (Lesson 12)</code><br><code>missing-case-counterparts → check: does any job need those letters?</code></p><p class=\"small muted\">These decisions are examples of reasoning, not Font Bakery’s advice.</p>"],
+      ["why", "A migration sign-off should list every FAIL with a decision. That list is what an acceptance reviewer reads."],
+      ["draw", ["Draw three columns: Fix, Check, Accept.", "Put each of the 5 FAILs in a column.", "Write a one-line reason under the Accept column."]]
+    ]},
+    {"title": "A validation workflow", "icon": "hand", "pill": ["good", 2], "blocks": [
+      ["words", [["Pipeline", "Build → inspect → Font Bakery → compare → sign off, run the same way every time."], ["Baseline", "The saved results from the last accepted build."]]],
+      ["think", "A production line with a quality gate at the end: nothing leaves until the gate is green or a waiver is signed."],
+      ["why", "Comparing today’s results with the baseline shows what changed. A new FAIL after a rebuild is a regression, even if the total looks fine."],
+      ["skip", "Running Font Bakery in CI, and writing your own Font Bakery checks."]
+    ]}
+  ],
+  "recap": ["Font Bakery runs a standard list of checks; check-universal fits any font.", "Read FAIL and WARN; SKIP means the check didn’t apply.", "Triage every FAIL into fix, check or accept, with reasons.", "Compare against a baseline to catch regressions."],
+  "quiz": [
+    {"q": "Font Bakery ran 127 checks on Lato. 68 passed and 43 were skipped. How many produced FAIL, WARN or INFO?", "a": 16, "why": "127 − 68 − 43 = 16 (5 + 7 + 4)."},
+    {"q": "How many FAILs did Lato get?", "a": 5, "why": "FAIL: 5."},
+    {"q": "Of the checks that actually applied (127 − 43 skipped), how many is that?", "a": 84, "why": "127 − 43 = 84."},
+    {"q": "How many ERROR or FATAL results were there?", "a": 0, "why": "ERROR 0, FATAL 0."},
+    {"q": "A rebuild gives 6 FAILs where the baseline had 5. How many new FAILs to investigate?", "a": 1, "why": "6 − 5 = 1 regression."}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "n": 20, "readMin": 5, "rowIcon": "note", "pill": ["must", 2],
+  "lede": "By the end you will be able to find your way around a UFO font source and a designspace file, and query both with the XML skills from Lesson 07.",
+  "sections": [
+    {"title": "The UFO format", "icon": "note", "pill": ["must", 1], "blocks": [
+      ["words", [["UFO", "Unified Font Object: a font source as a folder of small text files, one per glyph."], ["fontinfo.plist", "The font’s names, metrics and units per em."], [".glif", "One glyph in XML: its codepoint, advance and outline points."]]],
+      ["think", "A recipe book in loose-leaf pages, one page per dish, instead of a sealed tin of finished food (the .otf)."],
+      ["real", "<p class=\"small muted\">One Source Serif master, SourceSerif_c0.ufo:</p><p><code>fontinfo.plist · glyphs/ · layercontents.plist · lib.plist · metainfo.plist</code><br><code>glyphs/: a.glif d.glif e.glif g.glif H_.glif l.glif n.glif o.glif s.glif … contents.plist</code></p><p class=\"small muted\">H_.glif is the capital H: the underscore marks capitals so file names don’t clash on disks that ignore case.</p>"],
+      ["why", "Sources are what you edit, review and keep in Git (Lesson 11). Binary fonts are what you ship. A migration should end with editable sources, not only converted binaries."],
+      ["draw", ["Draw a folder labelled .ufo.", "Inside, draw a page labelled fontinfo.plist and a stack of pages labelled glyphs/.", "Write a.glif and H_.glif on two of the pages."]],
+      ["source", [["UFO 3 specification", "https://unifiedfontobject.org/versions/ufo3/"]]]
+    ]},
+    {"title": "Reading a .glif", "icon": "pen", "pill": ["must", 2], "blocks": [
+      ["words", [["&lt;unicode hex&gt;", "The glyph’s codepoint, so cmap can be built from it."], ["&lt;advance width&gt;", "Its advance (Lesson 02)."], ["&lt;point type&gt;", "type=\"curve\" or \"line\" is on the curve; a point with no type is a handle."]]],
+      ["think", "The same labelled boxes as TTX in Lesson 07, written by the designer’s tool instead of dumped from a font."],
+      ["real", "<p><code>&lt;glyph name=\"a\" format=\"2\"&gt;</code><br><code>&nbsp;&nbsp;&lt;unicode hex=\"0061\"/&gt;</code><br><code>&nbsp;&nbsp;&lt;advance width=\"564\"/&gt;</code><br><code>&nbsp;&nbsp;&lt;point x=\"208\" y=\"-12\" type=\"curve\" smooth=\"yes\"/&gt;</code><br><code>&nbsp;&nbsp;&lt;point x=\"292\" y=\"-12\"/&gt;</code> …</p><p class=\"small muted\">XPath from Lesson 07: <code>xmllint --xpath 'count(//point)' a.glif</code> → 63 · <code>count(//point[@type])</code> → 27 on-curve</p>"],
+      ["why", "Because .glif is XML, the same XPath and XSLT you used on TTX dumps work on sources: count points, list widths, check every master has the same structure."],
+      ["draw", ["Write the a’s three facts: codepoint 0061, advance 564, 63 points.", "Split 63 into 27 on-curve and 36 handles."]]
+    ]},
+    {"title": "Designspace files", "icon": "grid", "pill": ["must", 2], "blocks": [
+      ["words", [["Designspace", "An XML file that places each UFO master in the design space and defines the axes."], ["&lt;axis&gt;", "Tag, range, default and an optional map (the avar from Lesson 17)."], ["&lt;source&gt;", "One master: which UFO file, and its location on each axis."]]],
+      ["think", "A seating plan for the masters: who sits where on the map of styles."],
+      ["real", "<p><code>&lt;axis tag=\"wght\" name=\"weight\" minimum=\"200\" maximum=\"900\" default=\"400\"&gt;</code><br><code>&nbsp;&nbsp;&lt;map input=\"600\" output=\"594\"/&gt;</code> …<br><code>&lt;source filename=\"…/SourceSerif_c0.ufo\"&gt;</code><br><code>&nbsp;&nbsp;&lt;dimension name=\"weight\" xvalue=\"0\"/&gt;</code><br><code>&nbsp;&nbsp;&lt;dimension name=\"optical\" xvalue=\"8\"/&gt;</code></p>"],
+      ["why", "Everything the compiler needs to build a variable font is in this one readable file. A wrong location here moves a whole master and every style built from it."],
+      ["draw", ["Draw the 3 × 3 grid from Lesson 17.", "Write c0 in the bottom-left square with “weight 0, optical 8”."]],
+      ["source", [["fontTools: designspaceLib", "https://fonttools.readthedocs.io/en/latest/designspaceLib/"]]]
+    ]},
+    {"title": "Managing sources", "icon": "check", "pill": ["good", 1], "blocks": [
+      ["words", [["Source of truth", "The files everything else is built from: UFOs, designspace, features."], ["Build artefact", "A file made by a build, such as the .ttf. Rebuild it rather than edit it."]]],
+      ["think", "Keep the recipe, not just the cake: you can always bake another cake."],
+      ["why", "Text sources give clean Git diffs: a moved point is a one-line change. That makes review and audit possible, which a binary font can’t offer."],
+      ["skip", "Glyphs and FontLab source formats, and converting them to UFO."]
+    ]}
+  ],
+  "recap": ["A UFO is a folder of text files; each glyph is a .glif.", ".glif holds the codepoint, advance and points, in XML.", "A designspace places the masters and defines the axes.", "Edit and version the sources; rebuild the binaries."],
+  "quiz": [
+    {"q": "The a.glif has 63 points and 27 are on-curve. How many are handles?", "a": 36, "why": "63 − 27 = 36."},
+    {"q": "The a’s <unicode hex=\"0061\">: what is that codepoint in decimal?", "a": 97, "why": "0x61 = 6 × 16 + 1 = 97."},
+    {"q": "The glyphs/ folder holds 11 .glif files plus contents.plist. How many files is that?", "a": 12, "why": "11 + 1 = 12."},
+    {"q": "In the designspace weight map, which output does input 600 map to?", "a": 594, "why": "<map input=\"600\" output=\"594\"/>."},
+    {"q": "How many <source> entries does a 3 × 3 master grid need?", "a": 9, "why": "One per master: 9."}
+  ]
+}
