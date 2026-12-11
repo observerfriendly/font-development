@@ -1233,6 +1233,64 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="14" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="15" hidden>
+  <p class="eyebrow">Module 05 · OpenType intelligence · Lesson 15</p>
+  <h1>GPOS and contextual positioning</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to read kerning and mark positions from a shaping run, and explain how GPOS moves glyphs without changing them.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a15s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> What GPOS does</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>GPOS</b><span>The glyph positioning table. It moves glyphs: closer, further apart, up or down.</span></li><li><b>Advance</b><span>How far the pen moves after a glyph (Lesson 02). GPOS can change it for one pair.</span></li><li><b>Offset</b><span>A nudge to where one glyph is drawn, without moving the pen.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>GSUB changes who is on stage; GPOS tells each actor exactly where to stand.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Widths alone leave awkward gaps between letters such as A and V. GPOS fixes those gaps pair by pair, and places accents on letters that have no ready-made accented glyph.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw two boxes side by side labelled A and V, with a gap.</li><li>Draw an arrow pulling V to the left.</li><li>Write “same glyphs, new position”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/gpos" target="_blank" rel="noopener">Microsoft: GPOS ↗</a></p></div></div>
+  </section>
+
+  <section id="a15s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Pair kerning</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Kerning</b><span>Adjusting the space between one specific pair of glyphs.</span></li><li><b>kern feature</b><span>The feature that switches kerning on. It is on by default.</span></li><li><b>Lookup type 2</b><span>Pair adjustment: “after A, when V follows, change A’s advance”.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Two people in a photo: if one leans in, they look like they belong together.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz, Lato Regular (2000 units per em). The number after + is the advance:</p><p><code>AV kern on&nbsp;: [A+1246 | V+1354]</code><br><code>AV kern off: [A+1354 | V+1354]</code> → A’s advance shrinks by 108<br><code>To kern on&nbsp;: [T+937 | o+1134]</code><br><code>To kern off: [T+1181 | o+1134]</code> → T’s advance shrinks by 244</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Kerning changes line lengths. A converted font that loses kerning sets the same text wider, so lines can break in new places, the same risk as a changed width (Lesson 06).</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a number line from 0 to 2600.</li><li>Mark where V starts with kerning (1246) and without (1354).</li><li>Label the gap between them “−108”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a15s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Mark attachment</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Combining mark</b><span>A character such as U+0301 (combining acute) that sits on the letter before it.</span></li><li><b>Anchor</b><span>A named point on a glyph where marks attach, such as “top”.</span></li><li><b>mark feature</b><span>Moves the mark so its anchor meets the base letter’s anchor.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A hat with a hook and a person with a peg: GPOS hangs the hook on the peg, whatever size the head.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">x + combining acute (no ready-made glyph exists for it):</p><p><code>mark on&nbsp;: [x+996 | acutecomb@-99,0+0]</code><br><code>mark off: [x+996 | acutecomb+0]</code></p><p class="small muted">The accent takes no width (+0), and the mark feature moves it 99 units left to sit over the x. For e + combining acute, HarfBuzz used the ready-made é glyph (2256) instead.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Languages and transliteration often need accent combinations no font draws in advance. Mark positioning makes them readable instead of floating in the wrong place.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Mark-to-mark stacking, mark-to-ligature, and cursive attachment for joined scripts.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an x with a dot labelled “top anchor” above its centre.</li><li>Draw an acute accent with a dot at its base.</li><li>Draw an arrow joining the two dots.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a15s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Reading a positioning run</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>@x,y</b><span>An offset: draw this glyph moved by x and y units.</span></li><li><b>+n</b><span>The advance after this glyph, in font units.</span></li><li><b>Lato’s GPOS</b><span>Two features (kern, mark) and five lookups: one pair-adjustment and four mark lookups.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Stage directions in a script: “+1246” is how far to walk, “@−99,0” is a small step without walking.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Comparing these numbers between an old and a new font is how you prove spacing survived a conversion, the GPOS version of Lesson 13’s width check.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/utilities.html" target="_blank" rel="noopener">HarfBuzz: hb-shape output ↗</a></p></div></div>
+  </section>
+
+  <section id="a15s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="15" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>GPOS moves glyphs; it doesn’t change which glyphs are used.</li><li>Kerning changes the advance for specific pairs.</li><li>Mark attachment moves accents with anchors and gives them zero width.</li><li>hb-shape’s +advance and @offset numbers prove spacing survived a conversion.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="15" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

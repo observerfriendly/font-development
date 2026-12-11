@@ -1,0 +1,42 @@
+{
+  "n": 15, "readMin": 5, "rowIcon": "crosshair", "pill": ["must", 2],
+  "lede": "By the end you will be able to read kerning and mark positions from a shaping run, and explain how GPOS moves glyphs without changing them.",
+  "sections": [
+    {"title": "What GPOS does", "icon": "crosshair", "pill": ["must", 1], "blocks": [
+      ["words", [["GPOS", "The glyph positioning table. It moves glyphs: closer, further apart, up or down."], ["Advance", "How far the pen moves after a glyph (Lesson 02). GPOS can change it for one pair."], ["Offset", "A nudge to where one glyph is drawn, without moving the pen."]]],
+      ["think", "GSUB changes who is on stage; GPOS tells each actor exactly where to stand."],
+      ["why", "Widths alone leave awkward gaps between letters such as A and V. GPOS fixes those gaps pair by pair, and places accents on letters that have no ready-made accented glyph."],
+      ["draw", ["Draw two boxes side by side labelled A and V, with a gap.", "Draw an arrow pulling V to the left.", "Write “same glyphs, new position”."]],
+      ["source", [["Microsoft: GPOS", "https://learn.microsoft.com/en-us/typography/opentype/spec/gpos"]]]
+    ]},
+    {"title": "Pair kerning", "icon": "rsb", "pill": ["must", 2], "blocks": [
+      ["words", [["Kerning", "Adjusting the space between one specific pair of glyphs."], ["kern feature", "The feature that switches kerning on. It is on by default."], ["Lookup type 2", "Pair adjustment: “after A, when V follows, change A’s advance”."]]],
+      ["think", "Two people in a photo: if one leans in, they look like they belong together."],
+      ["real", "<p class=\"small muted\">HarfBuzz, Lato Regular (2000 units per em). The number after + is the advance:</p><p><code>AV kern on&nbsp;: [A+1246 | V+1354]</code><br><code>AV kern off: [A+1354 | V+1354]</code> → A’s advance shrinks by 108<br><code>To kern on&nbsp;: [T+937 | o+1134]</code><br><code>To kern off: [T+1181 | o+1134]</code> → T’s advance shrinks by 244</p>"],
+      ["why", "Kerning changes line lengths. A converted font that loses kerning sets the same text wider, so lines can break in new places, the same risk as a changed width (Lesson 06)."],
+      ["draw", ["Draw a number line from 0 to 2600.", "Mark where V starts with kerning (1246) and without (1354).", "Label the gap between them “−108”."]]
+    ]},
+    {"title": "Mark attachment", "icon": "dot", "pill": ["good", 2], "blocks": [
+      ["words", [["Combining mark", "A character such as U+0301 (combining acute) that sits on the letter before it."], ["Anchor", "A named point on a glyph where marks attach, such as “top”."], ["mark feature", "Moves the mark so its anchor meets the base letter’s anchor."]]],
+      ["think", "A hat with a hook and a person with a peg: GPOS hangs the hook on the peg, whatever size the head."],
+      ["real", "<p class=\"small muted\">x + combining acute (no ready-made glyph exists for it):</p><p><code>mark on&nbsp;: [x+996 | acutecomb@-99,0+0]</code><br><code>mark off: [x+996 | acutecomb+0]</code></p><p class=\"small muted\">The accent takes no width (+0), and the mark feature moves it 99 units left to sit over the x. For e + combining acute, HarfBuzz used the ready-made é glyph (2256) instead.</p>"],
+      ["why", "Languages and transliteration often need accent combinations no font draws in advance. Mark positioning makes them readable instead of floating in the wrong place."],
+      ["skip", "Mark-to-mark stacking, mark-to-ligature, and cursive attachment for joined scripts."],
+      ["draw", ["Draw an x with a dot labelled “top anchor” above its centre.", "Draw an acute accent with a dot at its base.", "Draw an arrow joining the two dots."]]
+    ]},
+    {"title": "Reading a positioning run", "icon": "hand", "pill": ["good", 2], "blocks": [
+      ["words", [["@x,y", "An offset: draw this glyph moved by x and y units."], ["+n", "The advance after this glyph, in font units."], ["Lato’s GPOS", "Two features (kern, mark) and five lookups: one pair-adjustment and four mark lookups."]]],
+      ["think", "Stage directions in a script: “+1246” is how far to walk, “@−99,0” is a small step without walking."],
+      ["why", "Comparing these numbers between an old and a new font is how you prove spacing survived a conversion, the GPOS version of Lesson 13’s width check."],
+      ["source", [["HarfBuzz: hb-shape output", "https://harfbuzz.github.io/utilities.html"]]]
+    ]}
+  ],
+  "recap": ["GPOS moves glyphs; it doesn’t change which glyphs are used.", "Kerning changes the advance for specific pairs.", "Mark attachment moves accents with anchors and gives them zero width.", "hb-shape’s +advance and @offset numbers prove spacing survived a conversion."],
+  "quiz": [
+    {"q": "A’s advance is 1354 without kerning and 1246 with it. How many units does kerning remove?", "a": 108, "why": "1354 − 1246 = 108."},
+    {"q": "T’s advance is 1181 without kerning and 937 with it. How many units are removed?", "a": 244, "why": "1181 − 937 = 244."},
+    {"q": "Lato has 2000 units per em. At 20 px, how many pixels is a 244-unit kern? (round to nearest whole pixel)", "a": 2, "why": "244 × 20 ÷ 2000 = 2.44, about 2 px."},
+    {"q": "What advance does the combining acute get?", "a": 0, "why": "+0: marks take no width."},
+    {"q": "How many units does the mark feature move the accent sideways (ignore the sign)?", "a": 99, "why": "@-99,0: 99 units to the left."}
+  ]
+}
