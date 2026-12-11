@@ -1,0 +1,43 @@
+{
+  "n": 17, "readMin": 5, "rowIcon": "arc", "pill": ["must", 2],
+  "lede": "By the end you will be able to explain how one variable font holds a whole range of styles, and calculate where a point lands between two masters.",
+  "sections": [
+    {"title": "Variation axes", "icon": "arc", "pill": ["must", 1], "blocks": [
+      ["words", [["Variable font", "One font file that can draw any style along one or more axes."], ["Axis", "One direction of change, with a four-letter tag, a minimum, a default and a maximum."], ["wght, opsz", "Registered axes for weight and optical size. Others include wdth (width), ital and slnt."]]],
+      ["think", "A dimmer switch instead of a row of light bulbs. Static fonts are bulbs: Light, Regular, Bold. A variable font is one lamp you can set anywhere."],
+      ["real", "<p class=\"small muted\">Source Serif 4 (Adobe, OFL), read with FontTools:</p><p><code>wght  Weight&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; min 200 · default 400 · max 900</code><br><code>opsz  Optical Size&nbsp; min 8&nbsp;&nbsp; · default 20&nbsp; · max 60</code></p>"],
+      ["why", "One file replaces a family. The eight named weights cut as separate static fonts total 2,616,112 bytes; the variable font is 1,209,508 bytes and also has every weight in between."],
+      ["draw", ["Draw a horizontal line from 200 to 900 and mark 400 as default.", "Draw a vertical line from 8 to 60 and mark 20.", "Put a dot where they cross and label it “Regular”."]],
+      ["source", [["Microsoft: OpenType font variations overview", "https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview"]]]
+    ]},
+    {"title": "Masters", "icon": "grid", "pill": ["must", 2], "blocks": [
+      ["words", [["Master", "A complete drawing of every glyph at one point of the design space."], ["Compatible", "Masters must have the same contours, the same number of points, in the same order."], ["Design space", "The map of all possible styles, with masters at known positions."]]],
+      ["think", "Key frames in animation. The designer draws the key poses; the computer draws the in-betweens."],
+      ["real", "<p class=\"small muted\">The Source Serif sources (UFO masters) for the lowercase a:</p><p><code>9 masters on a 3 × 3 grid: weight (light · regular · black) × optical size (8 · 20 · 60)</code><br><code>a: 2 contours and 63 points in all 9 masters</code></p>"],
+      ["why", "If one master has an extra point, nothing can be calculated in between. Compatibility is the first thing a variable-font build checks (Lesson 21)."],
+      ["draw", ["Draw a 3 × 3 grid of small squares.", "Write “a” in each square, thin on the left, heavy on the right, smaller on the bottom row.", "Write “same points in every square”."]]
+    ]},
+    {"title": "Interpolation", "icon": "pen", "pill": ["must", 2], "blocks": [
+      ["words", [["Interpolation", "Calculating an in-between position from known ones."], ["Delta", "How far a point moves at the axis extreme, as (x, y)."], ["Normalized value", "The axis position rescaled to −1 … 0 … +1, with 0 at the default."]]],
+      ["think", "Mixing paint. 40% of the way from white to red is a known pink, and every point of the letter mixes the same way."],
+      ["real", "<p class=\"small muted\">Point 17 of the a in Source Serif 4, asking for wght 600:</p><p><code>default position (146, 177) · delta at wght 900 (+70, +34)</code><br><code>normalized: (600 − 400) ÷ (900 − 400) = 0.400</code><br><code>after avar: 0.330</code><br><code>predicted: (146 + 70 × 0.33, 177 + 34 × 0.33) = (169.10, 188.22)</code><br><code>FontTools instancer: (169.101, 188.221)</code>: a difference of 0.0014 units</p>"],
+      ["why", "This is the whole trick of variable fonts, and it is simple arithmetic. Knowing it lets you check a font’s output by hand instead of trusting it."],
+      ["draw", ["Draw a line from (146, 177) to (216, 211).", "Mark a point one third of the way along.", "Label it (169, 188) and write “wght 600”."]]
+    ]},
+    {"title": "Bending the scale: avar", "icon": "lever", "pill": ["good", 2], "blocks": [
+      ["words", [["avar", "The axis variations table. It bends the normalized scale so steps look even to the eye."], ["Map", "Pairs of numbers: input position → output position."]]],
+      ["think", "A volume knob that isn’t linear: the first quarter turn changes more than the last, because that is how ears (and eyes) work."],
+      ["real", "<p class=\"small muted\">Source Serif 4’s weight map from its designspace (axis value → design value):</p><p><code>200 → 0 · 300 → 145 · 400 → 394 · 600 → 594 · 700 → 823 · 900 → 1000</code></p>"],
+      ["why", "Without avar, wght 600 would be 40% of the way to Black. With it, 600 lands at 33%, which the designer chose so SemiBold looks right."],
+      ["skip", "avar version 2, which can bend several axes together."]
+    ]}
+  ],
+  "recap": ["A variable font holds a range of styles along named axes.", "Masters must be compatible: same contours and points in the same order.", "Each point moves by delta × normalized position.", "avar bends the scale so in-between styles look evenly spaced."],
+  "quiz": [
+    {"q": "wght runs from a default of 400 to a maximum of 900. What is the normalized value of wght 650, as a percentage?", "a": 50, "why": "(650 − 400) ÷ (900 − 400) = 0.5, or 50%."},
+    {"q": "A point’s x is 146 and its delta at maximum weight is +70. Ignoring avar, what is x at normalized 0.5?", "a": 181, "why": "146 + 70 × 0.5 = 181."},
+    {"q": "Source Serif’s masters sit on a 3 × 3 grid. How many masters?", "a": 9, "why": "3 × 3 = 9."},
+    {"q": "Eight static cuts total 2,616,112 bytes and the variable font is 1,209,508. How many bytes does the variable font save? ", "a": 1406604, "why": "2616112 − 1209508 = 1406604."},
+    {"q": "In the avar map, which design value does wght 700 map to?", "a": 823, "why": "700 → 823 in the map."}
+  ]
+}

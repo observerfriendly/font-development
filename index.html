@@ -1350,6 +1350,125 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="16" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="17" hidden>
+  <p class="eyebrow">Module 06 · Variable typography · Lesson 17</p>
+  <h1>Axes, masters and interpolation</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to explain how one variable font holds a whole range of styles, and calculate where a point lands between two masters.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a17s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Variation axes</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Variable font</b><span>One font file that can draw any style along one or more axes.</span></li><li><b>Axis</b><span>One direction of change, with a four-letter tag, a minimum, a default and a maximum.</span></li><li><b>wght, opsz</b><span>Registered axes for weight and optical size. Others include wdth (width), ital and slnt.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A dimmer switch instead of a row of light bulbs. Static fonts are bulbs: Light, Regular, Bold. A variable font is one lamp you can set anywhere.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Source Serif 4 (Adobe, OFL), read with FontTools:</p><p><code>wght  Weight&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; min 200 · default 400 · max 900</code><br><code>opsz  Optical Size&nbsp; min 8&nbsp;&nbsp; · default 20&nbsp; · max 60</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>One file replaces a family. The eight named weights cut as separate static fonts total 2,616,112 bytes; the variable font is 1,209,508 bytes and also has every weight in between.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a horizontal line from 200 to 900 and mark 400 as default.</li><li>Draw a vertical line from 8 to 60 and mark 20.</li><li>Put a dot where they cross and label it “Regular”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview" target="_blank" rel="noopener">Microsoft: OpenType font variations overview ↗</a></p></div></div>
+  </section>
+
+  <section id="a17s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Masters</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Master</b><span>A complete drawing of every glyph at one point of the design space.</span></li><li><b>Compatible</b><span>Masters must have the same contours, the same number of points, in the same order.</span></li><li><b>Design space</b><span>The map of all possible styles, with masters at known positions.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Key frames in animation. The designer draws the key poses; the computer draws the in-betweens.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">The Source Serif sources (UFO masters) for the lowercase a:</p><p><code>9 masters on a 3 × 3 grid: weight (light · regular · black) × optical size (8 · 20 · 60)</code><br><code>a: 2 contours and 63 points in all 9 masters</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>If one master has an extra point, nothing can be calculated in between. Compatibility is the first thing a variable-font build checks (Lesson 21).</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a 3 × 3 grid of small squares.</li><li>Write “a” in each square, thin on the left, heavy on the right, smaller on the bottom row.</li><li>Write “same points in every square”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a17s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Interpolation</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Interpolation</b><span>Calculating an in-between position from known ones.</span></li><li><b>Delta</b><span>How far a point moves at the axis extreme, as (x, y).</span></li><li><b>Normalized value</b><span>The axis position rescaled to −1 … 0 … +1, with 0 at the default.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Mixing paint. 40% of the way from white to red is a known pink, and every point of the letter mixes the same way.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Point 17 of the a in Source Serif 4, asking for wght 600:</p><p><code>default position (146, 177) · delta at wght 900 (+70, +34)</code><br><code>normalized: (600 − 400) ÷ (900 − 400) = 0.400</code><br><code>after avar: 0.330</code><br><code>predicted: (146 + 70 × 0.33, 177 + 34 × 0.33) = (169.10, 188.22)</code><br><code>FontTools instancer: (169.101, 188.221)</code>: a difference of 0.0014 units</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is the whole trick of variable fonts, and it is simple arithmetic. Knowing it lets you check a font’s output by hand instead of trusting it.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a line from (146, 177) to (216, 211).</li><li>Mark a point one third of the way along.</li><li>Label it (169, 188) and write “wght 600”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a17s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Bending the scale: avar</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>avar</b><span>The axis variations table. It bends the normalized scale so steps look even to the eye.</span></li><li><b>Map</b><span>Pairs of numbers: input position → output position.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A volume knob that isn’t linear: the first quarter turn changes more than the last, because that is how ears (and eyes) work.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Source Serif 4’s weight map from its designspace (axis value → design value):</p><p><code>200 → 0 · 300 → 145 · 400 → 394 · 600 → 594 · 700 → 823 · 900 → 1000</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Without avar, wght 600 would be 40% of the way to Black. With it, 600 lands at 33%, which the designer chose so SemiBold looks right.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> avar version 2, which can bend several axes together.</p></div></div>
+  </section>
+
+  <section id="a17s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="17" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A variable font holds a range of styles along named axes.</li><li>Masters must be compatible: same contours and points in the same order.</li><li>Each point moves by delta × normalized position.</li><li>avar bends the scale so in-between styles look evenly spaced.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="17" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="18" hidden>
+  <p class="eyebrow">Module 06 · Variable typography · Lesson 18</p>
+  <h1>Variation tables and named instances</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to read the tables that make a font variable, name its instances, and cut a static font from it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a18s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> fvar and gvar</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>fvar</b><span>Font variations. Lists the axes and the named instances.</span></li><li><b>gvar</b><span>Glyph variations. Stores the deltas for every point of every glyph that changes.</span></li><li><b>Phantom points</b><span>Four extra points per glyph that let the advance width and height vary too.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>fvar is the menu of dials; gvar is the instruction book telling every point how to move when a dial turns.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Source Serif 4, read with FontTools:</p><p><code>fvar: 168 bytes</code><br><code>a: 8 delta sets of 74 deltas (70 outline points + 4 phantom)</code><br><code>1,453 of 1,463 glyphs vary · 11,618 delta sets</code><br><code>glyf 107 KB · gvar 599 KB</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Most of a variable font is movement, not drawing: here gvar is more than five times the size of glyf. A missing or damaged gvar leaves only the default style.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a small box (fvar) with two dials: wght and opsz.</li><li>Draw a large box (gvar) beside it filled with arrows.</li><li>Write the sizes: 168 bytes and 599 KB.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/fvar" target="_blank" rel="noopener">Microsoft: fvar ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/gvar" target="_blank" rel="noopener">Microsoft: gvar ↗</a></p></div></div>
+  </section>
+
+  <section id="a18s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Named instances</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Named instance</b><span>A saved setting with a name, such as Bold = wght 700, opsz 20.</span></li><li><b>Instancer</b><span>A tool that “pins” a variable font at one setting and writes a static font.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Presets on a radio. You can tune anywhere, but the buttons jump to the stations people use most.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Source Serif 4 has 8 named instances: ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black.</p><p><code>fonttools varLib.instancer SourceSerif4-Variable.ttf wght=700 opsz=20</code><br>→ “Source Serif 4 Bold”, <code>usWeightClass 700</code>, no fvar or gvar, 327 KB</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Many publishing and composition systems still expect static fonts. Cutting instances from the variable font keeps every weight consistent, because they all come from the same masters.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a radio with 8 preset buttons.</li><li>Label three of them: Regular 400, Bold 700, Black 900.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a18s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> The STAT table</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>STAT</b><span>Style attributes. Names each value on each axis so apps can build style names.</span></li><li><b>Elidable</b><span>A value that is left out of the name when it is the default, so you get “Bold”, not “Bold Regular”.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A naming kit: one list of words for weights, one for sizes, and a rule for which words to drop.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Source Serif 4’s STAT:</p><p><code>8 weight values · 15 optical-size values</code><br><code>Regular (400): elidable, linked to Bold (700)</code><br><code>fallback name when everything is elided: “Regular”</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Without STAT, apps can only show the named instances. With it, they can name any combination, and style linking (Regular → Bold) keeps working.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> STAT axis value formats 1 to 4, and how each app builds its menus.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/stat" target="_blank" rel="noopener">Microsoft: STAT ↗</a></p></div></div>
+  </section>
+
+  <section id="a18s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Checking a variable font</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Build vs shipped</b><span>Comparing a font you built from the masters with the published one.</span></li><li><b>Max deviation</b><span>The largest difference in any point position between two fonts.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Two bakers following the same recipe: you compare the cakes, crumb by crumb.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Building from the nine masters with fontmake and comparing with the published font, 10 glyphs at 4 locations:</p><p><code>max point deviation: 0 · point counts identical · advance widths identical</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is acceptance testing for variable fonts: the same Lesson 13 idea, run at several points in the design space instead of one.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw the 3 × 3 grid from Lesson 17.</li><li>Mark four test locations with crosses.</li><li>Write “0 difference at every cross”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a18s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="18" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>fvar lists the axes and named instances; gvar holds the point deltas.</li><li>Four phantom points let widths vary.</li><li>An instancer pins a variable font into a static one.</li><li>STAT names axis values so apps can build style names.</li><li>Check a build against the shipped font at several locations.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="18" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

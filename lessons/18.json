@@ -1,0 +1,44 @@
+{
+  "n": 18, "readMin": 5, "rowIcon": "list", "pill": ["must", 2],
+  "lede": "By the end you will be able to read the tables that make a font variable, name its instances, and cut a static font from it.",
+  "sections": [
+    {"title": "fvar and gvar", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["fvar", "Font variations. Lists the axes and the named instances."], ["gvar", "Glyph variations. Stores the deltas for every point of every glyph that changes."], ["Phantom points", "Four extra points per glyph that let the advance width and height vary too."]]],
+      ["think", "fvar is the menu of dials; gvar is the instruction book telling every point how to move when a dial turns."],
+      ["real", "<p class=\"small muted\">Source Serif 4, read with FontTools:</p><p><code>fvar: 168 bytes</code><br><code>a: 8 delta sets of 74 deltas (70 outline points + 4 phantom)</code><br><code>1,453 of 1,463 glyphs vary · 11,618 delta sets</code><br><code>glyf 107 KB · gvar 599 KB</code></p>"],
+      ["why", "Most of a variable font is movement, not drawing: here gvar is more than five times the size of glyf. A missing or damaged gvar leaves only the default style."],
+      ["draw", ["Draw a small box (fvar) with two dials: wght and opsz.", "Draw a large box (gvar) beside it filled with arrows.", "Write the sizes: 168 bytes and 599 KB."]],
+      ["source", [["Microsoft: fvar", "https://learn.microsoft.com/en-us/typography/opentype/spec/fvar"], ["Microsoft: gvar", "https://learn.microsoft.com/en-us/typography/opentype/spec/gvar"]]]
+    ]},
+    {"title": "Named instances", "icon": "book", "pill": ["must", 1], "blocks": [
+      ["words", [["Named instance", "A saved setting with a name, such as Bold = wght 700, opsz 20."], ["Instancer", "A tool that “pins” a variable font at one setting and writes a static font."]]],
+      ["think", "Presets on a radio. You can tune anywhere, but the buttons jump to the stations people use most."],
+      ["real", "<p class=\"small muted\">Source Serif 4 has 8 named instances: ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black.</p><p><code>fonttools varLib.instancer SourceSerif4-Variable.ttf wght=700 opsz=20</code><br>→ “Source Serif 4 Bold”, <code>usWeightClass 700</code>, no fvar or gvar, 327 KB</p>"],
+      ["why", "Many publishing and composition systems still expect static fonts. Cutting instances from the variable font keeps every weight consistent, because they all come from the same masters."],
+      ["draw", ["Draw a radio with 8 preset buttons.", "Label three of them: Regular 400, Bold 700, Black 900."]]
+    ]},
+    {"title": "The STAT table", "icon": "grid", "pill": ["good", 2], "blocks": [
+      ["words", [["STAT", "Style attributes. Names each value on each axis so apps can build style names."], ["Elidable", "A value that is left out of the name when it is the default, so you get “Bold”, not “Bold Regular”."]]],
+      ["think", "A naming kit: one list of words for weights, one for sizes, and a rule for which words to drop."],
+      ["real", "<p class=\"small muted\">Source Serif 4’s STAT:</p><p><code>8 weight values · 15 optical-size values</code><br><code>Regular (400): elidable, linked to Bold (700)</code><br><code>fallback name when everything is elided: “Regular”</code></p>"],
+      ["why", "Without STAT, apps can only show the named instances. With it, they can name any combination, and style linking (Regular → Bold) keeps working."],
+      ["skip", "STAT axis value formats 1 to 4, and how each app builds its menus."],
+      ["source", [["Microsoft: STAT", "https://learn.microsoft.com/en-us/typography/opentype/spec/stat"]]]
+    ]},
+    {"title": "Checking a variable font", "icon": "check", "pill": ["good", 2], "blocks": [
+      ["words", [["Build vs shipped", "Comparing a font you built from the masters with the published one."], ["Max deviation", "The largest difference in any point position between two fonts."]]],
+      ["think", "Two bakers following the same recipe: you compare the cakes, crumb by crumb."],
+      ["real", "<p class=\"small muted\">Building from the nine masters with fontmake and comparing with the published font, 10 glyphs at 4 locations:</p><p><code>max point deviation: 0 · point counts identical · advance widths identical</code></p>"],
+      ["why", "This is acceptance testing for variable fonts: the same Lesson 13 idea, run at several points in the design space instead of one."],
+      ["draw", ["Draw the 3 × 3 grid from Lesson 17.", "Mark four test locations with crosses.", "Write “0 difference at every cross”."]]
+    ]}
+  ],
+  "recap": ["fvar lists the axes and named instances; gvar holds the point deltas.", "Four phantom points let widths vary.", "An instancer pins a variable font into a static one.", "STAT names axis values so apps can build style names.", "Check a build against the shipped font at several locations."],
+  "quiz": [
+    {"q": "The a has 70 outline points plus 4 phantom points. How many deltas per delta set?", "a": 74, "why": "70 + 4 = 74."},
+    {"q": "1,453 of 1,463 glyphs vary. How many don’t?", "a": 10, "why": "1463 − 1453 = 10."},
+    {"q": "Source Serif 4 has how many named instances?", "a": 8, "why": "ExtraLight to Black: 8."},
+    {"q": "What usWeightClass does the pinned Bold instance get?", "a": 700, "why": "wght 700 becomes usWeightClass 700."},
+    {"q": "STAT has 8 weight values and 15 optical-size values. How many values in total?", "a": 23, "why": "8 + 15 = 23."}
+  ]
+}
