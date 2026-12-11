@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -61,7 +61,7 @@
     '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 00', sections: ['What to check, and why automate', 'Writing checks as functions', 'Running a folder', 'Comparing two versions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'check', icons: ['check', 'pen', 'list', 'crosshair', 'check'] },
     '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 00', sections: ['What GSUB does', 'Scripts, features and lookups', 'Lookup types', 'Proving a feature works', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'lever', icons: ['lever', 'list', 'grid', 'hand', 'check'] },
     '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 00', sections: ['What GPOS does', 'Pair kerning', 'Mark attachment', 'Reading a positioning run', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'crosshair', icons: ['crosshair', 'rsb', 'dot', 'hand', 'check'] },
-    '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 06', sections: ['Ligature basics', 'Feature code', 'Testing features', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'lever', 'check', 'hand', 'check', 'note'] },
+    '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 00', sections: ['A font with ligatures it can’t use', 'Writing feature code', 'Compiling into the font', 'Testing features', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'pen', icons: ['pen', 'book', 'stamp', 'check', 'check'] },
     '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 06', sections: ['Variation axes', 'Masters', 'Interpolation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'hand', 'check', 'note'] },
     '18': { label: 'Lesson 18', short: 'L18', title: LESSONS[17], crumb: 'Module 06', sections: ['fvar and gvar', 'Named instances', 'Stat table', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
     '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 07', sections: ['Responsive type', 'Animation axes', 'Kinetic typography', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'play', icons: ['play', 'arc', 'pen', 'hand', 'check', 'note'] },
@@ -434,6 +434,13 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '16': [
+      { q: 'How many ligature glyphs did NimbusRoman-Regular.otf already contain (fi, fl, ff, ffi)?', a: 4, why: 'fi, fl, ff and ffi.' },
+      { q: 'The font grew from 107,092 to 107,212 bytes. How many bytes did GSUB add?', a: 120, why: '107212 − 107092 = 120.' },
+      { q: '“fifty office” is 12 characters including the space. It shapes to 9 glyphs. How many fewer?', a: 3, why: '12 − 9 = 3: fi saves 1, ffi saves 2.' },
+      { q: 'How many characters go into the rule sub f f i by ffi?', a: 3, why: 'f, f and i.' },
+      { q: 'With liga turned off, how many glyphs does “office” shape to?', a: 6, why: 'One per character.' }
+    ],
     '15': [
       { q: 'A’s advance is 1354 without kerning and 1246 with it. How many units does kerning remove?', a: 108, why: '1354 − 1246 = 108.' },
       { q: 'T’s advance is 1181 without kerning and 937 with it. How many units are removed?', a: 244, why: '1181 − 937 = 244.' },

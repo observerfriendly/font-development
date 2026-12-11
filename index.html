@@ -1291,6 +1291,65 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="15" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="16" hidden>
+  <p class="eyebrow">Module 05 · OpenType intelligence · Lesson 16</p>
+  <h1>Ligatures and feature development</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to write a feature file, compile it into a font, and prove with HarfBuzz that the new rules work.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a16s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> A font with ligatures it can’t use</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Ligature glyph</b><span>A drawing of several letters as one, such as fi.</span></li><li><b>Unreachable glyph</b><span>A glyph with no codepoint and no rule pointing to it (Lesson 08).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Spare keys in a drawer with no labels. They fit the locks, but nobody will ever pick them up.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">The converted NimbusRoman-Regular.otf from the earlier lessons:</p><p><code>tables: CFF  OS/2 cmap head hhea hmtx maxp name post</code> (no GSUB)<br><code>ligature glyphs present: fi fl ff ffi</code><br><code>hb-shape … "office" → [o | f | f | i | c | e]</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is a real conversion gap. The Type 1 font carried the drawings; the conversion made no rules to use them. Lesson 06 said the features file is yours to supply, and here is what happens without one.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw four keys labelled fi, fl, ff, ffi.</li><li>Draw a drawer around them with a question mark on the front.</li><li>Write “no GSUB = no ligatures”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a16s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Writing feature code</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Feature file (.fea)</b><span>Plain text in the Adobe feature syntax. Compilers turn it into GSUB and GPOS.</span></li><li><b>languagesystem</b><span>Which script and language the features apply to.</span></li><li><b>sub … by …</b><span>A substitution rule: <code>sub f i by fi;</code></span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Writing the labels for the drawer: “when you see f then i, hand over the fi key”.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">liga.fea:</p><p><code>languagesystem DFLT dflt;</code><br><code>languagesystem latn dflt;</code><br><code>feature liga {</code><br><code>&nbsp;&nbsp;sub f f i by ffi;</code><br><code>&nbsp;&nbsp;sub f f by ff;</code><br><code>&nbsp;&nbsp;sub f i by fi;</code><br><code>&nbsp;&nbsp;sub f l by fl;</code><br><code>} liga;</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The same syntax works in MakeOTF (Lesson 06), FontTools and Fontmake (Lesson 21), so one file can follow a font through every tool.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Copy the four sub lines onto paper.</li><li>Beside each, write how many characters go in and how many glyphs come out.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://adobe-type-tools.github.io/afdko/OpenTypeFeatureFileSpecification.html" target="_blank" rel="noopener">Adobe: OpenType feature file specification ↗</a></p></div></div>
+  </section>
+
+  <section id="a16s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Compiling into the font</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>feaLib</b><span>FontTools’ feature compiler: <code>python -m fontTools.feaLib liga.fea in.otf -o out.otf</code>.</span></li><li><b>Longest first</b><span>Inside one ligature lookup, the compiler tries longer ligatures before shorter ones.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Printing the labels and sticking them on: the drawer is the same, now it can be used.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>NimbusRoman-Regular.otf&nbsp; 107,092 bytes</code><br><code>NimbusRoman-Liga.otf&nbsp;&nbsp;&nbsp;&nbsp; 107,212 bytes</code> (+120 bytes of GSUB)</p><p class="small muted">A test with <code>sub f i by fi;</code> written before <code>sub f f i by ffi;</code> still gave ffi for “office”: the compiler sorted them.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Adding features never touches outlines or widths, so a compile like this can’t move line breaks through width changes. Ligatures can, though: fewer glyphs can mean a slightly different line length.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Lookup blocks, classes (@names), contextual rules and the order features run in.</p></div></div>
+  </section>
+
+  <section id="a16s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Testing features</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Test string</b><span>Text chosen to trigger every rule, such as “fifty office fluffy”.</span></li><li><b>Before/after</b><span>Shaping the same string with the old and new font, or with the feature on and off.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Trying every key in every lock after you label them.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>hb-shape NimbusRoman-Liga.otf "fifty office"</code><br><code>[fi | f | t | y | space | o | ffi | c | e]</code> → 12 characters, 9 glyphs<br><code>--features=-liga</code> → back to 6 glyphs for “office”</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A feature that compiles can still be wrong. Only a shaping test proves the right glyphs appear, and the same test goes into Lesson 13’s inspection script.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write “fifty office” as 12 boxes.</li><li>Shade the boxes that merge into ligatures.</li><li>Count the glyphs left: 9.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a16s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="16" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A font can contain ligature glyphs and still never show them without GSUB rules.</li><li>Feature files describe rules in plain text: sub … by ….</li><li>feaLib compiles a .fea file into the font; longer ligatures are tried first.</li><li>Prove every rule with hb-shape, on and off.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="16" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

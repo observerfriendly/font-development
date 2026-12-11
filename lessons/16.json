@@ -1,0 +1,43 @@
+{
+  "n": 16, "readMin": 5, "rowIcon": "pen", "pill": ["must", 2],
+  "lede": "By the end you will be able to write a feature file, compile it into a font, and prove with HarfBuzz that the new rules work.",
+  "sections": [
+    {"title": "A font with ligatures it can’t use", "icon": "pen", "pill": ["must", 1], "blocks": [
+      ["words", [["Ligature glyph", "A drawing of several letters as one, such as fi."], ["Unreachable glyph", "A glyph with no codepoint and no rule pointing to it (Lesson 08)."]]],
+      ["think", "Spare keys in a drawer with no labels. They fit the locks, but nobody will ever pick them up."],
+      ["real", "<p class=\"small muted\">The converted NimbusRoman-Regular.otf from the earlier lessons:</p><p><code>tables: CFF  OS/2 cmap head hhea hmtx maxp name post</code> (no GSUB)<br><code>ligature glyphs present: fi fl ff ffi</code><br><code>hb-shape … \"office\" → [o | f | f | i | c | e]</code></p>"],
+      ["why", "This is a real conversion gap. The Type 1 font carried the drawings; the conversion made no rules to use them. Lesson 06 said the features file is yours to supply, and here is what happens without one."],
+      ["draw", ["Draw four keys labelled fi, fl, ff, ffi.", "Draw a drawer around them with a question mark on the front.", "Write “no GSUB = no ligatures”."]]
+    ]},
+    {"title": "Writing feature code", "icon": "book", "pill": ["must", 2], "blocks": [
+      ["words", [["Feature file (.fea)", "Plain text in the Adobe feature syntax. Compilers turn it into GSUB and GPOS."], ["languagesystem", "Which script and language the features apply to."], ["sub … by …", "A substitution rule: <code>sub f i by fi;</code>"]]],
+      ["think", "Writing the labels for the drawer: “when you see f then i, hand over the fi key”."],
+      ["real", "<p class=\"small muted\">liga.fea:</p><p><code>languagesystem DFLT dflt;</code><br><code>languagesystem latn dflt;</code><br><code>feature liga {</code><br><code>&nbsp;&nbsp;sub f f i by ffi;</code><br><code>&nbsp;&nbsp;sub f f by ff;</code><br><code>&nbsp;&nbsp;sub f i by fi;</code><br><code>&nbsp;&nbsp;sub f l by fl;</code><br><code>} liga;</code></p>"],
+      ["why", "The same syntax works in MakeOTF (Lesson 06), FontTools and Fontmake (Lesson 21), so one file can follow a font through every tool."],
+      ["draw", ["Copy the four sub lines onto paper.", "Beside each, write how many characters go in and how many glyphs come out."]],
+      ["source", [["Adobe: OpenType feature file specification", "https://adobe-type-tools.github.io/afdko/OpenTypeFeatureFileSpecification.html"]]]
+    ]},
+    {"title": "Compiling into the font", "icon": "stamp", "pill": ["must", 2], "blocks": [
+      ["words", [["feaLib", "FontTools’ feature compiler: <code>python -m fontTools.feaLib liga.fea in.otf -o out.otf</code>."], ["Longest first", "Inside one ligature lookup, the compiler tries longer ligatures before shorter ones."]]],
+      ["think", "Printing the labels and sticking them on: the drawer is the same, now it can be used."],
+      ["real", "<p><code>NimbusRoman-Regular.otf&nbsp; 107,092 bytes</code><br><code>NimbusRoman-Liga.otf&nbsp;&nbsp;&nbsp;&nbsp; 107,212 bytes</code> (+120 bytes of GSUB)</p><p class=\"small muted\">A test with <code>sub f i by fi;</code> written before <code>sub f f i by ffi;</code> still gave ffi for “office”: the compiler sorted them.</p>"],
+      ["why", "Adding features never touches outlines or widths, so a compile like this can’t move line breaks through width changes. Ligatures can, though: fewer glyphs can mean a slightly different line length."],
+      ["skip", "Lookup blocks, classes (@names), contextual rules and the order features run in."]
+    ]},
+    {"title": "Testing features", "icon": "check", "pill": ["must", 2], "blocks": [
+      ["words", [["Test string", "Text chosen to trigger every rule, such as “fifty office fluffy”."], ["Before/after", "Shaping the same string with the old and new font, or with the feature on and off."]]],
+      ["think", "Trying every key in every lock after you label them."],
+      ["real", "<p><code>hb-shape NimbusRoman-Liga.otf \"fifty office\"</code><br><code>[fi | f | t | y | space | o | ffi | c | e]</code> → 12 characters, 9 glyphs<br><code>--features=-liga</code> → back to 6 glyphs for “office”</p>"],
+      ["why", "A feature that compiles can still be wrong. Only a shaping test proves the right glyphs appear, and the same test goes into Lesson 13’s inspection script."],
+      ["draw", ["Write “fifty office” as 12 boxes.", "Shade the boxes that merge into ligatures.", "Count the glyphs left: 9."]]
+    ]}
+  ],
+  "recap": ["A font can contain ligature glyphs and still never show them without GSUB rules.", "Feature files describe rules in plain text: sub … by ….", "feaLib compiles a .fea file into the font; longer ligatures are tried first.", "Prove every rule with hb-shape, on and off."],
+  "quiz": [
+    {"q": "How many ligature glyphs did NimbusRoman-Regular.otf already contain (fi, fl, ff, ffi)?", "a": 4, "why": "fi, fl, ff and ffi."},
+    {"q": "The font grew from 107,092 to 107,212 bytes. How many bytes did GSUB add?", "a": 120, "why": "107212 − 107092 = 120."},
+    {"q": "“fifty office” is 12 characters including the space. It shapes to 9 glyphs. How many fewer?", "a": 3, "why": "12 − 9 = 3: fi saves 1, ffi saves 2."},
+    {"q": "How many characters go into the rule sub f f i by ffi?", "a": 3, "why": "f, f and i."},
+    {"q": "With liga turned off, how many glyphs does “office” shape to?", "a": 6, "why": "One per character."}
+  ]
+}
