@@ -1,0 +1,287 @@
+{
+ "n": 33,
+ "readMin": 4,
+ "rowIcon": "book",
+ "pill": [
+  "must",
+  1
+ ],
+ "lede": "XPP (XML Professional Publisher) turns tagged text into finished pages in large automated batches. This lesson covers where it came from and how it works, so the tool and its vocabulary are familiar before you use it.",
+ "sections": [
+  {
+   "title": "What XPP is",
+   "icon": "book",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Composition",
+       "Turning text plus style rules into positioned lines and pages: the job a typesetter used to do by hand."
+      ],
+      [
+       "Composition engine",
+       "Software that applies styles such as fonts and page settings to a document and outputs pages."
+      ],
+      [
+       "Batch composition",
+       "Composing many pages or documents automatically, without anyone laying out each page."
+      ],
+      [
+       "XPP",
+       "XML Professional Publisher: an automated system that composes XML, SGML or tagged text into PostScript and PDF."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A print shop’s typesetter that never sleeps: you hand it marked-up text and a rule book, and it returns finished pages."
+    ],
+    [
+     "why",
+     "Government, legal and technical publishers produce huge, highly structured documents on deadline. Batch composition from XML is how they keep up."
+    ],
+    [
+     "source",
+     [
+      [
+       "Wikipedia: XML Professional Publisher",
+       "https://en.wikipedia.org/wiki/XML_Professional_Publisher"
+      ],
+      [
+       "RWS: XPP product page",
+       "https://www.rws.com/xpp"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "A short history",
+   "icon": "flag",
+   "pill": [
+    "good",
+    1
+   ],
+   "blocks": [
+    [
+     "html",
+     [
+      "Timeline",
+      "<ul class=\"plain\"><li><b>Early 1980s:</b> Xyvision builds a proprietary publishing system, hardware and software together. It is one of the first to combine high-speed batch composition with an interactive page display.</li><li><b>Later:</b> computers get faster, and Xyvision stops making hardware and sells software only.</li><li><b>1990s:</b> Early users include aerospace and defence, plus a product for SEC EDGAR financial filings.</li><li><b>1995:</b> Xyvision becomes the privately owned XyEnterprise.</li><li><b>Later:</b> SDL buys XyEnterprise.</li><li><b>4 November 2020:</b> RWS completes its takeover of SDL. XPP is now an RWS product.</li></ul>"
+     ]
+    ],
+    [
+     "place",
+     {
+      "id": "l33-timeline",
+      "prompt": "Put XPP’s history in order.",
+      "zones": [
+       "Early 1980s",
+       "1995",
+       "2000s",
+       "2020"
+      ],
+      "items": [
+       [
+        "Xyvision: hardware and software",
+        0
+       ],
+       [
+        "Becomes XyEnterprise",
+        1
+       ],
+       [
+        "SDL buys XyEnterprise",
+        2
+       ],
+       [
+        "RWS completes the SDL takeover",
+        3
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "RWS: the evolution of XPP",
+       "https://www.rws.com/blog/rws-xpp-evolution-publishing-excellence"
+      ],
+      [
+       "Wikipedia: SDL plc",
+       "https://en.wikipedia.org/wiki/SDL_plc"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "How it composes",
+   "icon": "grid",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Style library",
+       "Reusable formatting rules: fonts, sizes, spacing, page layout. The same XML element always gets the same treatment."
+      ],
+      [
+       "Page as a file",
+       "XPP stores each page as its own file, so one page can be recomposed without redoing the book."
+      ],
+      [
+       "Line as a unit",
+       "A single line can be recomposed on its own."
+      ],
+      [
+       "Native XML",
+       "The XML stays intact, so it can be exported again after the pages are made."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A printed book where every page is a loose card in a ring binder. Fix one card and the others stay put."
+    ],
+    [
+     "why",
+     "Legal and loose-leaf publishing (codes, regulations, directories) changes a few pages at a time. Recomposing only what changed is faster and stops page references from drifting."
+    ],
+    [
+     "place",
+     {
+      "id": "l33-flow",
+      "prompt": "Where does each thing belong: in the XML, in the style library, or in the pages?",
+      "zones": [
+       "XML in",
+       "Style library",
+       "Pages out"
+      ],
+      "items": [
+       [
+        "Tagged text from authors",
+        0
+       ],
+       [
+        "A &lt;title&gt; element",
+        0
+       ],
+       [
+        "Font and size rules",
+        1
+       ],
+       [
+        "Page layout rules",
+        1
+       ],
+       [
+        "One file per page",
+        2
+       ],
+       [
+        "PostScript or PDF",
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Wikipedia: XML Professional Publisher",
+       "https://en.wikipedia.org/wiki/XML_Professional_Publisher"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Practising without a licence",
+   "icon": "pen",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "XSL-FO",
+       "A W3C standard for describing pages from XML. Apache FOP is a free engine for it."
+      ],
+      [
+       "CSS Paged Media",
+       "CSS rules for printed pages: page size, running heads and page numbers."
+      ],
+      [
+       "XPath",
+       "The query language from Lesson 07, used to pick elements out of XML."
+      ]
+     ]
+    ],
+    [
+     "why",
+     "XPP is licensed software and its manuals come from RWS, so this course can’t give you hands-on XPP. The ideas carry over, though: XML in, style rules applied, pages out, then check the fonts in the PDF. A free engine lets you practise those steps."
+    ],
+    [
+     "skip",
+     "Learning XPP’s own commands, menus and style syntax. Do that with the real system and RWS’s documentation."
+    ],
+    [
+     "source",
+     [
+      [
+       "Apache FOP",
+       "https://xmlgraphics.apache.org/fop/"
+      ],
+      [
+       "W3C: CSS Paged Media",
+       "https://www.w3.org/TR/css-page-3/"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "XPP composes XML into PostScript and PDF in automated batches.",
+  "It began at Xyvision in the 1980s and passed through XyEnterprise and SDL to RWS (2020).",
+  "Each page is its own file, so changed pages can be recomposed alone.",
+  "Without a licence, practise the same ideas with XSL-FO or CSS Paged Media."
+ ],
+ "quiz": [
+  {
+   "q": "In which year did Xyvision become XyEnterprise?",
+   "a": 1995,
+   "why": "Xyvision became the privately owned XyEnterprise in 1995."
+  },
+  {
+   "q": "In which year did RWS complete its takeover of SDL?",
+   "a": 2020,
+   "why": "Completed on 4 November 2020."
+  },
+  {
+   "q": "A 400-page code book changes one paragraph on one page. With one file per page, what is the fewest pages that might need recomposing?",
+   "a": 1,
+   "why": "Only the changed page, unless the text grows and pushes onto the next one."
+  },
+  {
+   "q": "How many companies have owned XPP: Xyvision/XyEnterprise, SDL and RWS?",
+   "a": 3,
+   "why": "Xyvision (renamed XyEnterprise), then SDL, then RWS."
+  }
+ ]
+}

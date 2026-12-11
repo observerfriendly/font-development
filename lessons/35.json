@@ -1,0 +1,232 @@
+{
+ "n": 35,
+ "readMin": 5,
+ "rowIcon": "flag",
+ "pill": [
+  "must",
+  3
+ ],
+ "lede": "Lesson 30 proved a converted font matches the original. This capstone goes further, from font to published page: can the font set real federal text, and does the PDF hold up for print, search and screen readers?",
+ "sections": [
+  {
+   "title": "The brief",
+   "icon": "flag",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Sample text",
+       "Real names the font must set: Hawaiʻi · Lānaʻi · Kahoʻolawe · Nguyễn · Łódź · Ștefan · Dvořák · İzmir."
+      ],
+      [
+       "Fallback",
+       "When a font lacks a character, the software quietly uses another font for it."
+      ],
+      [
+       "Round trip",
+       "Copy the text back out of the PDF and check it matches what went in."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A dress rehearsal: the font has passed its exams (Lesson 30). Now see how it does on stage."
+    ],
+    [
+     "why",
+     "A font can pass every width check and still fail on its first page of real names."
+    ]
+   ]
+  },
+  {
+   "title": "Coverage against the sample",
+   "icon": "list",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "real",
+     "<p class=\"small muted\">Run the Lesson 32 script with the sample line:</p><p><code>NimbusRoman: missing ʻ U+02BB, ễ U+1EC5</code><br><code>Times Roman: missing none</code><br><code>Helvetica: missing none</code></p>"
+    ],
+    [
+     "why",
+     "Two missing characters is two names that won’t print correctly. Finding them before printing costs a minute. Finding them in a printed Federal Register is a correction notice."
+    ]
+   ]
+  },
+  {
+   "title": "What a missing glyph does to the PDF",
+   "icon": "hand",
+   "pill": [
+    "must",
+    3
+   ],
+   "blocks": [
+    [
+     "real",
+     "<p class=\"small muted\">The sample set in Nimbus Roman OTF and printed to PDF by Chromium, then checked with <code>pdffonts names.pdf</code>:</p><p><code>name                         type          emb sub uni</code><br><code>AAAAAA+NimbusRoman-Regular   Type 3        yes yes yes</code><br><code>BAAAAA+Times-Roman           CID TrueType  yes yes yes</code></p><p class=\"small muted\">Then <code>pdftotext names.pdf -</code>:</p><p><code>ʻ</code><br><code>ʻ</code><br><code>ʻ</code><br><code>ễ</code><br><code>Hawai i · Lāna i · Kaho olawe · Nguy n · Łódź · Ștefan …</code></p>"
+    ],
+    [
+     "words",
+     [
+      [
+       "Silent fallback",
+       "Times-Roman appears in the PDF even though only Nimbus was asked for. It supplied the ʻ and ễ."
+      ],
+      [
+       "Broken reading order",
+       "The fallback letters come out separately at the top, so “Hawaiʻi” reads as “Hawai i”. Search and screen readers get it wrong too."
+      ],
+      [
+       "Type 3",
+       "Chromium turned the OpenType font into a Type 3 font. Type 3 is a simple, older PDF font form, which some print and archive checks reject."
+      ]
+     ]
+    ],
+    [
+     "why",
+     "This is a Section 508 problem, not just a looks problem. The page looks almost right, but the text underneath is wrong."
+    ],
+    [
+     "source",
+     [
+      [
+       "Poppler pdffonts manual",
+       "https://manpages.debian.org/testing/poppler-utils/pdffonts.1.en.html"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Fix it and prove it",
+   "icon": "check",
+   "pill": [
+    "must",
+    3
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Option 1: add glyphs",
+       "Draw the ʻokina (often a turned comma, like ‘) and map it to U+02BB in cmap (Lesson 09). Build ễ from e, a circumflex and a tilde with mark anchors (Lesson 15)."
+      ],
+      [
+       "Option 2: change font",
+       "Use a font that covers the set, such as Noto or Times in this test, and repeat Lesson 30’s width checks against it."
+      ],
+      [
+       "Waiver",
+       "A written exception: what is missing, why it is acceptable, and who agreed."
+      ]
+     ]
+    ],
+    [
+     "html",
+     [
+      "Evidence pack checklist",
+      "<ul class=\"plain\"><li>Coverage report: 0 sample characters missing.</li><li><code>pdffonts</code>: only the fonts you chose, all <b>emb yes</b>, <b>uni yes</b>, none Type 3.</li><li><code>pdftotext</code>: output matches the source text exactly.</li><li>Widths: Lesson 30’s comparison, 0 differences or each one waived.</li><li>Validation: Font Bakery results with each FAIL fixed or waived.</li></ul>"
+     ]
+    ],
+    [
+     "why",
+     "Your evidence pack is the deliverable: someone else can rerun every check and get the same numbers."
+    ],
+    [
+     "place",
+     {
+      "id": "l35-tools",
+      "prompt": "Which check answers each question?",
+      "zones": [
+       "Coverage script",
+       "pdffonts",
+       "pdftotext",
+       "Width comparison (Lesson 30)"
+      ],
+      "items": [
+       [
+        "Is ʻ (U+02BB) in the font?",
+        0
+       ],
+       [
+        "Did a fallback font sneak in?",
+        1
+       ],
+       [
+        "Is every font embedded?",
+        1
+       ],
+       [
+        "Is any font Type 3?",
+        1
+       ],
+       [
+        "Does Hawaiʻi copy back as Hawaiʻi?",
+        2
+       ],
+       [
+        "Will line breaks move?",
+        3
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Section508.gov: PDFs",
+       "https://www.section508.gov/create/pdfs/"
+      ],
+      [
+       "Font Bakery",
+       "https://fontbakery.readthedocs.io/"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "Check coverage against real sample text, not just the alphabet.",
+  "A missing glyph brings in a fallback font and breaks copy, search and screen readers.",
+  "pdffonts shows every font in a PDF; pdftotext shows the text underneath.",
+  "Fix by adding glyphs or changing fonts, then rerun every check for the evidence pack."
+ ],
+ "quiz": [
+  {
+   "q": "How many different fonts did pdffonts find in names.pdf?",
+   "a": 2,
+   "why": "NimbusRoman-Regular and the Times-Roman fallback."
+  },
+  {
+   "q": "How many sample characters was Nimbus Roman missing?",
+   "a": 2,
+   "why": "ʻ (U+02BB) and ễ (U+1EC5)."
+  },
+  {
+   "q": "How many glyphs does NimbusRoman-Regular.otf have?",
+   "a": 855,
+   "why": "855 glyphs, the same count as the widths in Lesson 30."
+  },
+  {
+   "q": "In a finished, accessible PDF, how many fonts should show emb = no?",
+   "a": 0,
+   "why": "Every font must be embedded."
+  },
+  {
+   "q": "How many times does the ʻokina appear in “Hawaiʻi · Lānaʻi · Kahoʻolawe”?",
+   "a": 3,
+   "why": "Once in each name."
+  }
+ ]
+}

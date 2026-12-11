@@ -1,0 +1,257 @@
+{
+ "n": 34,
+ "readMin": 4,
+ "rowIcon": "flag",
+ "pill": [
+  "must",
+  2
+ ],
+ "lede": "GPO is moving its publications from MicroComp, a composition system more than 30 years old, to XPub. This lesson covers what that move involves, where fonts fit in, and how this course matches the work.",
+ "sections": [
+  {
+   "title": "From MicroComp to XPub",
+   "icon": "book",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "GPO",
+       "The U.S. Government Publishing Office: it produces the Congressional Record, Federal Register, bills, public laws and the U.S. Code."
+      ],
+      [
+       "MicroComp",
+       "GPO’s older batch composition system: 30 programs of more than 212,000 lines of code and about 700 related tools (2012 figures)."
+      ],
+      [
+       "XPub",
+       "GPO’s new XML-based publishing system, which replaces MicroComp."
+      ]
+     ]
+    ],
+    [
+     "html",
+     [
+      "Timeline",
+      "<ul class=\"plain\"><li><b>2006:</b> Planning for a replacement begins.</li><li><b>2010:</b> GPO issues a request for information.</li><li><b>Fall 2012:</b> Proof of concept with congressional bills, which are already written in XML. The article names XPP from SDL as the new engine.</li><li><b>2019:</b> The 2018 main edition of the U.S. Code (about 60,000 pages in 54 volumes) is the first large-scale job on XPub.</li><li><b>Plan:</b> Move all routine publications to XPub, including the Congressional Record, Federal Register, Public Laws, Congressional Bills, Statutes at Large, and House and Senate Calendars.</li><li><b>2025:</b> The Congressional Record is moving to XPub.</li></ul>"
+     ]
+    ],
+    [
+     "why",
+     "Be careful with one claim. The sources don’t say outright that XPub is built on XPP. The 2012 article names XPP as MicroComp’s replacement, and GPO later names XPub as the replacement, so the link is very likely. Confirm it in an interview."
+    ],
+    [
+     "place",
+     {
+      "id": "l34-systems",
+      "prompt": "MicroComp or XPub?",
+      "zones": [
+       "MicroComp",
+       "XPub"
+      ],
+      "items": [
+       [
+        "More than 30 years old",
+        0
+       ],
+       [
+        "30 batch programs, 212,000+ lines",
+        0
+       ],
+       [
+        "Being replaced",
+        0
+       ],
+       [
+        "XML-based",
+        1
+       ],
+       [
+        "508-compliant PDFs",
+        1
+       ],
+       [
+        "Print, eBook and web from one source",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Route Fifty (GCN), 2012: GPO adopts XPP",
+       "https://www.route-fifty.com/emerging-tech/2012/09/new-software-gets-gpo-over-the-xml-hurdle/280965/"
+      ],
+      [
+       "GPO: U.S. Code produced with XPub",
+       "https://www.gpo.gov/who-we-are/news-media/news-and-press-releases/gpo-produces-US-code-with-new-digital-publishing-technology"
+      ],
+      [
+       "FedTech, 2025: legislative publishing",
+       "https://fedtechmagazine.com/article/2025/01/legislative-agencies-adopt-paperless-strategies-publish-and-archive-records"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "What XPub produces",
+   "icon": "list",
+   "pill": [
+    "good",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "One source, many outputs",
+       "From one XML source, XPub makes print PDFs, eBooks and web content at the same time."
+      ],
+      [
+       "Section 508",
+       "The federal accessibility law. XPub is meant to produce 508-compliant PDFs, which screen readers can read correctly."
+      ],
+      [
+       "Templates",
+       "Reusable page designs, like XPP’s style library."
+      ]
+     ]
+    ],
+    [
+     "why",
+     "A 508-compliant PDF needs fonts whose characters copy and read back correctly. Lesson 35 shows a PDF where they don’t, and how to catch it."
+    ],
+    [
+     "source",
+     [
+      [
+       "GPO: U.S. Code produced with XPub",
+       "https://www.gpo.gov/who-we-are/news-media/news-and-press-releases/gpo-produces-US-code-with-new-digital-publishing-technology"
+      ],
+      [
+       "Section508.gov: PDFs",
+       "https://www.section508.gov/create/pdfs/"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Fonts in XPP: leaving Type 1",
+   "icon": "pen",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "XPP 9.6.2",
+       "A service pack planned for December 2022 that starts shipping Noto OpenType fonts."
+      ],
+      [
+       "XPP 9.7.0",
+       "Planned for 2023. XPP stops shipping Type 1 fonts and their settings files. Existing Type 1 fonts can still be used but are no longer supported."
+      ],
+      [
+       "Noto",
+       "Google’s open-source font family that aims to cover every Unicode script."
+      ]
+     ]
+    ],
+    [
+     "why",
+     "This is the Type 1 retirement from Lessons 06 and 30, inside the actual publishing system. Each font that moves to OpenType must keep its widths, or line and page breaks move. That matters most in documents cited by page, such as the Congressional Record and U.S. Code."
+    ],
+    [
+     "skip",
+     "The exact current XPP version and font list. These come from a 2022 RWS forum plan, so check the latest RWS release notes."
+    ],
+    [
+     "source",
+     [
+      [
+       "RWS XPP forum: plan for the Adobe Type 1 notice",
+       "https://community.rws.com/product-groups/contenta_publishing_suite/f/xpp_forum/44241/xpp-plan-in-response-to-adobe-type-1-font-notice"
+      ],
+      [
+       "Type Network: the end of Type 1",
+       "https://typenetwork.com/articles/the-end-of-type-1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Where your course fits the job",
+   "icon": "check",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "html",
+     [
+      "Skills to tasks",
+      "<table class=\"dt\"><tr><th>Task</th><th>Lessons</th></tr><tr><td>Inventory the fonts a publication uses</td><td>04–07, 12</td></tr><tr><td>Convert Type 1 to OpenType and prove the widths kept</td><td>06, 21, 22, 30, the Workbench</td></tr><tr><td>Check character coverage for names and places</td><td>08, 09, 31, 32</td></tr><tr><td>Check kerning and accents survived</td><td>14–16</td></tr><tr><td>Check fonts inside the finished PDF</td><td>35</td></tr><tr><td>Automate the checks across many fonts</td><td>11, 13, 29</td></tr></table>"
+     ]
+    ],
+    [
+     "html",
+     [
+      "Questions to ask in an interview",
+      "<ul class=\"plain\"><li>Which XPP version runs XPub today, and which fonts are still Type 1?</li><li>Are line and page breaks legally referenced in any publication?</li><li>Who owns the font specs and style library?</li><li>How are 508 checks done on the output PDFs?</li><li>Which character sets must the fonts cover, for example tribal and territorial names?</li></ul>"
+     ]
+    ],
+    [
+     "why",
+     "Good questions show you understand the work, and the answers tell you what to study next."
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "GPO is replacing MicroComp (30 programs, over 212,000 lines) with XPub.",
+  "The U.S. Code (about 60,000 pages in 54 volumes) was XPub’s first large job.",
+  "XPP planned to drop Type 1 fonts for OpenType (Noto) in 9.6.2 and 9.7.0.",
+  "Your course covers the inventory, conversion, coverage and PDF checks this work needs."
+ ],
+ "quiz": [
+  {
+   "q": "MicroComp was made of how many programs?",
+   "a": 30,
+   "why": "30 programs and about 700 related tools."
+  },
+  {
+   "q": "MicroComp had more than how many thousand lines of code?",
+   "a": 212,
+   "why": "More than 212,000 lines."
+  },
+  {
+   "q": "The 2018 main edition of the U.S. Code had about how many volumes?",
+   "a": 54,
+   "why": "About 60,000 pages in 54 volumes."
+  },
+  {
+   "q": "A main edition of the U.S. Code comes out every how many years?",
+   "a": 6,
+   "why": "Every six years."
+  },
+  {
+   "q": "Which XPP version was planned to stop shipping Type 1 fonts?",
+   "a": 9.7,
+   "why": "XPP 9.7.0, planned for 2023."
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "n": 31,
+ "readMin": 4,
+ "rowIcon": "book",
+ "pill": [
+  "must",
+  2
+ ],
+ "lede": "Latin is not one block of Unicode but several. Names in federal text, from Łódź to Lānaʻi, need characters well beyond A to Z. Here you learn where Latin Extended-A and B sit and what lives in them.",
+ "sections": [
+  {
+   "title": "Where Latin lives",
+   "icon": "grid",
+   "pill": [
+    "must",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Block",
+       "A named, fixed range of Unicode code points, such as Latin Extended-A."
+      ],
+      [
+       "Assigned",
+       "A code point that has a character. Some blocks still have empty slots for future additions."
+      ],
+      [
+       "Basic Latin",
+       "U+0000–007F: the ASCII letters, digits and punctuation."
+      ],
+      [
+       "Latin-1 Supplement",
+       "U+0080–00FF: Western European letters such as é, ñ, ü and ß."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A street of houses. Each block is a house with a fixed number of rooms. Some rooms are still empty, waiting for new characters."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Assigned characters per block, counted with Python’s Unicode 15.0 data, against three real fonts:</p><table class=\"dt\"><tr><th>Block</th><th>Range</th><th>Assigned</th><th>Nimbus Roman (OTF)</th><th>Times (macOS)</th><th>Helvetica (macOS)</th></tr><tr><td>Latin-1 Supplement</td><td>U+00A0–00FF</td><td>96</td><td>96</td><td>96</td><td>96</td></tr><tr><td>Latin Extended-A</td><td>U+0100–017F</td><td>128</td><td>128</td><td>128</td><td>128</td></tr><tr><td>Latin Extended-B</td><td>U+0180–024F</td><td>208</td><td>11</td><td>109</td><td>169</td></tr><tr><td>Latin Extended Additional</td><td>U+1E00–1EFF</td><td>256</td><td>8</td><td>245</td><td>246</td></tr><tr><td>Latin Extended-C</td><td>U+2C60–2C7F</td><td>32</td><td>0</td><td>0</td><td>15</td></tr><tr><td>Latin Extended-D</td><td>U+A720–A7FF</td><td>193</td><td>0</td><td>0</td><td>2</td></tr><tr><td>Latin Extended-E</td><td>U+AB30–AB6F</td><td>60</td><td>0</td><td>0</td><td>0</td></tr></table>"
+    ],
+    [
+     "why",
+     "A font that “has Latin” may only have Basic Latin and Latin-1. The table shows the same three fonts agree on the first two blocks and then fall apart."
+    ],
+    [
+     "place",
+     {
+      "id": "l31-blocks",
+      "prompt": "Drag each character into the Unicode block it lives in.",
+      "zones": [
+       "Latin-1 Supplement",
+       "Latin Extended-A",
+       "Latin Extended-B",
+       "Latin Extended Additional",
+       "Somewhere else"
+      ],
+      "items": [
+       [
+        "é",
+        0
+       ],
+       [
+        "ñ",
+        0
+       ],
+       [
+        "Ł",
+        1
+       ],
+       [
+        "ā",
+        1
+       ],
+       [
+        "İ",
+        1
+       ],
+       [
+        "Ș",
+        2
+       ],
+       [
+        "ǅ",
+        2
+       ],
+       [
+        "ƒ",
+        2
+       ],
+       [
+        "ễ",
+        3
+       ],
+       [
+        "ẃ",
+        3
+       ],
+       [
+        "ʻ (okina)",
+        4
+       ],
+       [
+        "ə (schwa)",
+        4
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode: Latin-1 Supplement chart",
+       "https://www.unicode.org/charts/PDF/U0080.pdf"
+      ],
+      [
+       "Unicode: block list (Blocks.txt)",
+       "https://www.unicode.org/Public/UCD/latest/ucd/Blocks.txt"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Latin Extended-A",
+   "icon": "book",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Range",
+       "U+0100–017F: 128 code points, all assigned."
+      ],
+      [
+       "Who uses it",
+       "Central and Eastern European, Baltic, Turkish, Maltese and Welsh, plus Hawaiian vowels with a macron (ā ē ī ō ū)."
+      ],
+      [
+       "Ł ł",
+       "Polish L with stroke (U+0141, U+0142)."
+      ],
+      [
+       "ř",
+       "Czech r with caron (U+0159), as in Dvořák."
+      ],
+      [
+       "İ ı",
+       "Turkish dotted capital I (U+0130) and dotless small i (U+0131). Turkish has two different i letters."
+      ],
+      [
+       "ŋ",
+       "Eng (U+014B), used in Sami and many African languages."
+      ]
+     ]
+    ],
+    [
+     "why",
+     "Federal text is full of names: people, places, ships, treaties. A missing ł or ā turns a name into a different name or a box."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">All three fonts in the table cover Extended-A completely: 128 of 128.</p>"
+    ],
+    [
+     "place",
+     {
+      "id": "l31-turkish",
+      "prompt": "Turkish has two i letters. Pair each capital with its small letter.",
+      "zones": [
+       "Dotted pair",
+       "Dotless pair"
+      ],
+      "items": [
+       [
+        "İ U+0130",
+        0
+       ],
+       [
+        "i U+0069",
+        0
+       ],
+       [
+        "I U+0049",
+        1
+       ],
+       [
+        "ı U+0131",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode: Latin Extended-A chart",
+       "https://www.unicode.org/charts/PDF/U0100.pdf"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Latin Extended-B",
+   "icon": "list",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Range",
+       "U+0180–024F: 208 code points, all assigned."
+      ],
+      [
+       "Who uses it",
+       "African languages, Pinyin with tone marks (ǎ ǐ ǒ ǔ), Romanian, Croatian digraphs and Azerbaijani (Ə)."
+      ],
+      [
+       "Ș ș Ț ț",
+       "Romanian S and T with comma below (U+0218–021B)."
+      ],
+      [
+       "Ǆ ǅ ǆ",
+       "One character for the DŽ digraph, in capital, title case and small forms."
+      ],
+      [
+       "ƒ",
+       "Florin sign (U+0192). It sits here even though it is a symbol."
+      ]
+     ]
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Of 208 Extended-B characters, Nimbus Roman has only these 11:</p><p><code>ƒ Ǻ ǻ Ǽ ǽ Ǿ ǿ Ș ș Ț ț</code></p><p class=\"small muted\">Times has 109 and Helvetica 169.</p>"
+    ],
+    [
+     "why",
+     "Extended-B is where coverage splits fonts apart. Check it before promising a font can set any name."
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode: Latin Extended-B chart",
+       "https://www.unicode.org/charts/PDF/U0180.pdf"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Traps: lookalikes and title case",
+   "icon": "hand",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Cedilla vs comma below",
+       "Ş (U+015E, Extended-A) has a cedilla and is Turkish. Ș (U+0218, Extended-B) has a comma below and is Romanian. They look alike but are different characters."
+      ],
+      [
+       "Title case",
+       "ǅ is the form for the start of a capitalised word, as in ǅamija. Most letters have only two cases; these digraphs have three."
+      ],
+      [
+       "Lookalike search",
+       "Search for “Ștefan” typed with a comma below won’t find “Ştefan” typed with a cedilla."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "Two keys cut to look the same: only one opens the door."
+    ],
+    [
+     "why",
+     "Old fonts often drew both S letters with a cedilla. Text then looks right but is wrong, and search and screen readers still see the wrong character."
+    ],
+    [
+     "place",
+     {
+      "id": "l31-cedilla",
+      "prompt": "Cedilla or comma below? Sort by the mark, then check the code points.",
+      "zones": [
+       "Cedilla (Turkish), Extended-A",
+       "Comma below (Romanian), Extended-B"
+      ],
+      "items": [
+       [
+        "Ş U+015E",
+        0
+       ],
+       [
+        "ş U+015F",
+        0
+       ],
+       [
+        "Ţ U+0162",
+        0
+       ],
+       [
+        "Ș U+0218",
+        1
+       ],
+       [
+        "ș U+0219",
+        1
+       ],
+       [
+        "Ț U+021A",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode FAQ: Romanian comma below",
+       "https://www.unicode.org/faq/char_combmark.html"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "Latin sits in several blocks: Latin-1, Extended-A, Extended-B, Extended Additional, C, D and E.",
+  "Extended-A (128) covers most European names and Hawaiian macrons.",
+  "Extended-B (208) is where fonts differ most; Nimbus has 11 of them.",
+  "Lookalikes such as Ş and Ș are different characters: check code points, not shapes."
+ ],
+ "quiz": [
+  {
+   "q": "How many code points are in Latin Extended-A (U+0100–017F)?",
+   "a": 128,
+   "why": "0x180 − 0x100 = 0x80 = 128."
+  },
+  {
+   "q": "Latin Extended-B runs U+0180–024F. How many code points is that?",
+   "a": 208,
+   "why": "0x250 − 0x180 = 0xD0 = 208."
+  },
+  {
+   "q": "Nimbus Roman covers 11 of the 208 Extended-B characters. How many are missing?",
+   "a": 197,
+   "why": "208 − 11 = 197."
+  },
+  {
+   "q": "Hawaiian uses a macron on five vowels, in capital and small forms. How many Extended-A characters is that?",
+   "a": 10,
+   "why": "5 vowels × 2 cases = 10."
+  },
+  {
+   "q": "How many case forms does the DŽ digraph have (Ǆ, ǅ, ǆ)?",
+   "a": 3,
+   "why": "Capital, title case and small."
+  }
+ ]
+}

@@ -8,7 +8,7 @@ Spec shape (see lessons/*.json):
   sections: [{title, icon, pill [kind, level], blocks: [[type, value], ...]}]  (block types below)
   recap: [str], quiz: [{q, a, why}]
 Block types: words [[term, definition]], think, real (html), why, setup, skip (adds a Later pill),
-             draw [steps] (adds a paper checkbox), source [[label, url]], html [label, html].
+             draw [steps] (adds a paper checkbox), source [[label, url]], html [label, html], place {id, prompt, zones, items}.
 """
 import json
 import re
@@ -56,6 +56,10 @@ class Builder:
             return blk('Source', f'<p class="small muted">{links}</p>')
         if kind == 'html':
             return blk(value[0], value[1])
+        if kind == 'place':
+            # value: {id, prompt, zones: [label], items: [[text, zoneIndex]]} -> drag-and-drop sorter (app.js initDnd)
+            import html as _h
+            return blk('Place it', f'<div class="dnd" data-dnd="{_h.escape(json.dumps(value, ensure_ascii=False), quote=True)}"></div>', ' place')
         raise ValueError(f'unknown block type {kind}')
 
 

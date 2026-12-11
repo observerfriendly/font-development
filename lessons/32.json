@@ -1,0 +1,316 @@
+{
+ "n": 32,
+ "readMin": 5,
+ "rowIcon": "grid",
+ "pill": [
+  "good",
+  2
+ ],
+ "lede": "Latin Extended-C, D and E hold rarer letters: phonetic, historical and minority-language letters. You learn what they are for, then measure any font’s coverage with a short script instead of guessing.",
+ "sections": [
+  {
+   "title": "Latin Extended-C",
+   "icon": "book",
+   "pill": [
+    "good",
+    1
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Range",
+       "U+2C60–2C7F: 32 code points, all assigned."
+      ],
+      [
+       "Ⱡ ⱡ Ɫ",
+       "L with double bar and L with middle tilde, used in phonetics and some orthographies."
+      ],
+      [
+       "ⱥ ⱦ",
+       "a and t with stroke, used to write SENĆOŦEN, a language of the Pacific Northwest."
+      ],
+      [
+       "Uyghur Latin",
+       "Some letters here were added for older Uyghur Latin spellings."
+      ]
+     ]
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Helvetica on macOS has 15 of 32: <code>Ⱡ ⱡ Ɫ Ᵽ Ɽ ⱥ ⱦ Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ Ⱶ ⱶ</code>. Nimbus Roman and Times have none.</p>"
+    ],
+    [
+     "why",
+     "Federal text includes tribal and territorial names, so an unusual block can still turn up in ordinary work."
+    ],
+    [
+     "place",
+     {
+      "id": "l32-blocks",
+      "prompt": "Drag each character to its block.",
+      "zones": [
+       "Latin Extended-C",
+       "Latin Extended-D",
+       "Latin Extended-E",
+       "Not in C, D or E"
+      ],
+      "items": [
+       [
+        "ⱥ",
+        0
+       ],
+       [
+        "Ɫ",
+        0
+       ],
+       [
+        "ꞌ saltillo",
+        1
+       ],
+       [
+        "ꜧ heng",
+        1
+       ],
+       [
+        "ꭓ chi",
+        2
+       ],
+       [
+        "ễ",
+        3
+       ],
+       [
+        "ʻ",
+        3
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode: Latin Extended-C chart",
+       "https://www.unicode.org/charts/PDF/U2C60.pdf"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Latin Extended-D and E",
+   "icon": "list",
+   "pill": [
+    "good",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "Extended-D",
+       "U+A720–A7FF: medieval abbreviations, Mayan and Americanist letters, and letters for many minority languages. 193 of 224 slots assigned in Unicode 15.0. It still grows."
+      ],
+      [
+       "Ꞌ ꞌ",
+       "Saltillo (U+A78B, U+A78C), a glottal-stop letter in several Mexican languages."
+      ],
+      [
+       "Extended-E",
+       "U+AB30–AB6F: dialect and phonetic letters such as ꭓ (chi). 60 of 64 assigned."
+      ],
+      [
+       "Unicode version",
+       "Each new Unicode release can add characters, so a count is only true for one version."
+      ]
+     ]
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Helvetica has 2 of 193 Extended-D characters (two tone marks, U+A720 and U+A721) and none of Extended-E. Nimbus and Times have none of either.</p>"
+    ],
+    [
+     "why",
+     "Most fonts don’t cover D and E at all. When text needs them, plan for a font that does (Noto, for example) rather than discovering the gap in print."
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode: Latin Extended-D chart",
+       "https://www.unicode.org/charts/PDF/UA720.pdf"
+      ],
+      [
+       "Unicode: Latin Extended-E chart",
+       "https://www.unicode.org/charts/PDF/UAB30.pdf"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Not every Latin letter is in a Latin block",
+   "icon": "hand",
+   "pill": [
+    "must",
+    2
+   ],
+   "blocks": [
+    [
+     "words",
+     [
+      [
+       "ʻokina",
+       "The Hawaiian glottal stop, U+02BB. It lives in Spacing Modifier Letters, not in any Latin block."
+      ],
+      [
+       "Latin Extended Additional",
+       "U+1E00–1EFF: precomposed letters, including most Vietnamese letters such as ễ (U+1EC5)."
+      ],
+      [
+       "IPA Extensions",
+       "U+0250–02AF: phonetic letters such as ə (U+0259)."
+      ]
+     ]
+    ],
+    [
+     "think",
+     "A grocery store where the salsa is in the international aisle, not with the sauces. Check the whole store."
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">Sample: <code>Hawaiʻi · Lānaʻi · Kahoʻolawe · Nguyễn · Łódź · Ștefan · Dvořák · İzmir</code></p><p><code>NimbusRoman: missing ʻ U+02BB, ễ U+1EC5</code><br><code>Times Roman: missing none</code><br><code>Helvetica: missing none</code></p>"
+    ],
+    [
+     "why",
+     "The official spelling of Hawaiʻi uses the ʻokina. Typing a left quote ‘ instead looks the same but is a different character to search, sorting and screen readers."
+    ],
+    [
+     "place",
+     {
+      "id": "l32-okina",
+      "prompt": "Three marks that look alike. Drag each description to the right character.",
+      "zones": [
+       "ʻ U+02BB ʻokina",
+       "‘ U+2018 left quote",
+       "' U+0027 apostrophe"
+      ],
+      "items": [
+       [
+        "Hawaiian glottal stop",
+        0
+       ],
+       [
+        "A letter (category Lm)",
+        0
+       ],
+       [
+        "Opens a quotation",
+        1
+       ],
+       [
+        "Punctuation (category Pi)",
+        1
+       ],
+       [
+        "The typewriter key",
+        2
+       ]
+      ]
+     }
+    ],
+    [
+     "source",
+     [
+      [
+       "Unicode: Spacing Modifier Letters chart",
+       "https://www.unicode.org/charts/PDF/U02B0.pdf"
+      ],
+      [
+       "Unicode: Latin Extended Additional chart",
+       "https://www.unicode.org/charts/PDF/U1E00.pdf"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Measuring coverage with a script",
+   "icon": "pen",
+   "pill": [
+    "must",
+    3
+   ],
+   "blocks": [
+    [
+     "setup",
+     "In your Lesson 11 environment: <code>pip install fonttools</code>. Save the script below as <code>coverage.py</code> and run <code>python coverage.py MyFont.otf</code>."
+    ],
+    [
+     "html",
+     [
+      "The script",
+      "<pre class=\"code\">import sys, unicodedata\nfrom fontTools.ttLib import TTFont\nBLOCKS = [('Latin Extended-A', 0x0100, 0x017F), ('Latin Extended-B', 0x0180, 0x024F),\n          ('Latin Extended-C', 0x2C60, 0x2C7F), ('Latin Extended-D', 0xA720, 0xA7FF)]\ncmap = TTFont(sys.argv[1]).getBestCmap()\nfor name, a, b in BLOCKS:\n    chars = [c for c in range(a, b + 1) if unicodedata.category(chr(c)) != 'Cn']\n    have = sum(1 for c in chars if c in cmap)\n    print(f'{name}: {have}/{len(chars)}')</pre><p class=\"small muted\"><code>Cn</code> means “not assigned”, so empty slots are skipped. <code>getBestCmap()</code> is the cmap table from Lesson 09.</p>"
+     ]
+    ],
+    [
+     "real",
+     "<p class=\"small muted\">On NimbusRoman-Regular.otf:</p><p><code>Latin Extended-A: 128/128</code><br><code>Latin Extended-B: 11/208</code><br><code>Latin Extended-C: 0/32</code><br><code>Latin Extended-D: 0/193</code></p>"
+    ],
+    [
+     "why",
+     "A number you can put in a report beats “it looked fine on my screen”. The same script checks a sample text: list each character the cmap lacks."
+    ],
+    [
+     "source",
+     [
+      [
+       "fontTools documentation",
+       "https://fonttools.readthedocs.io/"
+      ],
+      [
+       "Python unicodedata",
+       "https://docs.python.org/3/library/unicodedata.html"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "recap": [
+  "Extended-C (32), D (193 assigned in Unicode 15.0) and E (60) hold phonetic, historical and minority-language letters.",
+  "Few fonts cover C, D or E; plan for a font that does.",
+  "The ʻokina (U+02BB) and Vietnamese letters live outside the Latin Extended-A to E blocks.",
+  "Coverage is a number: count the cmap against the assigned code points."
+ ],
+ "quiz": [
+  {
+   "q": "How many code points are in Latin Extended-C (U+2C60–2C7F)?",
+   "a": 32,
+   "why": "0x2C80 − 0x2C60 = 0x20 = 32."
+  },
+  {
+   "q": "In Unicode 15.0, how many characters are assigned in Latin Extended-D?",
+   "a": 193,
+   "why": "193 of its 224 slots."
+  },
+  {
+   "q": "Helvetica covers 15 of the 32 Extended-C characters. How many are missing?",
+   "a": 17,
+   "why": "32 − 15 = 17."
+  },
+  {
+   "q": "How many characters from the sample line was Nimbus Roman missing?",
+   "a": 2,
+   "why": "ʻ (U+02BB) and ễ (U+1EC5)."
+  },
+  {
+   "q": "Latin Extended Additional runs U+1E00–1EFF. How many code points is that?",
+   "a": 256,
+   "why": "0x1F00 − 0x1E00 = 0x100 = 256."
+  }
+ ]
+}

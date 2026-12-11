@@ -9,7 +9,7 @@ const path = require('path');
   for (const vp of [{ width: 390, height: 844, name: 'phone' }, { width: 1300, height: 900, name: 'desktop' }]) {
     const page = await browser.newPage({ viewport: vp });
     page.on('pageerror', e => problems.push(vp.name + ' pageerror: ' + e));
-    const routes = ['', '#lesson-o'].concat(Array.from({ length: 30 }, (_, i) => '#lesson-' + (i + 1)));
+    const routes = ['', '#lesson-o'].concat(Array.from({ length: 35 }, (_, i) => '#lesson-' + (i + 1)));
     for (const r of routes) {
       await page.goto(url + r); await page.waitForTimeout(250);
       const over = await page.evaluate(() => {

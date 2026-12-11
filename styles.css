@@ -570,3 +570,25 @@ html{scroll-padding-top:120px}
 .term-tools input[type=search]{font:inherit;padding:8px 10px;border:1px solid var(--ink);min-width:240px}
 .star{border:0;background:none;padding:0 6px 0 0;font-size:16px;line-height:1;cursor:pointer;color:#b45309;vertical-align:baseline}
 .star[aria-pressed=false]{color:var(--muted)}
+/* Tables and code in lessons */
+table.dt{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+table.dt th,table.dt td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+table.dt th{background:var(--soft);font-weight:700}
+.bd{overflow-x:auto}
+pre.code{background:#111;color:#f3f3f1;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
+/* Place it: drag-and-drop */
+.dnd-prompt{margin:0 0 10px}
+.dnd-tray{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:1px dashed var(--muted);margin-bottom:12px}
+.dnd-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dnd-zone{border:1px solid var(--ink);padding:8px;min-height:84px;background:#fff}
+.dnd-zl{margin:0 0 6px;font:700 13px var(--font)}
+.dnd-drop{display:flex;flex-wrap:wrap;gap:6px;min-height:36px}
+.dnd-zone.over,.dnd-tray.over{background:var(--soft);outline:2px solid #1a56db}
+.dnd.picking .dnd-zone,.dnd.picking .dnd-tray{cursor:pointer;outline:1px dashed #1a56db}
+.dnd-chip{font:600 14px var(--font);padding:8px 12px;min-height:40px;border:1px solid var(--ink);background:var(--soft);color:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.dnd-chip.picked{outline:3px solid #1a56db}
+.dnd-chip.dragging{opacity:.35}
+.dnd-chip.ok{background:#dcfce7;border-color:#14532d}
+.dnd-chip.bad{background:#fee2e2;border-color:var(--red)}
+.dnd-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%);box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:grabbing}
+.dnd-msg{font-weight:600}

@@ -5,7 +5,8 @@
   var MODULES = [
     'Typographic architecture', 'Font file architecture', 'Unicode and writing systems',
     'Python and FontTools', 'OpenType intelligence', 'Variable typography', 'Font production',
-    'Text rendering', 'Web typography infrastructure', 'Creative engineering'
+    'Text rendering', 'Web typography infrastructure', 'Creative engineering',
+    'Publishing systems and character sets'
   ];
   var LESSONS = [
     'Glyph anatomy and coordinate systems', 'Ink bounds, advance and side bearings', 'Curves and overshoot',
@@ -18,9 +19,12 @@
     'UFO and designspace sources', 'Compiling fonts with Fontmake', 'Quality assurance and validation',
     'HarfBuzz and text shaping', 'Clusters, advances and positioning', 'Rasterization and hinting',
     'Subsetting and unicode-range', 'Performance and font delivery',
-    'Generative typography systems', 'Building a font inspection tool', 'Final project: Computational type laboratory'
+    'Generative typography systems', 'Building a font inspection tool', 'Final project: Computational type laboratory',
+    'Latin Extended-A and B', 'Latin Extended-C, D and E', 'XPP: history and how it composes',
+    'XPP at GPO: what the job involves', 'Capstone: a full font migration'
   ];
-  var HUES = [250, 285, 320, 350, 65, 95, 135, 170, 205, 228];
+  var NLESSONS = LESSONS.length;
+  var HUES = [250, 285, 320, 350, 65, 95, 135, 170, 205, 228, 20];
   var ICONS = [
     'M4 20h16M6 20V8l6-4 6 4v12',
     'M7 3h7l4 4v14H7zM14 3v4h4',
@@ -31,15 +35,16 @@
     'M4 20h16M6 20v-8l5 3v-3l5 3V8h2v12',
     'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
-    'M12 3v6M12 15v6M3 12h6M15 12h6'
+    'M12 3v6M12 15v6M3 12h6M15 12h6',
+    'M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true, 28: true, 29: true, 30: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true, 28: true, 29: true, 30: true, 31: true, 32: true, 33: true, 34: true, 35: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
   var MODULE_LESSONS = [
     [1, 2, 3], [4, 5, 6, 7], [8, 9, 10], [11, 12, 13], [14, 15, 16],
-    [17, 18, 19], [20, 21, 22], [23, 24, 25], [26, 27], [28, 29, 30]
+    [17, 18, 19], [20, 21, 22], [23, 24, 25], [26, 27], [28, 29, 30], [31, 32, 33, 34, 35]
   ];
   var WAITING = ['The letter template and pixels', 'Spacing, metrics and optical correction'];
   var SECTIONS = ['Glyph position and metrics', 'Ink bounds and advance', 'The letter template', 'Plot a point', 'Character to glyph', 'Quiz', 'Your notes'];
@@ -76,12 +81,17 @@
     '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 00', sections: ['Outlines as data', 'Rules and randomness', 'Data-driven type', 'Keeping it honest', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'pen', icons: ['pen', 'lever', 'arc', 'check', 'check'] },
     '29': { label: 'Lesson 29', short: 'L29', title: LESSONS[28], crumb: 'Module 00', sections: ['Designing the tool', 'Checks worth including', 'Reports and exit codes', 'Testing the tester', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'list', icons: ['list', 'check', 'note', 'pen', 'check'] },
     '30': { label: 'Lesson 30', short: 'L30', title: LESSONS[29], crumb: 'Module 00', sections: ['The brief', 'The plan', 'The evidence pack', 'Presenting the result', 'Check it and recap'], readMin: 6, paper: ['p1', 'p2'], exReq: false, rowIcon: 'flag', icons: ['flag', 'list', 'note', 'check', 'check'] },
+    '31': { label: 'Lesson 31', short: 'L31', title: LESSONS[30], crumb: 'Module 00', sections: ['Where Latin lives', 'Latin Extended-A', 'Latin Extended-B', 'Traps: lookalikes and title case', 'Check it and recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['grid', 'book', 'list', 'hand', 'check'] },
+    '32': { label: 'Lesson 32', short: 'L32', title: LESSONS[31], crumb: 'Module 00', sections: ['Latin Extended-C', 'Latin Extended-D and E', 'Not every Latin letter is in a Latin block', 'Measuring coverage with a script', 'Check it and recap'], readMin: 5, paper: [], exReq: false, rowIcon: 'grid', icons: ['book', 'list', 'hand', 'pen', 'check'] },
+    '33': { label: 'Lesson 33', short: 'L33', title: LESSONS[32], crumb: 'Module 00', sections: ['What XPP is', 'A short history', 'How it composes', 'Practising without a licence', 'Check it and recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'flag', 'grid', 'pen', 'check'] },
+    '34': { label: 'Lesson 34', short: 'L34', title: LESSONS[33], crumb: 'Module 00', sections: ['From MicroComp to XPub', 'What XPub produces', 'Fonts in XPP: leaving Type 1', 'Where your course fits the job', 'Check it and recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'flag', icons: ['book', 'list', 'pen', 'check', 'check'] },
+    '35': { label: 'Lesson 35', short: 'L35', title: LESSONS[34], crumb: 'Module 00', sections: ['The brief', 'Coverage against the sample', 'What a missing glyph does to the PDF', 'Fix it and prove it', 'Check it and recap'], readMin: 5, paper: [], exReq: false, rowIcon: 'flag', icons: ['flag', 'list', 'hand', 'check', 'check'] },
     'o': { label: 'Original draft', short: 'Draft', title: 'Original draft of Lesson 01', crumb: 'Original draft', sections: SECTIONS, readMin: 5, rowIcon: 'pen', icons: ['grid', 'bounds', 'pen', 'crosshair', 'play', 'check', 'note'] }
   };
   MODULE_LESSONS.forEach(function (list, m) {
     list.forEach(function (n) { if (LSN[n]) LSN[n].crumb = 'Module ' + String(m + 1).padStart(2, '0'); });
   });
-  var LKEYS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', 'o'];
+  var LKEYS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', 'o'];
 
   function hueStyle(h) { return '--fg-c:oklch(0.4 0.14 ' + h + ');--bg-c:oklch(0.95 0.04 ' + h + ')'; }
   function modOf(n) { return Math.floor((n - 1) / 3); }
@@ -94,12 +104,12 @@
   function defaults() {
     return {
       v: 2, last: '0',
-      lessons: (function () { var o = { 'o': { read: [], labTouched: false, exOk: false, assessed: false, complete: false } }; o['0'] = freshLesson(); for (var i = 1; i <= 30; i++) o[String(i)] = freshLesson(); return o; })(),
-      notes: (function () { var o = { 'o': '' }; o['0'] = ''; for (var i = 1; i <= 30; i++) o[String(i)] = ''; return o; })(),
-      scroll: (function () { var o = { 'o': 0 }; o['0'] = 0; for (var i = 1; i <= 30; i++) o[String(i)] = 0; return o; })(),
+      lessons: (function () { var o = { 'o': { read: [], labTouched: false, exOk: false, assessed: false, complete: false } }; o['0'] = freshLesson(); for (var i = 1; i <= NLESSONS; i++) o[String(i)] = freshLesson(); return o; })(),
+      notes: (function () { var o = { 'o': '' }; o['0'] = ''; for (var i = 1; i <= NLESSONS; i++) o[String(i)] = ''; return o; })(),
+      scroll: (function () { var o = { 'o': 0 }; o['0'] = 0; for (var i = 1; i <= NLESSONS; i++) o[String(i)] = 0; return o; })(),
       lab: { letter: 'H', layers: { metrics: true, points: true, handles: false, ref: false }, size: 32, upm: 1000, x: 75, y: 700, base: 50 },
-      exs: (function () { var o = { 'o': { x: '', y: '' } }; for (var i = 1; i <= 30; i++) o[String(i)] = { x: '', y: '' }; return o; })(),
-      quizzes: (function () { var o = { 'o': freshQuiz() }; o['0'] = freshQuiz(); for (var i = 1; i <= 30; i++) o[String(i)] = freshQuiz(); return o; })(),
+      exs: (function () { var o = { 'o': { x: '', y: '' } }; for (var i = 1; i <= NLESSONS; i++) o[String(i)] = { x: '', y: '' }; return o; })(),
+      quizzes: (function () { var o = { 'o': freshQuiz() }; o['0'] = freshQuiz(); for (var i = 1; i <= NLESSONS; i++) o[String(i)] = freshQuiz(); return o; })(),
       map: {}, review: { answers: {}, results: null, attempts: 0 }, annot: []
     };
   }
@@ -153,10 +163,15 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} } });
 
   /* ---------- Progress ---------- */
+  /* Lessons without paper drawings are practised through their Place it exercises. */
+  function placesDone(k) {
+    var ids = []; document.querySelectorAll('article.lsn[data-lesson="' + k + '"] .dnd[data-dnd]').forEach(function (d) { ids.push(JSON.parse(d.dataset.dnd).id); });
+    return ids.length > 0 && ids.every(function (id) { return S.dnd && S.dnd[id] && S.dnd[id].done; });
+  }
   function stages(k) {
     var L = S.lessons[k], C = LSN[k];
     if (!L || !C) return { read: false, practiced: false, assessed: false, complete: false };
-    var practiced = k === 'o' ? !!(L.labTouched && L.exOk) : (L.paper.length >= C.paper.length && (!C.exReq || !!L.exOk));
+    var practiced = k === 'o' ? !!(L.labTouched && L.exOk) : (C.paper.length ? L.paper.length >= C.paper.length : placesDone(k)) && (!C.exReq || !!L.exOk);
     return { read: L.read.length >= C.readMin, practiced: practiced, assessed: !!L.assessed, complete: !!L.complete };
   }
   var STAGE_NAMES = ['Read', 'Practiced', 'Assessed', 'Complete'];
@@ -216,10 +231,10 @@
   }
   function renderDashboard() {
     var counts = [0, 0, 0, 0];
-    ['1', '2', '3', '4', '5', '6'].forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
-    var desc = ['Finished reading every step', 'Paper steps done and exercise correct', 'Quiz submitted and graded', 'Marked complete by you'];
+    Object.keys(AVAILABLE).forEach(function (lk) { var st = stages(lk); STAGE_KEYS.forEach(function (k, i) { if (st[k]) counts[i]++; }); });
+    var desc = ['Finished reading every step', 'Paper or Place it practice done', 'Quiz submitted and graded', 'Marked complete by you'];
     document.getElementById('stages').innerHTML = STAGE_NAMES.map(function (n, i) {
-      return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of 30 lessons · ' + desc[i] + '</em></div>';
+      return '<div class="stage"><b>' + counts[i] + '</b><span>' + icon(['book', 'hand', 'list', 'flag'][i]) + n + '</span><em>of ' + NLESSONS + ' lessons · ' + desc[i] + '</em></div>';
     }).join('');
     var key = S.last || '0', L = S.lessons[key];
     var started = L.read.length > 0 || (L.paper && L.paper.length > 0);
@@ -440,6 +455,40 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '35': [
+      { q: 'How many different fonts did pdffonts find in names.pdf?', a: 2, why: 'NimbusRoman-Regular and the Times-Roman fallback.' },
+      { q: 'How many sample characters was Nimbus Roman missing?', a: 2, why: 'ʻ (U+02BB) and ễ (U+1EC5).' },
+      { q: 'How many glyphs does NimbusRoman-Regular.otf have?', a: 855, why: '855 glyphs, the same count as the widths in Lesson 30.' },
+      { q: 'In a finished, accessible PDF, how many fonts should show emb = no?', a: 0, why: 'Every font must be embedded.' },
+      { q: 'How many times does the ʻokina appear in “Hawaiʻi · Lānaʻi · Kahoʻolawe”?', a: 3, why: 'Once in each name.' }
+    ],
+    '34': [
+      { q: 'MicroComp was made of how many programs?', a: 30, why: '30 programs and about 700 related tools.' },
+      { q: 'MicroComp had more than how many thousand lines of code?', a: 212, why: 'More than 212,000 lines.' },
+      { q: 'The 2018 main edition of the U.S. Code had about how many volumes?', a: 54, why: 'About 60,000 pages in 54 volumes.' },
+      { q: 'A main edition of the U.S. Code comes out every how many years?', a: 6, why: 'Every six years.' },
+      { q: 'Which XPP version was planned to stop shipping Type 1 fonts?', a: 9.7, why: 'XPP 9.7.0, planned for 2023.' }
+    ],
+    '33': [
+      { q: 'In which year did Xyvision become XyEnterprise?', a: 1995, why: 'Xyvision became the privately owned XyEnterprise in 1995.' },
+      { q: 'In which year did RWS complete its takeover of SDL?', a: 2020, why: 'Completed on 4 November 2020.' },
+      { q: 'A 400-page code book changes one paragraph on one page. With one file per page, what is the fewest pages that might need recomposing?', a: 1, why: 'Only the changed page, unless the text grows and pushes onto the next one.' },
+      { q: 'How many companies have owned XPP: Xyvision/XyEnterprise, SDL and RWS?', a: 3, why: 'Xyvision (renamed XyEnterprise), then SDL, then RWS.' }
+    ],
+    '32': [
+      { q: 'How many code points are in Latin Extended-C (U+2C60–2C7F)?', a: 32, why: '0x2C80 − 0x2C60 = 0x20 = 32.' },
+      { q: 'In Unicode 15.0, how many characters are assigned in Latin Extended-D?', a: 193, why: '193 of its 224 slots.' },
+      { q: 'Helvetica covers 15 of the 32 Extended-C characters. How many are missing?', a: 17, why: '32 − 15 = 17.' },
+      { q: 'How many characters from the sample line was Nimbus Roman missing?', a: 2, why: 'ʻ (U+02BB) and ễ (U+1EC5).' },
+      { q: 'Latin Extended Additional runs U+1E00–1EFF. How many code points is that?', a: 256, why: '0x1F00 − 0x1E00 = 0x100 = 256.' }
+    ],
+    '31': [
+      { q: 'How many code points are in Latin Extended-A (U+0100–017F)?', a: 128, why: '0x180 − 0x100 = 0x80 = 128.' },
+      { q: 'Latin Extended-B runs U+0180–024F. How many code points is that?', a: 208, why: '0x250 − 0x180 = 0xD0 = 208.' },
+      { q: 'Nimbus Roman covers 11 of the 208 Extended-B characters. How many are missing?', a: 197, why: '208 − 11 = 197.' },
+      { q: 'Hawaiian uses a macron on five vowels, in capital and small forms. How many Extended-A characters is that?', a: 10, why: '5 vowels × 2 cases = 10.' },
+      { q: 'How many case forms does the DŽ digraph have (Ǆ, ǅ, ǆ)?', a: 3, why: 'Capital, title case and small.' }
+    ],
     '30': [
       { q: 'The source AFM lists 855 widths. If the converted OTF matched 853 of them, how many must you investigate before sign-off?', a: 2, why: '855 − 853 = 2; every mismatch needs a fix or a written waiver.' },
       { q: '“fifty office” is 12 characters and shapes to 9 glyphs. How many characters did ligatures absorb?', a: 3, why: '12 − 9 = 3.' },
@@ -1965,6 +2014,67 @@
     });
   }
 
+  /* ---------- Place it: drag-and-drop sorting (pointer events, so touch works; tap-to-place as a fallback) ---------- */
+  function dndState(id) { S.dnd = S.dnd || {}; return S.dnd[id] = S.dnd[id] || { at: {}, done: false }; }
+  function initDnd(root) {
+    (root || document).querySelectorAll('.dnd[data-dnd]').forEach(function (box) {
+      if (box.dataset.bound) return; box.dataset.bound = '1';
+      var spec = JSON.parse(box.dataset.dnd), st = dndState(spec.id), picked = null;
+      box.innerHTML = '<p class="dnd-prompt">' + spec.prompt + '</p><div class="dnd-tray" data-zone="-1"></div><div class="dnd-zones">' +
+        spec.zones.map(function (z, i) { return '<div class="dnd-zone" data-zone="' + i + '"><p class="dnd-zl">' + z + '</p><div class="dnd-drop"></div></div>'; }).join('') +
+        '</div><p class="row"><button type="button" class="btn btn-p dnd-check">Check</button><button type="button" class="btn btn-s dnd-reset">Start again</button><span class="dnd-msg" role="status" aria-live="polite"></span></p>';
+      var tray = box.querySelector('.dnd-tray'), msg = box.querySelector('.dnd-msg');
+      function dropOf(z) { return z < 0 ? tray : box.querySelector('.dnd-zone[data-zone="' + z + '"] .dnd-drop'); }
+      // stable shuffle so the order isn't the answer order
+      var order = spec.items.map(function (_, i) { return i; }).sort(function (a, b) { return ((a * 7919 + 13) % 31) - ((b * 7919 + 13) % 31); });
+      var chips = spec.items.map(function (it, i) {
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'dnd-chip'; c.dataset.i = i; c.innerHTML = it[0];
+        c.addEventListener('pointerdown', startDrag);
+        c.addEventListener('click', function (e) { if (c.dataset.dragged) { delete c.dataset.dragged; return; } e.stopPropagation(); pick(picked === c ? null : c); });
+        return c;
+      });
+      function place(c, z) { dropOf(z).appendChild(c); st.at[c.dataset.i] = z; c.classList.remove('ok', 'bad'); st.done = false; msg.textContent = ''; save(); }
+      function pick(c) { if (picked) picked.classList.remove('picked'); picked = c; if (c) c.classList.add('picked'); box.classList.toggle('picking', !!c); }
+      order.forEach(function (i) { var z = st.at[i]; dropOf(z === undefined ? -1 : z).appendChild(chips[i]); });
+      box.querySelectorAll('.dnd-zone, .dnd-tray').forEach(function (zone) {
+        zone.addEventListener('click', function () { if (picked) { place(picked, +zone.dataset.zone); pick(null); } });
+      });
+      function zoneAt(x, y) { var el = document.elementFromPoint(x, y); el = el && el.closest('.dnd-zone, .dnd-tray'); return el && box.contains(el) ? el : null; }
+      function startDrag(e) {
+        if (e.button > 0) return;
+        var c = e.currentTarget, sx = e.clientX, sy = e.clientY, ghost = null, over = null;
+        function move(ev) {
+          if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+          ev.preventDefault();
+          if (!ghost) { ghost = c.cloneNode(true); ghost.classList.add('dnd-ghost'); document.body.appendChild(ghost); c.classList.add('dragging'); pick(null); }
+          ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+          var z = zoneAt(ev.clientX, ev.clientY); if (over !== z) { if (over) over.classList.remove('over'); over = z; if (z) z.classList.add('over'); }
+        }
+        function up(ev) {
+          document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+          if (!ghost) return;
+          ghost.remove(); c.classList.remove('dragging'); if (over) over.classList.remove('over');
+          c.dataset.dragged = '1'; setTimeout(function () { delete c.dataset.dragged; }, 0);
+          var z = zoneAt(ev.clientX, ev.clientY); if (z) place(c, +z.dataset.zone);
+        }
+        document.addEventListener('pointermove', move, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+      }
+      function check() {
+        var right = 0, placed = 0;
+        chips.forEach(function (c, i) {
+          var z = st.at[i]; c.classList.remove('ok', 'bad');
+          if (z === undefined || z < 0) return; placed++;
+          var good = z === spec.items[i][1]; c.classList.add(good ? 'ok' : 'bad'); if (good) right++;
+        });
+        st.done = right === chips.length; save(); if (typeof updateOutlineMini === 'function' && curKey) updateOutlineMini();
+        msg.textContent = st.done ? 'All ' + right + ' in the right place.' : right + ' of ' + chips.length + ' right' + (placed < chips.length ? ', ' + (chips.length - placed) + ' still to place.' : '. Move the red ones.');
+      }
+      box.querySelector('.dnd-check').addEventListener('click', check);
+      box.querySelector('.dnd-reset').addEventListener('click', function () { st.at = {}; st.done = false; chips.forEach(function (c) { tray.appendChild(c); c.classList.remove('ok', 'bad'); }); msg.textContent = ''; save(); });
+      if (st.done) check();
+    });
+  }
+
   /* ---------- Search every lesson ---------- */
   var searchJump = null;
   function snippet(text, at, len) {
@@ -2324,7 +2434,7 @@
     if (!host.children.length) host.innerHTML = '<p class="muted">' + (only ? 'No Must know terms yet. Star ☆ a term to add it.' : f ? 'No terms match “' + f.replace(/[<&]/g, '') + '”.' : 'Nothing yet. Terms appear here as you read each lesson section.') + '</p>';
   }
   /* ---------- Must know: starred terms ---------- */
-  function lessonKeys() { var o = ['0']; for (var i = 1; i <= 30; i++) if (document.querySelector('article.lsn[data-lesson="' + i + '"]')) o.push(String(i)); return o; }
+  function lessonKeys() { var o = ['0']; for (var i = 1; i <= NLESSONS; i++) if (document.querySelector('article.lsn[data-lesson="' + i + '"]')) o.push(String(i)); return o; }
   function termName(b) { var c = b.cloneNode(true); c.querySelectorAll('button').forEach(function (x) { x.remove(); }); return c.textContent.trim(); }
   function starBtn(name) {
     var on = !!(S.must && S.must[name]), btn = document.createElement('button');
@@ -2379,7 +2489,7 @@
 
   /* ---------- Routing ---------- */
   function curLesson() {
-    var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
+    var h = location.hash, m = /^#lesson-([1-9]\d?|0|o)(?![A-Za-z0-9])/.exec(h);
     var key = m ? m[1] : /^#start/.test(h) ? '0' : null;
     /* Unwritten lessons have no article yet: treat their links as the dashboard. */
     return key !== null && document.querySelector('article.lsn[data-lesson="' + key + '"]') ? key : null;
@@ -2393,7 +2503,8 @@
     document.getElementById('view-reference').hidden = r !== 'reference';
     document.getElementById('view-notes').hidden = r !== 'notes';
     var nl = document.getElementById('navLesson'); nl.href = '#lesson-' + S.last; nl.textContent = LSN[S.last].label;
-    document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === r ? 'page' : 'false'); });
+    var navKey = /^#videos/.test(location.hash) ? 'videos' : r;
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'); });
     stopObserving(); pauseAnims(); stopHiddenVideos();
     document.getElementById('notesBtn').hidden = r !== 'lesson';
     if (r !== 'lesson') { setPanel(false); document.getElementById('selBtn').hidden = true; }
@@ -2412,7 +2523,7 @@
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps(); initStars();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps(); initStars(); initDnd();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';

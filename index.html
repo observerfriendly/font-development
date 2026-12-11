@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1797026212">
+<link rel="stylesheet" href="styles.css?v=1797027109">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -24,6 +24,7 @@
   <nav aria-label="Main">
     <a href="#dashboard" data-nav="dashboard">Dashboard</a>
     <a href="#lesson-0" data-nav="lesson" id="navLesson">Get started</a>
+    <a href="#videos" data-nav="videos">Videos</a>
     <a href="#reference" data-nav="reference">Reference</a>
     <a href="#notes" data-nav="notes">All notes <span class="nav-count" id="navNotesCount">0</span></a>
     <button type="button" class="nav-search" id="searchBtn" aria-haspopup="dialog" title="Search every lesson ( / )">Search</button>
@@ -49,7 +50,7 @@
   <div class="wrap">
     <div class="hero">
       <div>
-        <p class="eyebrow">Course · 30 lessons · 10 modules</p>
+        <p class="eyebrow">Course · 35 lessons · 11 modules</p>
         <h1>Learn to read, edit and release font files.</h1>
         <p class="lede">You do not need to know anything about fonts to start. Each lesson explains one idea, lets you try it, then checks that it stuck.</p>
         <p><a class="btn btn-p" href="#lesson-0" id="resumeBtn">Get started</a></p>
@@ -621,6 +622,7 @@
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font is not one big drawing. Software reads the list first, then jumps straight to the table it needs.</p></div></div>
     <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a tall box. That is the whole file.</li><li>Shade a strip across the top and write “table directory”.</li><li>In the strip write three tags on separate rows: cmap, glyf, loca.</li><li>Divide the rest of the box into three blocks and label them the same way.</li><li>Draw an arrow from each row to its block.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
     <div class="blk"><p class="lbl">Check it</p><div class="bd"><figure class="sfig" data-sfig="file"><svg viewBox="0 0 440 300" role="img" aria-label="A font file drawn as a column: a table directory on top, then the cmap, glyf and loca tables"></svg><figcaption>The directory points to each table. The numbers are examples.</figcaption></figure><p class="small muted">Source: <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otff" target="_blank" rel="noopener">Microsoft: OpenType font file ↗</a></p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l4-directory&quot;, &quot;prompt&quot;: &quot;A font file has a table directory up front, then the tables. Where does each thing live?&quot;, &quot;zones&quot;: [&quot;Table directory&quot;, &quot;Inside a table&quot;], &quot;items&quot;: [[&quot;A tag such as glyf&quot;, 0], [&quot;Offset: where a table starts&quot;, 0], [&quot;Length in bytes&quot;, 0], [&quot;Checksum&quot;, 0], [&quot;Glyph outlines&quot;, 1], [&quot;Character-to-glyph map&quot;, 1], [&quot;Advance widths&quot;, 1]]}"></div></div></div>
   </section>
 
   <section id="a4s2" data-sec="2">
@@ -679,6 +681,7 @@
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>These eight are required whichever kind of outline the font uses. Outline tables such as glyf or CFF come on top.</p></div></div>
     <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw eight small boxes in two rows of four.</li><li>Write one tag in each: cmap, head, hhea, hmtx, maxp, name, OS/2, post.</li><li>Under each box, write its job in two or three words.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/otff" target="_blank" rel="noopener">Microsoft: OpenType font file ↗</a></p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l5-tables&quot;, &quot;prompt&quot;: &quot;Drag each job to the table that does it.&quot;, &quot;zones&quot;: [&quot;cmap&quot;, &quot;loca&quot;, &quot;glyf&quot;, &quot;hmtx&quot;, &quot;head&quot;, &quot;name&quot;, &quot;OS/2&quot;], &quot;items&quot;: [[&quot;Character code → glyph ID&quot;, 0], [&quot;Where each outline starts&quot;, 1], [&quot;The outlines&quot;, 2], [&quot;Advance widths&quot;, 3], [&quot;unitsPerEm&quot;, 4], [&quot;Family name&quot;, 5], [&quot;usWeightClass (400, 700)&quot;, 6], [&quot;Missing character → glyph 0&quot;, 0]]}"></div></div></div>
   </section>
 
   <section id="a5s2" data-sec="2">
@@ -2192,6 +2195,289 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="30" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="31" hidden>
+  <p class="eyebrow">Module 11 · Publishing systems and character sets · Lesson 31</p>
+  <h1>Latin Extended-A and B</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">Latin is not one block of Unicode but several. Names in federal text, from Łódź to Lānaʻi, need characters well beyond A to Z. Here you learn where Latin Extended-A and B sit and what lives in them.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a31s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Where Latin lives</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Block</b><span>A named, fixed range of Unicode code points, such as Latin Extended-A.</span></li><li><b>Assigned</b><span>A code point that has a character. Some blocks still have empty slots for future additions.</span></li><li><b>Basic Latin</b><span>U+0000–007F: the ASCII letters, digits and punctuation.</span></li><li><b>Latin-1 Supplement</b><span>U+0080–00FF: Western European letters such as é, ñ, ü and ß.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A street of houses. Each block is a house with a fixed number of rooms. Some rooms are still empty, waiting for new characters.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Assigned characters per block, counted with Python’s Unicode 15.0 data, against three real fonts:</p><table class="dt"><tr><th>Block</th><th>Range</th><th>Assigned</th><th>Nimbus Roman (OTF)</th><th>Times (macOS)</th><th>Helvetica (macOS)</th></tr><tr><td>Latin-1 Supplement</td><td>U+00A0–00FF</td><td>96</td><td>96</td><td>96</td><td>96</td></tr><tr><td>Latin Extended-A</td><td>U+0100–017F</td><td>128</td><td>128</td><td>128</td><td>128</td></tr><tr><td>Latin Extended-B</td><td>U+0180–024F</td><td>208</td><td>11</td><td>109</td><td>169</td></tr><tr><td>Latin Extended Additional</td><td>U+1E00–1EFF</td><td>256</td><td>8</td><td>245</td><td>246</td></tr><tr><td>Latin Extended-C</td><td>U+2C60–2C7F</td><td>32</td><td>0</td><td>0</td><td>15</td></tr><tr><td>Latin Extended-D</td><td>U+A720–A7FF</td><td>193</td><td>0</td><td>0</td><td>2</td></tr><tr><td>Latin Extended-E</td><td>U+AB30–AB6F</td><td>60</td><td>0</td><td>0</td><td>0</td></tr></table></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font that “has Latin” may only have Basic Latin and Latin-1. The table shows the same three fonts agree on the first two blocks and then fall apart.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l31-blocks&quot;, &quot;prompt&quot;: &quot;Drag each character into the Unicode block it lives in.&quot;, &quot;zones&quot;: [&quot;Latin-1 Supplement&quot;, &quot;Latin Extended-A&quot;, &quot;Latin Extended-B&quot;, &quot;Latin Extended Additional&quot;, &quot;Somewhere else&quot;], &quot;items&quot;: [[&quot;é&quot;, 0], [&quot;ñ&quot;, 0], [&quot;Ł&quot;, 1], [&quot;ā&quot;, 1], [&quot;İ&quot;, 1], [&quot;Ș&quot;, 2], [&quot;ǅ&quot;, 2], [&quot;ƒ&quot;, 2], [&quot;ễ&quot;, 3], [&quot;ẃ&quot;, 3], [&quot;ʻ (okina)&quot;, 4], [&quot;ə (schwa)&quot;, 4]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/PDF/U0080.pdf" target="_blank" rel="noopener">Unicode: Latin-1 Supplement chart ↗</a> · <a href="https://www.unicode.org/Public/UCD/latest/ucd/Blocks.txt" target="_blank" rel="noopener">Unicode: block list (Blocks.txt) ↗</a></p></div></div>
+  </section>
+
+  <section id="a31s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Latin Extended-A</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Range</b><span>U+0100–017F: 128 code points, all assigned.</span></li><li><b>Who uses it</b><span>Central and Eastern European, Baltic, Turkish, Maltese and Welsh, plus Hawaiian vowels with a macron (ā ē ī ō ū).</span></li><li><b>Ł ł</b><span>Polish L with stroke (U+0141, U+0142).</span></li><li><b>ř</b><span>Czech r with caron (U+0159), as in Dvořák.</span></li><li><b>İ ı</b><span>Turkish dotted capital I (U+0130) and dotless small i (U+0131). Turkish has two different i letters.</span></li><li><b>ŋ</b><span>Eng (U+014B), used in Sami and many African languages.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Federal text is full of names: people, places, ships, treaties. A missing ł or ā turns a name into a different name or a box.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">All three fonts in the table cover Extended-A completely: 128 of 128.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l31-turkish&quot;, &quot;prompt&quot;: &quot;Turkish has two i letters. Pair each capital with its small letter.&quot;, &quot;zones&quot;: [&quot;Dotted pair&quot;, &quot;Dotless pair&quot;], &quot;items&quot;: [[&quot;İ U+0130&quot;, 0], [&quot;i U+0069&quot;, 0], [&quot;I U+0049&quot;, 1], [&quot;ı U+0131&quot;, 1]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/PDF/U0100.pdf" target="_blank" rel="noopener">Unicode: Latin Extended-A chart ↗</a></p></div></div>
+  </section>
+
+  <section id="a31s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Latin Extended-B</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Range</b><span>U+0180–024F: 208 code points, all assigned.</span></li><li><b>Who uses it</b><span>African languages, Pinyin with tone marks (ǎ ǐ ǒ ǔ), Romanian, Croatian digraphs and Azerbaijani (Ə).</span></li><li><b>Ș ș Ț ț</b><span>Romanian S and T with comma below (U+0218–021B).</span></li><li><b>Ǆ ǅ ǆ</b><span>One character for the DŽ digraph, in capital, title case and small forms.</span></li><li><b>ƒ</b><span>Florin sign (U+0192). It sits here even though it is a symbol.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Of 208 Extended-B characters, Nimbus Roman has only these 11:</p><p><code>ƒ Ǻ ǻ Ǽ ǽ Ǿ ǿ Ș ș Ț ț</code></p><p class="small muted">Times has 109 and Helvetica 169.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Extended-B is where coverage splits fonts apart. Check it before promising a font can set any name.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/PDF/U0180.pdf" target="_blank" rel="noopener">Unicode: Latin Extended-B chart ↗</a></p></div></div>
+  </section>
+
+  <section id="a31s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Traps: lookalikes and title case</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Cedilla vs comma below</b><span>Ş (U+015E, Extended-A) has a cedilla and is Turkish. Ș (U+0218, Extended-B) has a comma below and is Romanian. They look alike but are different characters.</span></li><li><b>Title case</b><span>ǅ is the form for the start of a capitalised word, as in ǅamija. Most letters have only two cases; these digraphs have three.</span></li><li><b>Lookalike search</b><span>Search for “Ștefan” typed with a comma below won’t find “Ştefan” typed with a cedilla.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Two keys cut to look the same: only one opens the door.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Old fonts often drew both S letters with a cedilla. Text then looks right but is wrong, and search and screen readers still see the wrong character.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l31-cedilla&quot;, &quot;prompt&quot;: &quot;Cedilla or comma below? Sort by the mark, then check the code points.&quot;, &quot;zones&quot;: [&quot;Cedilla (Turkish), Extended-A&quot;, &quot;Comma below (Romanian), Extended-B&quot;], &quot;items&quot;: [[&quot;Ş U+015E&quot;, 0], [&quot;ş U+015F&quot;, 0], [&quot;Ţ U+0162&quot;, 0], [&quot;Ș U+0218&quot;, 1], [&quot;ș U+0219&quot;, 1], [&quot;Ț U+021A&quot;, 1]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/faq/char_combmark.html" target="_blank" rel="noopener">Unicode FAQ: Romanian comma below ↗</a></p></div></div>
+  </section>
+
+  <section id="a31s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="31" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Latin sits in several blocks: Latin-1, Extended-A, Extended-B, Extended Additional, C, D and E.</li><li>Extended-A (128) covers most European names and Hawaiian macrons.</li><li>Extended-B (208) is where fonts differ most; Nimbus has 11 of them.</li><li>Lookalikes such as Ş and Ș are different characters: check code points, not shapes.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="31" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="32" hidden>
+  <p class="eyebrow">Module 11 · Publishing systems and character sets · Lesson 32</p>
+  <h1>Latin Extended-C, D and E</h1>
+  <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">Latin Extended-C, D and E hold rarer letters: phonetic, historical and minority-language letters. You learn what they are for, then measure any font’s coverage with a short script instead of guessing.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a32s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Latin Extended-C</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Range</b><span>U+2C60–2C7F: 32 code points, all assigned.</span></li><li><b>Ⱡ ⱡ Ɫ</b><span>L with double bar and L with middle tilde, used in phonetics and some orthographies.</span></li><li><b>ⱥ ⱦ</b><span>a and t with stroke, used to write SENĆOŦEN, a language of the Pacific Northwest.</span></li><li><b>Uyghur Latin</b><span>Some letters here were added for older Uyghur Latin spellings.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Helvetica on macOS has 15 of 32: <code>Ⱡ ⱡ Ɫ Ᵽ Ɽ ⱥ ⱦ Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ Ⱶ ⱶ</code>. Nimbus Roman and Times have none.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Federal text includes tribal and territorial names, so an unusual block can still turn up in ordinary work.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l32-blocks&quot;, &quot;prompt&quot;: &quot;Drag each character to its block.&quot;, &quot;zones&quot;: [&quot;Latin Extended-C&quot;, &quot;Latin Extended-D&quot;, &quot;Latin Extended-E&quot;, &quot;Not in C, D or E&quot;], &quot;items&quot;: [[&quot;ⱥ&quot;, 0], [&quot;Ɫ&quot;, 0], [&quot;ꞌ saltillo&quot;, 1], [&quot;ꜧ heng&quot;, 1], [&quot;ꭓ chi&quot;, 2], [&quot;ễ&quot;, 3], [&quot;ʻ&quot;, 3]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/PDF/U2C60.pdf" target="_blank" rel="noopener">Unicode: Latin Extended-C chart ↗</a></p></div></div>
+  </section>
+
+  <section id="a32s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Latin Extended-D and E</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Extended-D</b><span>U+A720–A7FF: medieval abbreviations, Mayan and Americanist letters, and letters for many minority languages. 193 of 224 slots assigned in Unicode 15.0. It still grows.</span></li><li><b>Ꞌ ꞌ</b><span>Saltillo (U+A78B, U+A78C), a glottal-stop letter in several Mexican languages.</span></li><li><b>Extended-E</b><span>U+AB30–AB6F: dialect and phonetic letters such as ꭓ (chi). 60 of 64 assigned.</span></li><li><b>Unicode version</b><span>Each new Unicode release can add characters, so a count is only true for one version.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Helvetica has 2 of 193 Extended-D characters (two tone marks, U+A720 and U+A721) and none of Extended-E. Nimbus and Times have none of either.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Most fonts don’t cover D and E at all. When text needs them, plan for a font that does (Noto, for example) rather than discovering the gap in print.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/PDF/UA720.pdf" target="_blank" rel="noopener">Unicode: Latin Extended-D chart ↗</a> · <a href="https://www.unicode.org/charts/PDF/UAB30.pdf" target="_blank" rel="noopener">Unicode: Latin Extended-E chart ↗</a></p></div></div>
+  </section>
+
+  <section id="a32s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Not every Latin letter is in a Latin block</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>ʻokina</b><span>The Hawaiian glottal stop, U+02BB. It lives in Spacing Modifier Letters, not in any Latin block.</span></li><li><b>Latin Extended Additional</b><span>U+1E00–1EFF: precomposed letters, including most Vietnamese letters such as ễ (U+1EC5).</span></li><li><b>IPA Extensions</b><span>U+0250–02AF: phonetic letters such as ə (U+0259).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A grocery store where the salsa is in the international aisle, not with the sauces. Check the whole store.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Sample: <code>Hawaiʻi · Lānaʻi · Kahoʻolawe · Nguyễn · Łódź · Ștefan · Dvořák · İzmir</code></p><p><code>NimbusRoman: missing ʻ U+02BB, ễ U+1EC5</code><br><code>Times Roman: missing none</code><br><code>Helvetica: missing none</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The official spelling of Hawaiʻi uses the ʻokina. Typing a left quote ‘ instead looks the same but is a different character to search, sorting and screen readers.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l32-okina&quot;, &quot;prompt&quot;: &quot;Three marks that look alike. Drag each description to the right character.&quot;, &quot;zones&quot;: [&quot;ʻ U+02BB ʻokina&quot;, &quot;‘ U+2018 left quote&quot;, &quot;&#x27; U+0027 apostrophe&quot;], &quot;items&quot;: [[&quot;Hawaiian glottal stop&quot;, 0], [&quot;A letter (category Lm)&quot;, 0], [&quot;Opens a quotation&quot;, 1], [&quot;Punctuation (category Pi)&quot;, 1], [&quot;The typewriter key&quot;, 2]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/PDF/U02B0.pdf" target="_blank" rel="noopener">Unicode: Spacing Modifier Letters chart ↗</a> · <a href="https://www.unicode.org/charts/PDF/U1E00.pdf" target="_blank" rel="noopener">Unicode: Latin Extended Additional chart ↗</a></p></div></div>
+  </section>
+
+  <section id="a32s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Measuring coverage with a script</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 3 of 3"><b>Must know</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>In your Lesson 11 environment: <code>pip install fonttools</code>. Save the script below as <code>coverage.py</code> and run <code>python coverage.py MyFont.otf</code>.</p></div></div>
+    <div class="blk"><p class="lbl">The script</p><div class="bd"><pre class="code">import sys, unicodedata
+from fontTools.ttLib import TTFont
+BLOCKS = [('Latin Extended-A', 0x0100, 0x017F), ('Latin Extended-B', 0x0180, 0x024F),
+          ('Latin Extended-C', 0x2C60, 0x2C7F), ('Latin Extended-D', 0xA720, 0xA7FF)]
+cmap = TTFont(sys.argv[1]).getBestCmap()
+for name, a, b in BLOCKS:
+    chars = [c for c in range(a, b + 1) if unicodedata.category(chr(c)) != 'Cn']
+    have = sum(1 for c in chars if c in cmap)
+    print(f'{name}: {have}/{len(chars)}')</pre><p class="small muted"><code>Cn</code> means “not assigned”, so empty slots are skipped. <code>getBestCmap()</code> is the cmap table from Lesson 09.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">On NimbusRoman-Regular.otf:</p><p><code>Latin Extended-A: 128/128</code><br><code>Latin Extended-B: 11/208</code><br><code>Latin Extended-C: 0/32</code><br><code>Latin Extended-D: 0/193</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A number you can put in a report beats “it looked fine on my screen”. The same script checks a sample text: list each character the cmap lacks.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/" target="_blank" rel="noopener">fontTools documentation ↗</a> · <a href="https://docs.python.org/3/library/unicodedata.html" target="_blank" rel="noopener">Python unicodedata ↗</a></p></div></div>
+  </section>
+
+  <section id="a32s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="32" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Extended-C (32), D (193 assigned in Unicode 15.0) and E (60) hold phonetic, historical and minority-language letters.</li><li>Few fonts cover C, D or E; plan for a font that does.</li><li>The ʻokina (U+02BB) and Vietnamese letters live outside the Latin Extended-A to E blocks.</li><li>Coverage is a number: count the cmap against the assigned code points.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="32" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="33" hidden>
+  <p class="eyebrow">Module 11 · Publishing systems and character sets · Lesson 33</p>
+  <h1>XPP: history and how it composes</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+  <p class="lede">XPP (XML Professional Publisher) turns tagged text into finished pages in large automated batches. This lesson covers where it came from and how it works, so the tool and its vocabulary are familiar before you use it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a33s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> What XPP is</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Composition</b><span>Turning text plus style rules into positioned lines and pages: the job a typesetter used to do by hand.</span></li><li><b>Composition engine</b><span>Software that applies styles such as fonts and page settings to a document and outputs pages.</span></li><li><b>Batch composition</b><span>Composing many pages or documents automatically, without anyone laying out each page.</span></li><li><b>XPP</b><span>XML Professional Publisher: an automated system that composes XML, SGML or tagged text into PostScript and PDF.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A print shop’s typesetter that never sleeps: you hand it marked-up text and a rule book, and it returns finished pages.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Government, legal and technical publishers produce huge, highly structured documents on deadline. Batch composition from XML is how they keep up.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://en.wikipedia.org/wiki/XML_Professional_Publisher" target="_blank" rel="noopener">Wikipedia: XML Professional Publisher ↗</a> · <a href="https://www.rws.com/xpp" target="_blank" rel="noopener">RWS: XPP product page ↗</a></p></div></div>
+  </section>
+
+  <section id="a33s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> A short history</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Timeline</p><div class="bd"><ul class="plain"><li><b>Early 1980s:</b> Xyvision builds a proprietary publishing system, hardware and software together. It is one of the first to combine high-speed batch composition with an interactive page display.</li><li><b>Later:</b> computers get faster, and Xyvision stops making hardware and sells software only.</li><li><b>1990s:</b> Early users include aerospace and defence, plus a product for SEC EDGAR financial filings.</li><li><b>1995:</b> Xyvision becomes the privately owned XyEnterprise.</li><li><b>Later:</b> SDL buys XyEnterprise.</li><li><b>4 November 2020:</b> RWS completes its takeover of SDL. XPP is now an RWS product.</li></ul></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l33-timeline&quot;, &quot;prompt&quot;: &quot;Put XPP’s history in order.&quot;, &quot;zones&quot;: [&quot;Early 1980s&quot;, &quot;1995&quot;, &quot;2000s&quot;, &quot;2020&quot;], &quot;items&quot;: [[&quot;Xyvision: hardware and software&quot;, 0], [&quot;Becomes XyEnterprise&quot;, 1], [&quot;SDL buys XyEnterprise&quot;, 2], [&quot;RWS completes the SDL takeover&quot;, 3]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.rws.com/blog/rws-xpp-evolution-publishing-excellence" target="_blank" rel="noopener">RWS: the evolution of XPP ↗</a> · <a href="https://en.wikipedia.org/wiki/SDL_plc" target="_blank" rel="noopener">Wikipedia: SDL plc ↗</a></p></div></div>
+  </section>
+
+  <section id="a33s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> How it composes</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Style library</b><span>Reusable formatting rules: fonts, sizes, spacing, page layout. The same XML element always gets the same treatment.</span></li><li><b>Page as a file</b><span>XPP stores each page as its own file, so one page can be recomposed without redoing the book.</span></li><li><b>Line as a unit</b><span>A single line can be recomposed on its own.</span></li><li><b>Native XML</b><span>The XML stays intact, so it can be exported again after the pages are made.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A printed book where every page is a loose card in a ring binder. Fix one card and the others stay put.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Legal and loose-leaf publishing (codes, regulations, directories) changes a few pages at a time. Recomposing only what changed is faster and stops page references from drifting.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l33-flow&quot;, &quot;prompt&quot;: &quot;Where does each thing belong: in the XML, in the style library, or in the pages?&quot;, &quot;zones&quot;: [&quot;XML in&quot;, &quot;Style library&quot;, &quot;Pages out&quot;], &quot;items&quot;: [[&quot;Tagged text from authors&quot;, 0], [&quot;A &amp;lt;title&amp;gt; element&quot;, 0], [&quot;Font and size rules&quot;, 1], [&quot;Page layout rules&quot;, 1], [&quot;One file per page&quot;, 2], [&quot;PostScript or PDF&quot;, 2]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://en.wikipedia.org/wiki/XML_Professional_Publisher" target="_blank" rel="noopener">Wikipedia: XML Professional Publisher ↗</a></p></div></div>
+  </section>
+
+  <section id="a33s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Practising without a licence</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>XSL-FO</b><span>A W3C standard for describing pages from XML. Apache FOP is a free engine for it.</span></li><li><b>CSS Paged Media</b><span>CSS rules for printed pages: page size, running heads and page numbers.</span></li><li><b>XPath</b><span>The query language from Lesson 07, used to pick elements out of XML.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>XPP is licensed software and its manuals come from RWS, so this course can’t give you hands-on XPP. The ideas carry over, though: XML in, style rules applied, pages out, then check the fonts in the PDF. A free engine lets you practise those steps.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Learning XPP’s own commands, menus and style syntax. Do that with the real system and RWS’s documentation.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://xmlgraphics.apache.org/fop/" target="_blank" rel="noopener">Apache FOP ↗</a> · <a href="https://www.w3.org/TR/css-page-3/" target="_blank" rel="noopener">W3C: CSS Paged Media ↗</a></p></div></div>
+  </section>
+
+  <section id="a33s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Four short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="33" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>XPP composes XML into PostScript and PDF in automated batches.</li><li>It began at Xyvision in the 1980s and passed through XyEnterprise and SDL to RWS (2020).</li><li>Each page is its own file, so changed pages can be recomposed alone.</li><li>Without a licence, practise the same ideas with XSL-FO or CSS Paged Media.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="33" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="34" hidden>
+  <p class="eyebrow">Module 11 · Publishing systems and character sets · Lesson 34</p>
+  <h1>XPP at GPO: what the job involves</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">GPO is moving its publications from MicroComp, a composition system more than 30 years old, to XPub. This lesson covers what that move involves, where fonts fit in, and how this course matches the work.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a34s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> From MicroComp to XPub</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>GPO</b><span>The U.S. Government Publishing Office: it produces the Congressional Record, Federal Register, bills, public laws and the U.S. Code.</span></li><li><b>MicroComp</b><span>GPO’s older batch composition system: 30 programs of more than 212,000 lines of code and about 700 related tools (2012 figures).</span></li><li><b>XPub</b><span>GPO’s new XML-based publishing system, which replaces MicroComp.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Timeline</p><div class="bd"><ul class="plain"><li><b>2006:</b> Planning for a replacement begins.</li><li><b>2010:</b> GPO issues a request for information.</li><li><b>Fall 2012:</b> Proof of concept with congressional bills, which are already written in XML. The article names XPP from SDL as the new engine.</li><li><b>2019:</b> The 2018 main edition of the U.S. Code (about 60,000 pages in 54 volumes) is the first large-scale job on XPub.</li><li><b>Plan:</b> Move all routine publications to XPub, including the Congressional Record, Federal Register, Public Laws, Congressional Bills, Statutes at Large, and House and Senate Calendars.</li><li><b>2025:</b> The Congressional Record is moving to XPub.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Be careful with one claim. The sources don’t say outright that XPub is built on XPP. The 2012 article names XPP as MicroComp’s replacement, and GPO later names XPub as the replacement, so the link is very likely. Confirm it in an interview.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l34-systems&quot;, &quot;prompt&quot;: &quot;MicroComp or XPub?&quot;, &quot;zones&quot;: [&quot;MicroComp&quot;, &quot;XPub&quot;], &quot;items&quot;: [[&quot;More than 30 years old&quot;, 0], [&quot;30 batch programs, 212,000+ lines&quot;, 0], [&quot;Being replaced&quot;, 0], [&quot;XML-based&quot;, 1], [&quot;508-compliant PDFs&quot;, 1], [&quot;Print, eBook and web from one source&quot;, 1]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.route-fifty.com/emerging-tech/2012/09/new-software-gets-gpo-over-the-xml-hurdle/280965/" target="_blank" rel="noopener">Route Fifty (GCN), 2012: GPO adopts XPP ↗</a> · <a href="https://www.gpo.gov/who-we-are/news-media/news-and-press-releases/gpo-produces-US-code-with-new-digital-publishing-technology" target="_blank" rel="noopener">GPO: U.S. Code produced with XPub ↗</a> · <a href="https://fedtechmagazine.com/article/2025/01/legislative-agencies-adopt-paperless-strategies-publish-and-archive-records" target="_blank" rel="noopener">FedTech, 2025: legislative publishing ↗</a></p></div></div>
+  </section>
+
+  <section id="a34s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> What XPub produces</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>One source, many outputs</b><span>From one XML source, XPub makes print PDFs, eBooks and web content at the same time.</span></li><li><b>Section 508</b><span>The federal accessibility law. XPub is meant to produce 508-compliant PDFs, which screen readers can read correctly.</span></li><li><b>Templates</b><span>Reusable page designs, like XPP’s style library.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A 508-compliant PDF needs fonts whose characters copy and read back correctly. Lesson 35 shows a PDF where they don’t, and how to catch it.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.gpo.gov/who-we-are/news-media/news-and-press-releases/gpo-produces-US-code-with-new-digital-publishing-technology" target="_blank" rel="noopener">GPO: U.S. Code produced with XPub ↗</a> · <a href="https://www.section508.gov/create/pdfs/" target="_blank" rel="noopener">Section508.gov: PDFs ↗</a></p></div></div>
+  </section>
+
+  <section id="a34s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Fonts in XPP: leaving Type 1</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>XPP 9.6.2</b><span>A service pack planned for December 2022 that starts shipping Noto OpenType fonts.</span></li><li><b>XPP 9.7.0</b><span>Planned for 2023. XPP stops shipping Type 1 fonts and their settings files. Existing Type 1 fonts can still be used but are no longer supported.</span></li><li><b>Noto</b><span>Google’s open-source font family that aims to cover every Unicode script.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is the Type 1 retirement from Lessons 06 and 30, inside the actual publishing system. Each font that moves to OpenType must keep its widths, or line and page breaks move. That matters most in documents cited by page, such as the Congressional Record and U.S. Code.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> The exact current XPP version and font list. These come from a 2022 RWS forum plan, so check the latest RWS release notes.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://community.rws.com/product-groups/contenta_publishing_suite/f/xpp_forum/44241/xpp-plan-in-response-to-adobe-type-1-font-notice" target="_blank" rel="noopener">RWS XPP forum: plan for the Adobe Type 1 notice ↗</a> · <a href="https://typenetwork.com/articles/the-end-of-type-1" target="_blank" rel="noopener">Type Network: the end of Type 1 ↗</a></p></div></div>
+  </section>
+
+  <section id="a34s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Where your course fits the job</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Skills to tasks</p><div class="bd"><table class="dt"><tr><th>Task</th><th>Lessons</th></tr><tr><td>Inventory the fonts a publication uses</td><td>04–07, 12</td></tr><tr><td>Convert Type 1 to OpenType and prove the widths kept</td><td>06, 21, 22, 30, the Workbench</td></tr><tr><td>Check character coverage for names and places</td><td>08, 09, 31, 32</td></tr><tr><td>Check kerning and accents survived</td><td>14–16</td></tr><tr><td>Check fonts inside the finished PDF</td><td>35</td></tr><tr><td>Automate the checks across many fonts</td><td>11, 13, 29</td></tr></table></div></div>
+    <div class="blk"><p class="lbl">Questions to ask in an interview</p><div class="bd"><ul class="plain"><li>Which XPP version runs XPub today, and which fonts are still Type 1?</li><li>Are line and page breaks legally referenced in any publication?</li><li>Who owns the font specs and style library?</li><li>How are 508 checks done on the output PDFs?</li><li>Which character sets must the fonts cover, for example tribal and territorial names?</li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Good questions show you understand the work, and the answers tell you what to study next.</p></div></div>
+  </section>
+
+  <section id="a34s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="34" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>GPO is replacing MicroComp (30 programs, over 212,000 lines) with XPub.</li><li>The U.S. Code (about 60,000 pages in 54 volumes) was XPub’s first large job.</li><li>XPP planned to drop Type 1 fonts for OpenType (Noto) in 9.6.2 and 9.7.0.</li><li>Your course covers the inventory, conversion, coverage and PDF checks this work needs.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="34" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="35" hidden>
+  <p class="eyebrow">Module 11 · Publishing systems and character sets · Lesson 35</p>
+  <h1>Capstone: a full font migration</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 3 of 3"><b>Must know</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span></p>
+  <p class="lede">Lesson 30 proved a converted font matches the original. This capstone goes further, from font to published page: can the font set real federal text, and does the PDF hold up for print, search and screen readers?</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a35s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> The brief</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Sample text</b><span>Real names the font must set: Hawaiʻi · Lānaʻi · Kahoʻolawe · Nguyễn · Łódź · Ștefan · Dvořák · İzmir.</span></li><li><b>Fallback</b><span>When a font lacks a character, the software quietly uses another font for it.</span></li><li><b>Round trip</b><span>Copy the text back out of the PDF and check it matches what went in.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A dress rehearsal: the font has passed its exams (Lesson 30). Now see how it does on stage.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font can pass every width check and still fail on its first page of real names.</p></div></div>
+  </section>
+
+  <section id="a35s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Coverage against the sample</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Run the Lesson 32 script with the sample line:</p><p><code>NimbusRoman: missing ʻ U+02BB, ễ U+1EC5</code><br><code>Times Roman: missing none</code><br><code>Helvetica: missing none</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Two missing characters is two names that won’t print correctly. Finding them before printing costs a minute. Finding them in a printed Federal Register is a correction notice.</p></div></div>
+  </section>
+
+  <section id="a35s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> What a missing glyph does to the PDF</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 3 of 3"><b>Must know</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">The sample set in Nimbus Roman OTF and printed to PDF by Chromium, then checked with <code>pdffonts names.pdf</code>:</p><p><code>name                         type          emb sub uni</code><br><code>AAAAAA+NimbusRoman-Regular   Type 3        yes yes yes</code><br><code>BAAAAA+Times-Roman           CID TrueType  yes yes yes</code></p><p class="small muted">Then <code>pdftotext names.pdf -</code>:</p><p><code>ʻ</code><br><code>ʻ</code><br><code>ʻ</code><br><code>ễ</code><br><code>Hawai i · Lāna i · Kaho olawe · Nguy n · Łódź · Ștefan …</code></p></div></div>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Silent fallback</b><span>Times-Roman appears in the PDF even though only Nimbus was asked for. It supplied the ʻ and ễ.</span></li><li><b>Broken reading order</b><span>The fallback letters come out separately at the top, so “Hawaiʻi” reads as “Hawai i”. Search and screen readers get it wrong too.</span></li><li><b>Type 3</b><span>Chromium turned the OpenType font into a Type 3 font. Type 3 is a simple, older PDF font form, which some print and archive checks reject.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is a Section 508 problem, not just a looks problem. The page looks almost right, but the text underneath is wrong.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://manpages.debian.org/testing/poppler-utils/pdffonts.1.en.html" target="_blank" rel="noopener">Poppler pdffonts manual ↗</a></p></div></div>
+  </section>
+
+  <section id="a35s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Fix it and prove it</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 3 of 3"><b>Must know</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Option 1: add glyphs</b><span>Draw the ʻokina (often a turned comma, like ‘) and map it to U+02BB in cmap (Lesson 09). Build ễ from e, a circumflex and a tilde with mark anchors (Lesson 15).</span></li><li><b>Option 2: change font</b><span>Use a font that covers the set, such as Noto or Times in this test, and repeat Lesson 30’s width checks against it.</span></li><li><b>Waiver</b><span>A written exception: what is missing, why it is acceptable, and who agreed.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Evidence pack checklist</p><div class="bd"><ul class="plain"><li>Coverage report: 0 sample characters missing.</li><li><code>pdffonts</code>: only the fonts you chose, all <b>emb yes</b>, <b>uni yes</b>, none Type 3.</li><li><code>pdftotext</code>: output matches the source text exactly.</li><li>Widths: Lesson 30’s comparison, 0 differences or each one waived.</li><li>Validation: Font Bakery results with each FAIL fixed or waived.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Your evidence pack is the deliverable: someone else can rerun every check and get the same numbers.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l35-tools&quot;, &quot;prompt&quot;: &quot;Which check answers each question?&quot;, &quot;zones&quot;: [&quot;Coverage script&quot;, &quot;pdffonts&quot;, &quot;pdftotext&quot;, &quot;Width comparison (Lesson 30)&quot;], &quot;items&quot;: [[&quot;Is ʻ (U+02BB) in the font?&quot;, 0], [&quot;Did a fallback font sneak in?&quot;, 1], [&quot;Is every font embedded?&quot;, 1], [&quot;Is any font Type 3?&quot;, 1], [&quot;Does Hawaiʻi copy back as Hawaiʻi?&quot;, 2], [&quot;Will line breaks move?&quot;, 3]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.section508.gov/create/pdfs/" target="_blank" rel="noopener">Section508.gov: PDFs ↗</a> · <a href="https://fontbakery.readthedocs.io/" target="_blank" rel="noopener">Font Bakery ↗</a></p></div></div>
+  </section>
+
+  <section id="a35s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="35" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Check coverage against real sample text, not just the alphabet.</li><li>A missing glyph brings in a fallback font and breaks copy, search and screen readers.</li><li>pdffonts shows every font in a PDF; pdftotext shows the text underneath.</li><li>Fix by adding glyphs or changing fonts, then rerun every check for the evidence pack.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="35" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
@@ -2476,6 +2762,6 @@
 </section>
 
 </main>
-<script src="app.js?v=1797026212"></script>
+<script src="app.js?v=1797027109"></script>
 </body>
 </html>
