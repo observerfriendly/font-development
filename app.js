@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -68,9 +68,9 @@
     '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 00', sections: ['The UFO format', 'Reading a .glif', 'Designspace files', 'Managing sources', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'note', icons: ['note', 'pen', 'grid', 'check', 'check'] },
     '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 00', sections: ['Fontmake basics', 'The compilation pipeline', 'Build options that matter', 'Checking the build', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'stamp', icons: ['stamp', 'list', 'pen', 'check', 'check'] },
     '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 00', sections: ['Font Bakery', 'Reading the results', 'Triage: what blocks a release', 'A validation workflow', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check'] },
-    '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 08', sections: ['What is HarfBuzz', 'Shaping pipeline', 'Script shaping', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'hand', icons: ['hand', 'lever', 'pen', 'hand', 'check', 'note'] },
-    '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 08', sections: ['Clusters', 'Advance widths', 'Glyph positioning', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'lsb', 'rsb', 'hand', 'check', 'note'] },
-    '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 09', sections: ['Rasterization', 'Hinting basics', 'Grid fitting', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'dot', 'hand', 'check', 'note'] },
+    '23': { label: 'Lesson 23', short: 'L23', title: LESSONS[22], crumb: 'Module 00', sections: ['What HarfBuzz is', 'The shaping pipeline', 'Script-specific shaping', 'Shaping as a test tool', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'hand', icons: ['hand', 'list', 'pen', 'check', 'check'] },
+    '24': { label: 'Lesson 24', short: 'L24', title: LESSONS[23], crumb: 'Module 00', sections: ['Clusters', 'Advances', 'Offsets', 'Glyph extents', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'crosshair', icons: ['crosshair', 'rsb', 'lsb', 'bounds', 'check'] },
+    '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 00', sections: ['Rasterization', 'Hinting basics', 'Grid fitting changes widths', 'Print vs screen', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'rsb', 'check', 'check'] },
     '26': { label: 'Lesson 26', short: 'L26', title: LESSONS[25], crumb: 'Module 09', sections: ['Subsetting', 'Unicode range', 'Subset strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lsb', icons: ['lsb', 'dot', 'pen', 'hand', 'check', 'note'] },
     '27': { label: 'Lesson 27', short: 'L27', title: LESSONS[26], crumb: 'Module 09', sections: ['Loading strategies', 'Font display', 'Performance metrics', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'flag', icons: ['flag', 'pen', 'check', 'hand', 'check', 'note'] },
     '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 10', sections: ['Generative design', 'Parameter systems', 'Typography as code', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'play', icons: ['play', 'grid', 'pen', 'hand', 'check', 'note'] },
@@ -434,6 +434,27 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '25': [
+      { q: 'At 12 px, Lato’s unhinted H advance is 9.156 px. What is the hinted advance?', a: 9, why: 'Rounded to 9.0 px.' },
+      { q: '100 H’s: 915.6 px unhinted, 900 px hinted. How many whole pixels of drift?', a: 15, why: '915.6 − 900 = 15.6, so 15 whole pixels (about 16).' },
+      { q: 'The 1-bit H at 12 px is how many rows tall?', a: 8, why: '8 rows in the bitmap.' },
+      { q: 'How many values does Lato’s cvt table hold?', a: 115, why: 'cvt: 115 values.' },
+      { q: 'Lato’s em is 2000 units and the size is 12 ppem. How many font units per pixel? (round)', a: 167, why: '2000 ÷ 12 = 166.7, about 167.' }
+    ],
+    '24': [
+      { q: 'In “office”, the ffi glyph has cluster 1 and the next glyph has cluster 4. How many characters does ffi cover?', a: 3, why: '4 − 1 = 3.' },
+      { q: 'Add the advances 1112 + 1775 + 937 + 1056.', a: 4880, why: '= 4880 units.' },
+      { q: 'fi’s advance is 1145 and its ink starts at 49 and is 945 wide. How much space is left on the right?', a: 151, why: '1145 − 49 − 945 = 151.' },
+      { q: '“fifty” is 5 characters and shapes to 3 glyphs. How many fewer?', a: 2, why: 'fi saves 1, ft saves 1.' },
+      { q: 'A mark has offset @-99,0 and advance 0. How far does the pen move after it?', a: 0, why: 'Advance 0: the pen stays put.' }
+    ],
+    '23': [
+      { q: '“Wave” totals 4,991 units with kerning and 5,153 without. How many units does kerning save?', a: 162, why: '5153 − 4991 = 162.' },
+      { q: 'How many glyphs does “Wave” shape to?', a: 4, why: 'W, a, v, e.' },
+      { q: 'Lato’s em is 2000 units. At 20 px, how many pixels wide is “Wave” with kerning? (round to whole pixels)', a: 50, why: '4991 × 20 ÷ 2000 = 49.9, about 50 px.' },
+      { q: 'Which glyph ID does e + combining acute become in Lato?', a: 2256, why: 'Normalization composes it to é, glyph 2256 (Lesson 08).' },
+      { q: 'How many pipeline steps are listed: segment, normalize, cmap, GSUB, GPOS?', a: 5, why: 'Five.' }
+    ],
     '22': [
       { q: 'Font Bakery ran 127 checks on Lato. 68 passed and 43 were skipped. How many produced FAIL, WARN or INFO?', a: 16, why: '127 − 68 − 43 = 16 (5 + 7 + 4).' },
       { q: 'How many FAILs did Lato get?', a: 5, why: 'FAIL: 5.' },

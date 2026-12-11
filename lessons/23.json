@@ -1,0 +1,42 @@
+{
+  "n": 23, "readMin": 5, "rowIcon": "hand", "pill": ["must", 2],
+  "lede": "By the end you will be able to explain what a shaping engine does between text and pixels, and run HarfBuzz to see it.",
+  "sections": [
+    {"title": "What HarfBuzz is", "icon": "hand", "pill": ["must", 1], "blocks": [
+      ["words", [["Shaping engine", "Software that turns characters plus a font into positioned glyphs."], ["HarfBuzz", "The open-source shaping engine used by Chrome, Firefox, Android, LibreOffice and many publishing tools."], ["Glyph run", "The output: a list of glyph IDs, each with an advance and an offset."]]],
+      ["think", "A translator between the writer and the printer. The writer hands over words; the printer needs exact pieces of type in exact places."],
+      ["real", "<p><code>hb-shape --version</code> → <code>HarfBuzz 15.2.0</code><br><code>hb-shape Lato-Regular.ttf \"Wave\"</code><br><code>[gid41=0+1958 | gid45=1+973 | gid136=2+1004 | gid59=3+1056]</code></p>"],
+      ["why", "Every lesson since 14 has used it: GSUB, GPOS, Arabic, Devanagari. If two systems shape the same text differently, layouts differ even with the same font."],
+      ["draw", ["Draw three boxes in a row: text, HarfBuzz, glyph run.", "Under the last box, write “ID = cluster + advance”."]],
+      ["source", [["HarfBuzz manual", "https://harfbuzz.github.io/"]]]
+    ]},
+    {"title": "The shaping pipeline", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["Segment", "Text split into runs of one script, direction and language."], ["Normalize", "Composing or decomposing characters to match the font, such as e + ◌́ → é."], ["Map, substitute, position", "cmap (Lesson 09), then GSUB (14), then GPOS (15)."]]],
+      ["think", "A kitchen line: sort the order, prep the ingredients, cook, then plate. Each step uses a different table."],
+      ["real", "<p class=\"small muted\">“Wave”, kerning on vs off (advances in font units):</p><p><code>kern on&nbsp;: 1958 + 973 + 1004 + 1056 = 4991</code><br><code>kern off: 2071 + 994 + 1032 + 1056 = 5153</code></p><p class=\"small muted\">And e + combining acute became the ready-made é (glyph 2256) during normalization.</p>"],
+      ["why", "Knowing the order lets you debug: a wrong glyph is a cmap or GSUB problem; a wrong gap is GPOS."],
+      ["draw", ["Draw five steps: segment, normalize, cmap, GSUB, GPOS.", "Write one example from this course under each."]]
+    ]},
+    {"title": "Script-specific shaping", "icon": "pen", "pill": ["good", 2], "blocks": [
+      ["words", [["Shaper", "HarfBuzz’s rules for one script family: Arabic, Indic, Myanmar, Universal (USE), and a default."], ["Script and direction", "Guessed from the text, or set with <code>--script=arab --direction=rtl</code>."]]],
+      ["think", "Different choreographers for different dances (Lesson 10). HarfBuzz picks the right one from the script."],
+      ["why", "When a composition system sets Arabic or Devanagari wrongly but a browser gets it right, the cause is often a missing or older shaper, not the font."],
+      ["skip", "How each shaper orders its features, and the Universal Shaping Engine’s categories."],
+      ["source", [["HarfBuzz: shaping concepts", "https://harfbuzz.github.io/shaping-concepts.html"]]]
+    ]},
+    {"title": "Shaping as a test tool", "icon": "check", "pill": ["must", 2], "blocks": [
+      ["words", [["Golden output", "A saved glyph run that is known to be correct."], ["Shaping diff", "Comparing today’s glyph runs with the golden ones."]]],
+      ["think", "A fingerprint of the text in this font. If the fingerprint changes, something in the font changed."],
+      ["why", "Shape a fixed list of test strings with the old and new font and compare the runs. Same glyphs and same total advance means the conversion preserved shaping and spacing."],
+      ["draw", ["Write two glyph runs for “Wave” one above the other.", "Circle any number that differs.", "Write “4991 = 4991?” beside them."]]
+    ]}
+  ],
+  "recap": ["HarfBuzz turns characters into positioned glyphs.", "Pipeline: segment, normalize, cmap, GSUB, GPOS.", "Each script family has its own shaper.", "Saved glyph runs make a precise regression test."],
+  "quiz": [
+    {"q": "“Wave” totals 4,991 units with kerning and 5,153 without. How many units does kerning save?", "a": 162, "why": "5153 − 4991 = 162."},
+    {"q": "How many glyphs does “Wave” shape to?", "a": 4, "why": "W, a, v, e."},
+    {"q": "Lato’s em is 2000 units. At 20 px, how many pixels wide is “Wave” with kerning? (round to whole pixels)", "a": 50, "why": "4991 × 20 ÷ 2000 = 49.9, about 50 px."},
+    {"q": "Which glyph ID does e + combining acute become in Lato?", "a": 2256, "why": "Normalization composes it to é, glyph 2256 (Lesson 08)."},
+    {"q": "How many pipeline steps are listed: segment, normalize, cmap, GSUB, GPOS?", "a": 5, "why": "Five."}
+  ]
+}

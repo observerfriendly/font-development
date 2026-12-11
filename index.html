@@ -1704,6 +1704,179 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="22" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="23" hidden>
+  <p class="eyebrow">Module 08 · Text rendering · Lesson 23</p>
+  <h1>HarfBuzz and text shaping</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to explain what a shaping engine does between text and pixels, and run HarfBuzz to see it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a23s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> What HarfBuzz is</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Shaping engine</b><span>Software that turns characters plus a font into positioned glyphs.</span></li><li><b>HarfBuzz</b><span>The open-source shaping engine used by Chrome, Firefox, Android, LibreOffice and many publishing tools.</span></li><li><b>Glyph run</b><span>The output: a list of glyph IDs, each with an advance and an offset.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A translator between the writer and the printer. The writer hands over words; the printer needs exact pieces of type in exact places.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>hb-shape --version</code> → <code>HarfBuzz 15.2.0</code><br><code>hb-shape Lato-Regular.ttf "Wave"</code><br><code>[gid41=0+1958 | gid45=1+973 | gid136=2+1004 | gid59=3+1056]</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Every lesson since 14 has used it: GSUB, GPOS, Arabic, Devanagari. If two systems shape the same text differently, layouts differ even with the same font.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw three boxes in a row: text, HarfBuzz, glyph run.</li><li>Under the last box, write “ID = cluster + advance”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/" target="_blank" rel="noopener">HarfBuzz manual ↗</a></p></div></div>
+  </section>
+
+  <section id="a23s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> The shaping pipeline</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Segment</b><span>Text split into runs of one script, direction and language.</span></li><li><b>Normalize</b><span>Composing or decomposing characters to match the font, such as e + ◌́ → é.</span></li><li><b>Map, substitute, position</b><span>cmap (Lesson 09), then GSUB (14), then GPOS (15).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A kitchen line: sort the order, prep the ingredients, cook, then plate. Each step uses a different table.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">“Wave”, kerning on vs off (advances in font units):</p><p><code>kern on&nbsp;: 1958 + 973 + 1004 + 1056 = 4991</code><br><code>kern off: 2071 + 994 + 1032 + 1056 = 5153</code></p><p class="small muted">And e + combining acute became the ready-made é (glyph 2256) during normalization.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Knowing the order lets you debug: a wrong glyph is a cmap or GSUB problem; a wrong gap is GPOS.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw five steps: segment, normalize, cmap, GSUB, GPOS.</li><li>Write one example from this course under each.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a23s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Script-specific shaping</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Shaper</b><span>HarfBuzz’s rules for one script family: Arabic, Indic, Myanmar, Universal (USE), and a default.</span></li><li><b>Script and direction</b><span>Guessed from the text, or set with <code>--script=arab --direction=rtl</code>.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Different choreographers for different dances (Lesson 10). HarfBuzz picks the right one from the script.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When a composition system sets Arabic or Devanagari wrongly but a browser gets it right, the cause is often a missing or older shaper, not the font.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> How each shaper orders its features, and the Universal Shaping Engine’s categories.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/shaping-concepts.html" target="_blank" rel="noopener">HarfBuzz: shaping concepts ↗</a></p></div></div>
+  </section>
+
+  <section id="a23s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Shaping as a test tool</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Golden output</b><span>A saved glyph run that is known to be correct.</span></li><li><b>Shaping diff</b><span>Comparing today’s glyph runs with the golden ones.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A fingerprint of the text in this font. If the fingerprint changes, something in the font changed.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Shape a fixed list of test strings with the old and new font and compare the runs. Same glyphs and same total advance means the conversion preserved shaping and spacing.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write two glyph runs for “Wave” one above the other.</li><li>Circle any number that differs.</li><li>Write “4991 = 4991?” beside them.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a23s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="23" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>HarfBuzz turns characters into positioned glyphs.</li><li>Pipeline: segment, normalize, cmap, GSUB, GPOS.</li><li>Each script family has its own shaper.</li><li>Saved glyph runs make a precise regression test.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="23" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="24" hidden>
+  <p class="eyebrow">Module 08 · Text rendering · Lesson 24</p>
+  <h1>Clusters, advances and positioning</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to read clusters, advances and offsets in a glyph run, and use them to measure and map text exactly.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a24s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Clusters</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Cluster</b><span>The index of the first character a glyph came from. Glyphs and characters that belong together share a cluster.</span></li><li><b>Many to one</b><span>A ligature: several characters, one glyph (Lesson 14).</span></li><li><b>One to many</b><span>A mark glyph that shares its base letter’s cluster.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Luggage tags. Every glyph carries a tag saying which characters it belongs to, even after merging and reordering.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>office → [o=0 | uniFB03=1 | c=4 | e=5]</code>: the ffi glyph covers characters 1, 2 and 3<br><code>x + ◌́ + y → [x=0 | acutecomb=0 | y=2]</code>: the accent shares the x’s cluster</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Cursor movement, selection, search highlighting and hyphenation all need to know which characters each glyph stands for. Clusters are that link.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write o f f i c e with indexes 0 to 5.</li><li>Draw the 4 glyphs below and connect each to its characters.</li><li>Label the ffi glyph’s tag “1 (covers 1–3)”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/clusters.html" target="_blank" rel="noopener">HarfBuzz: clusters ↗</a></p></div></div>
+  </section>
+
+  <section id="a24s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Advances</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>x_advance</b><span>How far the pen moves after this glyph: the width from hmtx, changed by any kerning.</span></li><li><b>Line width</b><span>The sum of all advances in the line.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Footsteps. Add up the steps and you know how far you walked.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>office → 1112 + 1775 + 937 + 1056 = 4880 units</code> (Lato, kerning and ligatures on)</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Line breaking is just adding advances until the line is full. If the sum changes, the breaks change: this is the measurement behind every “did the pages move?” check.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw four footsteps with the numbers 1112, 1775, 937, 1056.</li><li>Write the total under them: 4880.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a24s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Offsets</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>x_offset, y_offset</b><span>Where this glyph is drawn relative to the pen, without moving the pen.</span></li><li><b>Zero advance</b><span>Marks usually have advance 0 so the next letter doesn’t move.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Leaning without stepping: you can reach sideways without moving your feet.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>acutecomb@-99,0+0</code>: drawn 99 units left, pen doesn’t move</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Offsets never change line length, so they can’t cause reflow. Advances can. When comparing fonts, check both, but expect line breaks to depend only on advances.</p></div></div>
+  </section>
+
+  <section id="a24s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Glyph extents</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Extents</b><span>A glyph’s ink box: x and y bearing, width and height (Lesson 02’s ink bounds).</span></li><li><b>--show-extents</b><span>hb-shape option that prints them as &lt;x_bearing, y_bearing, width, height&gt;.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The footprint of each step, not just its length.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>hb-shape Lato-Regular.ttf "fifty" --show-extents</code><br><code>[fi=0+1145 &lt;49,1471,945,-1471&gt; | f_t=2+1369 &lt;47,1454,1302,-1470&gt; | y=4+1031 &lt;21,1013,994,-1356&gt;]</code></p><p class="small muted">Lato even has an ft ligature: “fifty” is 5 characters, 3 glyphs.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Extents tell you whether ink reaches past the advance, which matters for clipping, tight layouts and accents on capitals.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw the fi glyph’s box 945 wide inside an advance of 1145.</li><li>Label the left bearing 49 and the space left on the right.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a24s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="24" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Clusters link each glyph back to its characters.</li><li>Advances add up to the line width and drive line breaks.</li><li>Offsets move a glyph without moving the pen.</li><li>Extents give each glyph’s ink box.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="24" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="25" hidden>
+  <p class="eyebrow">Module 08 · Text rendering · Lesson 25</p>
+  <h1>Rasterization and hinting</h1>
+  <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to explain how outlines become pixels, what hinting changes, and why it can change text width on screen.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a25s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Rasterization</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Rasterizer</b><span>Software that fills an outline into pixels. FreeType is the common open-source one.</span></li><li><b>Pixels per em (ppem)</b><span>The font size in pixels. At 12 ppem, Lato’s 2000-unit em is 12 pixels tall.</span></li><li><b>Antialiasing</b><span>Grey edge pixels that smooth the shape.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Tracing a drawing onto graph paper: the smaller the squares, the closer the copy.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s H at 12 px, rendered 1-bit by FreeType 2.13.2:</p><p><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>███████</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code><br><code>█·····█</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>At small sizes a letter has only a few pixels. Where the outline’s edges fall on the grid decides whether a stem is one crisp pixel or two blurry half-pixels.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an 8 × 8 grid.</li><li>Fill in the H from the output above.</li><li>Mark the crossbar row.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://freetype.org/freetype2/docs/glyphs/" target="_blank" rel="noopener">FreeType: glyph conventions ↗</a></p></div></div>
+  </section>
+
+  <section id="a25s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Hinting basics</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Hinting</b><span>Instructions in the font that nudge outlines onto the pixel grid at small sizes.</span></li><li><b>fpgm, prep, cvt</b><span>TrueType hinting tables: shared functions, setup program, and control values such as standard stem widths.</span></li><li><b>gasp</b><span>Says, per size range, whether to use hinting and smoothing.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A tailor adjusting a suit to the wearer: the pattern is the same, but seams move so it sits right.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s hinting tables (FontTools):</p><p><code>fpgm 2,967 bytes · prep 185 bytes · cvt 115 values</code><br><code>gasp {65535: 15}</code>: all sizes, all four flags on</p><p class="small muted">The <code>&lt;instructions&gt;</code> block you skipped in Lesson 07 is the per-glyph part.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Type 1 fonts carry hints in a different form (Lesson 06). Converting to TrueType outlines means hinting must be redone or auto-generated, or small text on screen changes.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Writing TrueType instructions, and autohinters such as ttfautohint.</p></div></div>
+  </section>
+
+  <section id="a25s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Grid fitting changes widths</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Grid fitting</b><span>Rounding positions and widths to whole pixels.</span></li><li><b>Hinted advance</b><span>The advance after rounding; it can differ from the outline’s true width.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Rounding prices to the nearest pound: each item is a little off, and a long receipt drifts.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s H, FreeType, hinted vs unhinted advance:</p><p><code>9 px:&nbsp; 7.0 vs 6.875</code><br><code>12 px: 9.0 vs 9.156 · height 8 rows vs 9</code><br><code>16 px: 12.0 vs 12.219</code><br><code>48 px: 37.0 vs 36.641</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>100 H’s at 12 px: 900 px hinted, 915.6 px unhinted. Screen previews can break lines differently from print, which uses unrounded widths. Judge line breaks on the print path.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a ruler from 0 to 10 px.</li><li>Mark 9.156 and 9.0 on it.</li><li>Write “× 100 = 15.6 px drift”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a25s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Print vs screen</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Device independent</b><span>Layout done in font units, not pixels. Print and PDF work this way.</span></li><li><b>Resolution</b><span>Print has many more dots per inch, so hinting matters much less.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A pencil sketch vs a mosaic. The sketch keeps every curve; the mosaic has to choose tiles.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>For a publishing migration, accept on device-independent widths (Lessons 13 and 24). Use hinted screen output only to check readability, never to measure line breaks.</p></div></div>
+  </section>
+
+  <section id="a25s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="25" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A rasterizer fills outlines into pixels at a given ppem.</li><li>Hinting nudges outlines to the grid using fpgm, prep, cvt and per-glyph instructions.</li><li>Grid fitting rounds advances, so screen widths can differ from print.</li><li>Measure layout in font units; use screen rendering for readability.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="25" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
