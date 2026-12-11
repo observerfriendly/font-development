@@ -1173,6 +1173,66 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="13" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="14" hidden>
+  <p class="eyebrow">Module 05 · OpenType intelligence · Lesson 14</p>
+  <h1>GSUB and glyph substitution</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to say what GSUB swaps, read a font’s feature list, and prove with a shaping engine that a feature works.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a14s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> What GSUB does</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>GSUB</b><span>The glyph substitution table. It swaps glyphs for other glyphs after cmap has done its work.</span></li><li><b>Ligature</b><span>Several glyphs replaced by one, such as f + f + i → ffi.</span></li><li><b>Alternate</b><span>One glyph replaced by another drawing of the same character, such as an old-style figure.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A stage manager swapping actors between scenes. The script (the characters) never changes; who appears on stage does.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz shaping “office” with Lato Regular:</p><p><code>liga on&nbsp;: [o | uniFB03=1 | c=4 | e=5]</code> → 4 glyphs<br><code>liga off: [o | f | f | i | c | e]</code> → 6 glyphs</p><p class="small muted">The ffi ligature’s cluster is 1 and the next glyph starts at 4, so one glyph stands for three characters.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The text still says o-f-f-i-c-e. Search, copy and paste use the characters; only the drawing changes. That’s also why glyphs with no codepoint (Lesson 08) can still appear.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write o f f i c e as six boxes.</li><li>Draw a bracket over f f i and an arrow down to one box labelled ffi.</li><li>Write “6 characters → 4 glyphs”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/gsub" target="_blank" rel="noopener">Microsoft: GSUB ↗</a></p></div></div>
+  </section>
+
+  <section id="a14s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Scripts, features and lookups</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Script tag</b><span>Which writing system the rules are for: latn, grek, cyrl, or DFLT as the default.</span></li><li><b>Feature tag</b><span>A four-letter name for a typographic job: liga ligatures, onum old-style figures, frac fractions.</span></li><li><b>Lookup</b><span>The actual list of swaps. A feature points to one or more lookups.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A restaurant menu. The script is the cuisine, the feature is a dish, the lookups are the recipe steps.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular’s GSUB, read with FontTools:</p><p><code>scripts: DFLT cyrl grek latn</code><br><code>20 features: calt case dlig dnom frac liga lnum numr onum ordn pnum salt sinf ss01–ss04 subs sups tnum</code><br><code>41 lookups</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Feature support is a font’s promise. If a job needs small caps, check the list: Lato has no smcp, so asking for it changes nothing (HarfBuzz returns “Hello” unchanged).</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a tree: GSUB at the top, then latn, then liga and onum, then a lookup box under each.</li><li>Write one example swap inside each lookup box.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a14s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Lookup types</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Type 1, single</b><span>One glyph to one glyph: 1 → old-style 1.</span></li><li><b>Type 4, ligature</b><span>Several glyphs to one: f f i → ffi.</span></li><li><b>Type 6, chaining context</b><span>A swap that happens only when certain glyphs come before or after.</span></li><li><b>Type 7, extension</b><span>A wrapper that lets big fonts store lookups further away. It holds one of the other types.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Kinds of stage cue: a straight swap, a merge, and a swap that only happens when a particular actor is standing next to you.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s 41 lookups are all wrapped in type 7. Unwrapped:</p><p><code>type 1 (single): 23 · type 6 (chaining context): 15 · type 4 (ligature): 3</code></p><p class="small muted">With onum on, “123” becomes glyph00382, glyph00383, glyph00384. With frac on, “1/2” becomes three glyphs: numerator, fraction slash, denominator.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When a feature misbehaves, the lookup type tells you where to look: a wrong single swap is a one-line fix, a context rule needs its before and after glyphs checked.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Types 2 (multiple), 3 (alternate), 5 (context) and 8 (reverse chaining), and how lookup flags skip marks.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw three boxes: 1 → 1, 3 → 1, and 1 → 1 “only if”.</li><li>Label them single, ligature, chaining context.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a14s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Proving a feature works</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>hb-shape</b><span>HarfBuzz’s command. It prints the glyphs a run of text becomes, with features on or off.</span></li><li><b>--features</b><span>Turns features on (onum) or off (-liga) for one run.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A dress rehearsal: you don’t trust the cue sheet until you’ve watched the swap happen on stage.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p><code>hb-shape Lato-Regular.ttf "office"</code>, then <code>hb-shape Lato-Regular.ttf "office" --features=-liga</code>. Compare the glyph counts.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>After a conversion, run the same strings through both fonts. If the old font made a ligature and the new one doesn’t, a feature was lost even though every codepoint is still mapped.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/utilities.html" target="_blank" rel="noopener">HarfBuzz: utilities ↗</a></p></div></div>
+  </section>
+
+  <section id="a14s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="14" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>GSUB swaps glyphs; the characters in the text stay the same.</li><li>Script → feature → lookups is the chain to follow.</li><li>Lookup types: single (1), ligature (4) and chaining context (6) are the common ones; type 7 is a wrapper.</li><li>Prove a feature with hb-shape, on and off, in old and new fonts.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="14" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

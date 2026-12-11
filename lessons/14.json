@@ -1,0 +1,44 @@
+{
+  "n": 14, "readMin": 5, "rowIcon": "lever", "pill": ["must", 2],
+  "lede": "By the end you will be able to say what GSUB swaps, read a font’s feature list, and prove with a shaping engine that a feature works.",
+  "sections": [
+    {"title": "What GSUB does", "icon": "lever", "pill": ["must", 1], "blocks": [
+      ["words", [["GSUB", "The glyph substitution table. It swaps glyphs for other glyphs after cmap has done its work."], ["Ligature", "Several glyphs replaced by one, such as f + f + i → ffi."], ["Alternate", "One glyph replaced by another drawing of the same character, such as an old-style figure."]]],
+      ["think", "A stage manager swapping actors between scenes. The script (the characters) never changes; who appears on stage does."],
+      ["real", "<p class=\"small muted\">HarfBuzz shaping “office” with Lato Regular:</p><p><code>liga on&nbsp;: [o | uniFB03=1 | c=4 | e=5]</code> → 4 glyphs<br><code>liga off: [o | f | f | i | c | e]</code> → 6 glyphs</p><p class=\"small muted\">The ffi ligature’s cluster is 1 and the next glyph starts at 4, so one glyph stands for three characters.</p>"],
+      ["why", "The text still says o-f-f-i-c-e. Search, copy and paste use the characters; only the drawing changes. That’s also why glyphs with no codepoint (Lesson 08) can still appear."],
+      ["draw", ["Write o f f i c e as six boxes.", "Draw a bracket over f f i and an arrow down to one box labelled ffi.", "Write “6 characters → 4 glyphs”."]],
+      ["source", [["Microsoft: GSUB", "https://learn.microsoft.com/en-us/typography/opentype/spec/gsub"]]]
+    ]},
+    {"title": "Scripts, features and lookups", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["Script tag", "Which writing system the rules are for: latn, grek, cyrl, or DFLT as the default."], ["Feature tag", "A four-letter name for a typographic job: liga ligatures, onum old-style figures, frac fractions."], ["Lookup", "The actual list of swaps. A feature points to one or more lookups."]]],
+      ["think", "A restaurant menu. The script is the cuisine, the feature is a dish, the lookups are the recipe steps."],
+      ["real", "<p class=\"small muted\">Lato Regular’s GSUB, read with FontTools:</p><p><code>scripts: DFLT cyrl grek latn</code><br><code>20 features: calt case dlig dnom frac liga lnum numr onum ordn pnum salt sinf ss01–ss04 subs sups tnum</code><br><code>41 lookups</code></p>"],
+      ["why", "Feature support is a font’s promise. If a job needs small caps, check the list: Lato has no smcp, so asking for it changes nothing (HarfBuzz returns “Hello” unchanged)."],
+      ["draw", ["Draw a tree: GSUB at the top, then latn, then liga and onum, then a lookup box under each.", "Write one example swap inside each lookup box."]]
+    ]},
+    {"title": "Lookup types", "icon": "grid", "pill": ["good", 2], "blocks": [
+      ["words", [["Type 1, single", "One glyph to one glyph: 1 → old-style 1."], ["Type 4, ligature", "Several glyphs to one: f f i → ffi."], ["Type 6, chaining context", "A swap that happens only when certain glyphs come before or after."], ["Type 7, extension", "A wrapper that lets big fonts store lookups further away. It holds one of the other types."]]],
+      ["think", "Kinds of stage cue: a straight swap, a merge, and a swap that only happens when a particular actor is standing next to you."],
+      ["real", "<p class=\"small muted\">Lato’s 41 lookups are all wrapped in type 7. Unwrapped:</p><p><code>type 1 (single): 23 · type 6 (chaining context): 15 · type 4 (ligature): 3</code></p><p class=\"small muted\">With onum on, “123” becomes glyph00382, glyph00383, glyph00384. With frac on, “1/2” becomes three glyphs: numerator, fraction slash, denominator.</p>"],
+      ["why", "When a feature misbehaves, the lookup type tells you where to look: a wrong single swap is a one-line fix, a context rule needs its before and after glyphs checked."],
+      ["skip", "Types 2 (multiple), 3 (alternate), 5 (context) and 8 (reverse chaining), and how lookup flags skip marks."],
+      ["draw", ["Draw three boxes: 1 → 1, 3 → 1, and 1 → 1 “only if”.", "Label them single, ligature, chaining context."]]
+    ]},
+    {"title": "Proving a feature works", "icon": "hand", "pill": ["must", 2], "blocks": [
+      ["words", [["hb-shape", "HarfBuzz’s command. It prints the glyphs a run of text becomes, with features on or off."], ["--features", "Turns features on (onum) or off (-liga) for one run."]]],
+      ["think", "A dress rehearsal: you don’t trust the cue sheet until you’ve watched the swap happen on stage."],
+      ["setup", "<code>hb-shape Lato-Regular.ttf \"office\"</code>, then <code>hb-shape Lato-Regular.ttf \"office\" --features=-liga</code>. Compare the glyph counts."],
+      ["why", "After a conversion, run the same strings through both fonts. If the old font made a ligature and the new one doesn’t, a feature was lost even though every codepoint is still mapped."],
+      ["source", [["HarfBuzz: utilities", "https://harfbuzz.github.io/utilities.html"]]]
+    ]}
+  ],
+  "recap": ["GSUB swaps glyphs; the characters in the text stay the same.", "Script → feature → lookups is the chain to follow.", "Lookup types: single (1), ligature (4) and chaining context (6) are the common ones; type 7 is a wrapper.", "Prove a feature with hb-shape, on and off, in old and new fonts."],
+  "quiz": [
+    {"q": "With liga on, “office” shapes to 4 glyphs. How many glyphs with liga off?", "a": 6, "why": "One per character: o f f i c e."},
+    {"q": "How many characters does Lato’s ffi ligature stand for?", "a": 3, "why": "f, f and i: cluster 1 to the next cluster at 4."},
+    {"q": "Lato has 23 single, 15 chaining-context and 3 ligature lookups. How many lookups in total?", "a": 41, "why": "23 + 15 + 3 = 41."},
+    {"q": "Which lookup type number is a ligature substitution?", "a": 4, "why": "Type 4 replaces several glyphs with one."},
+    {"q": "With frac on, “1/2” becomes how many glyphs?", "a": 3, "why": "Numerator, fraction slash and denominator."}
+  ]
+}

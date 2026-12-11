@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -59,7 +59,7 @@
     '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 00', sections: ['A folder with its own Python', 'Installing FontTools', 'Your first script', 'Keeping it repeatable', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'check', 'check'] },
     '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 00', sections: ['The name table', 'OS/2 and post', 'Changing metadata with a script', 'Checking every record agrees', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'pen', icons: ['pen', 'list', 'pen', 'check', 'check'] },
     '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 00', sections: ['What to check, and why automate', 'Writing checks as functions', 'Running a folder', 'Comparing two versions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'check', icons: ['check', 'pen', 'list', 'crosshair', 'check'] },
-    '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
+    '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 00', sections: ['What GSUB does', 'Scripts, features and lookups', 'Lookup types', 'Proving a feature works', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'lever', icons: ['lever', 'list', 'grid', 'hand', 'check'] },
     '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 05', sections: ['What is GPOS', 'Pair positioning', 'Mark attachment', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'pen', 'list', 'hand', 'check', 'note'] },
     '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 06', sections: ['Ligature basics', 'Feature code', 'Testing features', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'lever', 'check', 'hand', 'check', 'note'] },
     '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 06', sections: ['Variation axes', 'Masters', 'Interpolation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: ['p1', 'p2'], exReq: true, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'hand', 'check', 'note'] },
@@ -434,6 +434,13 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '14': [
+      { q: 'With liga on, “office” shapes to 4 glyphs. How many glyphs with liga off?', a: 6, why: 'One per character: o f f i c e.' },
+      { q: 'How many characters does Lato’s ffi ligature stand for?', a: 3, why: 'f, f and i: cluster 1 to the next cluster at 4.' },
+      { q: 'Lato has 23 single, 15 chaining-context and 3 ligature lookups. How many lookups in total?', a: 41, why: '23 + 15 + 3 = 41.' },
+      { q: 'Which lookup type number is a ligature substitution?', a: 4, why: 'Type 4 replaces several glyphs with one.' },
+      { q: 'With frac on, “1/2” becomes how many glyphs?', a: 3, why: 'Numerator, fraction slash and denominator.' }
+    ],
     '13': [
       { q: '5 fonts are each run through 7 checks. How many results is that?', a: 35, why: '5 × 7 = 35.' },
       { q: '35 results, 2 failures. How many passed?', a: 33, why: '35 − 2 = 33.' },
