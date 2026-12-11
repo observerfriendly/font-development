@@ -885,8 +885,9 @@
   var SYNC_KEY = 'fd:sync';
   var SYNC_API = location.protocol === 'https:' ? '/api/progress' : 'https://font-development.vercel.app/api/progress';
   var syncTimer = null;
-  function syncCode() { try { return (JSON.parse(localStorage.getItem(SYNC_KEY) || '{}').code) || ''; } catch (e) { return ''; } }
-  function setSyncCode(c) { try { if (c) localStorage.setItem(SYNC_KEY, JSON.stringify({ code: c })); else localStorage.removeItem(SYNC_KEY); } catch (e) {} }
+  function syncRec() { try { return JSON.parse(localStorage.getItem(SYNC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function syncCode() { var r = syncRec(); return (r.code && r.on !== false) ? r.code : ''; }
+  function setSyncCode(c) { try { localStorage.setItem(SYNC_KEY, JSON.stringify({ code: c || syncRec().code || '', on: !!c })); } catch (e) {} }
   function newSyncCode() {
     var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = new Uint8Array(16), out = [];
     crypto.getRandomValues(b);
@@ -934,7 +935,9 @@
     return true;
   }
   function renderSyncUi() {
-    var code = syncCode();
+    var code = syncCode(), t = document.getElementById('syncToggle');
+    t.setAttribute('aria-checked', code ? 'true' : 'false');
+    document.getElementById('syncState').textContent = code ? 'On' : 'Off';
     document.getElementById('syncOff').hidden = !!code;
     document.getElementById('syncOn').hidden = !code;
     document.getElementById('syncCodeShow').textContent = code;
@@ -942,8 +945,10 @@
   }
   function initSync() {
     if (!document.getElementById('syncOn')) return;
-    document.getElementById('syncStart').addEventListener('click', function () {
-      setSyncCode(newSyncCode()); renderSyncUi(); syncStatus('Sync on. Enter this code on your other devices.'); syncPush();
+    document.getElementById('syncToggle').addEventListener('click', function () {
+      if (syncCode()) { setSyncCode(''); renderSyncUi(); syncStatus('Sync is off on this device. Your progress stays here.'); return; }
+      var c = syncRec().code || newSyncCode();
+      setSyncCode(c); renderSyncUi(); syncStatus('Sync is on. Now send the link to your other devices.'); syncPull(false);
     });
     document.getElementById('syncJoin').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -952,12 +957,9 @@
       try { localStorage.setItem(KEY + ':before-sync', JSON.stringify(S)); } catch (err) {}
       setSyncCode(c); renderSyncUi(); syncStatus('Connecting…'); syncPull(true);
     });
-    document.getElementById('syncStop').addEventListener('click', function () {
-      setSyncCode(''); renderSyncUi(); syncStatus('Sync off on this device. Your progress stays here.');
-    });
     document.getElementById('syncShare').addEventListener('click', function () {
       var url = syncLink(syncCode());
-      if (navigator.share) { navigator.share({ title: 'Link Font Development', url: url }).catch(function () {}); return; }
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: 'Link Font Development', url: url }).catch(function () {}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { syncStatus('Link copied. Paste it into Messages or Notes, then open it on your other devices.'); },
         function () { syncStatus('Copy this link: ' + url); });
     });

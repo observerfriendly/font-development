@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1797017124">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -76,21 +76,23 @@
     <h2 class="sec-h"><span class="num">04</span> Backup</h2>
     <p class="muted">Your progress is saved on this device. Turn on sync to share it with your phone, laptop and the Mac app, or export a file to keep a copy.</p>
     <div class="sync" id="sync">
+      <button class="sync-toggle" id="syncToggle" type="button" role="switch" aria-checked="false">
+        <span class="sync-track" aria-hidden="true"><span class="sync-knob"></span></span>
+        <span>Sync across my devices: <b id="syncState">Off</b></span>
+      </button>
       <div id="syncOff">
-        <button class="btn btn-s btn-p" id="syncStart" type="button">Turn on sync</button>
-        <form id="syncJoin" class="row" autocomplete="off">
+        <form id="syncJoin" class="row" autocomplete="off" action="#dashboard" onsubmit="return false">
           <label class="sr" for="syncInput">Sync code from another device</label>
-          <input id="syncInput" class="sync-input" placeholder="Code from another device" spellcheck="false" autocapitalize="characters">
+          <input id="syncInput" class="sync-input" placeholder="Or paste a code from another device" spellcheck="false" autocapitalize="characters">
           <button class="btn btn-s" type="submit">Join</button>
         </form>
       </div>
       <div id="syncOn" hidden>
-        <p class="small"><b>This device is linked.</b> To link another device, open this link on it: <code id="syncLink" class="sync-link"></code></p>
+        <p class="small">To link another device, open this link on it: <code id="syncLink" class="sync-link"></code></p>
         <div class="row">
-          <button class="btn btn-s btn-p" id="syncShare" type="button">Send link to my devices</button>
-          <button class="btn btn-s" id="syncStop" type="button">Turn off on this device</button>
+          <button class="btn btn-s btn-p" id="syncShare" type="button">Copy link for my devices</button>
         </div>
-        <p class="muted small">Or type the code on the other device: <code id="syncCodeShow"></code>. Keep both private: anyone with them can see your progress and notes.</p>
+        <p class="muted small">Code: <code id="syncCodeShow"></code>. Keep the link and code private: anyone with them can see your progress and notes.</p>
       </div>
       <p class="muted small" id="syncMsg" role="status" aria-live="polite"></p>
     </div>
@@ -2461,6 +2463,6 @@
 </section>
 
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=1797017124"></script>
 </body>
 </html>
