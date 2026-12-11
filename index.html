@@ -1469,6 +1469,66 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="18" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="19" hidden>
+  <p class="eyebrow">Module 06 · Variable typography · Lesson 19</p>
+  <h1>Responsive and kinetic typography</h1>
+  <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to drive a variable font from CSS, predict what happens outside its axis range, and say why moving type can re-break lines.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a19s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Variable fonts in CSS</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>@font-face range</b><span><code>font-weight: 200 900;</code> tells the browser the file covers that whole weight range.</span></li><li><b>font-variation-settings</b><span>Sets any axis directly: <code>"wght" 650, "opsz" 12</code>.</span></li><li><b>Registered axis mapping</b><span>wght → font-weight, wdth → font-stretch, slnt/ital → font-style, opsz → font-optical-sizing.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>One lamp, wired to the room’s normal switches. Use the switches (font-weight) when you can, and the raw dial (font-variation-settings) only when you must.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Generated from Source Serif 4’s fvar:</p><p><code>@font-face {</code><br><code>&nbsp;&nbsp;font-family: "Source Serif 4";</code><br><code>&nbsp;&nbsp;src: url("SourceSerif4-Variable.ttf") format("truetype");</code><br><code>&nbsp;&nbsp;font-weight: 200 900;</code><br><code>}</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Use the normal properties first: font-weight: 650 keeps bold-detection, inheritance and fallbacks working. font-variation-settings overrides everything and is easy to forget about.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a slider from 200 to 900 labelled font-weight.</li><li>Draw a second slider from 8 to 60 labelled opsz.</li><li>Write “font-optical-sizing: auto” beside the second.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.w3.org/TR/css-fonts-4/" target="_blank" rel="noopener">CSS Fonts Module Level 4 ↗</a></p></div></div>
+  </section>
+
+  <section id="a19s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Out of range: clamping</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Clamping</b><span>Asking for a value past the axis end gives you the end value.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A dimmer at full brightness: turning further does nothing.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">“Handgloves” shaped by HarfBuzz at requested vs edge values (total width in font units):</p><p><code>wght 1000 → same as 900 (5,435)</code><br><code>wght 100&nbsp; → same as 200 (5,188)</code><br><code>opsz 72&nbsp;&nbsp; → same as 60&nbsp; (4,713)</code><br><code>opsz 4&nbsp;&nbsp;&nbsp; → same as 8&nbsp;&nbsp; (5,960)</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A design calling for wght 1000 silently gets 900. Read the axis range (Lesson 17) before writing values, especially in animations that overshoot.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Browser differences in clamping; these results come from HarfBuzz only.</p></div></div>
+  </section>
+
+  <section id="a19s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Optical size</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Contrast</b><span>How much thicker the thick strokes are than the thin ones.</span></li><li><b>Optical size</b><span>Drawing a font differently for small and large sizes: sturdier and wider when small, finer when large.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Handwriting a sign vs a sticky note. You write bigger, bolder and looser on the sticky note so it still reads.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Source Serif 4, measured on the o and the word “Handgloves”:</p><p><code>opsz 8&nbsp; · contrast 1.73 · x-height 508 · word 5,960</code><br><code>opsz 20 · contrast 2.07 · x-height 475 · word 5,219</code><br><code>opsz 60 · contrast 3.48 · x-height 452 · word 4,713</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Small text needs low contrast and a big x-height to survive small sizes and rough printing. With font-optical-sizing: auto the browser picks opsz from the font size for you.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw an o three times: small and sturdy, medium, large with thin hairlines.</li><li>Write the contrast under each: 1.73, 2.07, 3.48.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a19s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Motion and reflow</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Reflow</b><span>Lines breaking in new places because text got wider or narrower.</span></li><li><b>Kinetic type</b><span>Text that moves or changes style over time.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A row of people who all breathe in at once: someone at the end of the bench falls off.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">The same paragraph, the same 13.2-em measure:</p><p><code>wght 200 → 900: “Handgloves” grows from 5,188 to 5,435 units (+4.8%)</code><br><code>wght 400, line 1: “A variable font is one file that”</code><br><code>wght 700, line 1: “A variable font is one file”</code> (“that” drops to line 2, and every later break moves)</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Animating weight on body text makes paragraphs jump. Animate headlines or single words, or reserve space, and never animate the weight of text someone is reading.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Reduced-motion preferences and animation performance.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write two lines of text, then the same text slightly wider.</li><li>Show the last word of line 1 dropping to line 2.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a19s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="19" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Declare the weight range in @font-face and prefer font-weight over raw axis settings.</li><li>Values past an axis end are clamped to the end.</li><li>Optical size trades contrast and x-height for legibility at small sizes.</li><li>Changing weight changes widths, which can re-break every line after it.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="19" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

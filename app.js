@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -64,7 +64,7 @@
     '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 00', sections: ['A font with ligatures it can’t use', 'Writing feature code', 'Compiling into the font', 'Testing features', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'pen', icons: ['pen', 'book', 'stamp', 'check', 'check'] },
     '17': { label: 'Lesson 17', short: 'L17', title: LESSONS[16], crumb: 'Module 00', sections: ['Variation axes', 'Masters', 'Interpolation', 'Bending the scale: avar', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'arc', icons: ['arc', 'grid', 'pen', 'lever', 'check'] },
     '18': { label: 'Lesson 18', short: 'L18', title: LESSONS[17], crumb: 'Module 00', sections: ['fvar and gvar', 'Named instances', 'The STAT table', 'Checking a variable font', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'book', 'grid', 'check', 'check'] },
-    '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 07', sections: ['Responsive type', 'Animation axes', 'Kinetic typography', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'play', icons: ['play', 'arc', 'pen', 'hand', 'check', 'note'] },
+    '19': { label: 'Lesson 19', short: 'L19', title: LESSONS[18], crumb: 'Module 00', sections: ['Variable fonts in CSS', 'Out of range: clamping', 'Optical size', 'Motion and reflow', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'play', icons: ['play', 'lever', 'crosshair', 'hand', 'check'] },
     '20': { label: 'Lesson 20', short: 'L20', title: LESSONS[19], crumb: 'Module 07', sections: ['UFO format', 'Designspace files', 'Source management', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'note', icons: ['note', 'grid', 'pen', 'hand', 'check', 'note'] },
     '21': { label: 'Lesson 21', short: 'L21', title: LESSONS[20], crumb: 'Module 07', sections: ['Fontmake basics', 'Build configs', 'Compilation pipeline', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'pen', 'check', 'hand', 'check', 'note'] },
     '22': { label: 'Lesson 22', short: 'L22', title: LESSONS[21], crumb: 'Module 08', sections: ['Fontbakery', 'Quality checks', 'Validation workflow', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
@@ -434,6 +434,13 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '19': [
+      { q: 'Source Serif 4’s weight axis ends at 900. You ask for 1000. Which weight do you get?', a: 900, why: 'Values are clamped to the axis end.' },
+      { q: '“Handgloves” is 5,188 units at wght 200 and 5,435 at 900. How many units wider?', a: 247, why: '5435 − 5188 = 247.' },
+      { q: 'Contrast is 1.73 at opsz 8 and 3.48 at opsz 60. Roughly how many times higher at 60? (round to whole number)', a: 2, why: '3.48 ÷ 1.73 ≈ 2.0.' },
+      { q: 'x-height is 508 at opsz 8 and 452 at opsz 60. How many units smaller at 60?', a: 56, why: '508 − 452 = 56.' },
+      { q: 'The paragraph sets in how many lines at both wght 400 and 700?', a: 7, why: '7 lines each, but with different breaks.' }
+    ],
     '18': [
       { q: 'The a has 70 outline points plus 4 phantom points. How many deltas per delta set?', a: 74, why: '70 + 4 = 74.' },
       { q: '1,453 of 1,463 glyphs vary. How many don’t?', a: 10, why: '1463 − 1453 = 10.' },

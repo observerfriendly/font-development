@@ -1,0 +1,44 @@
+{
+  "n": 19, "readMin": 5, "rowIcon": "play", "pill": ["good", 2],
+  "lede": "By the end you will be able to drive a variable font from CSS, predict what happens outside its axis range, and say why moving type can re-break lines.",
+  "sections": [
+    {"title": "Variable fonts in CSS", "icon": "play", "pill": ["must", 2], "blocks": [
+      ["words", [["@font-face range", "<code>font-weight: 200 900;</code> tells the browser the file covers that whole weight range."], ["font-variation-settings", "Sets any axis directly: <code>\"wght\" 650, \"opsz\" 12</code>."], ["Registered axis mapping", "wght → font-weight, wdth → font-stretch, slnt/ital → font-style, opsz → font-optical-sizing."]]],
+      ["think", "One lamp, wired to the room’s normal switches. Use the switches (font-weight) when you can, and the raw dial (font-variation-settings) only when you must."],
+      ["real", "<p class=\"small muted\">Generated from Source Serif 4’s fvar:</p><p><code>@font-face {</code><br><code>&nbsp;&nbsp;font-family: \"Source Serif 4\";</code><br><code>&nbsp;&nbsp;src: url(\"SourceSerif4-Variable.ttf\") format(\"truetype\");</code><br><code>&nbsp;&nbsp;font-weight: 200 900;</code><br><code>}</code></p>"],
+      ["why", "Use the normal properties first: font-weight: 650 keeps bold-detection, inheritance and fallbacks working. font-variation-settings overrides everything and is easy to forget about."],
+      ["draw", ["Draw a slider from 200 to 900 labelled font-weight.", "Draw a second slider from 8 to 60 labelled opsz.", "Write “font-optical-sizing: auto” beside the second."]],
+      ["source", [["CSS Fonts Module Level 4", "https://www.w3.org/TR/css-fonts-4/"]]]
+    ]},
+    {"title": "Out of range: clamping", "icon": "lever", "pill": ["good", 2], "blocks": [
+      ["words", [["Clamping", "Asking for a value past the axis end gives you the end value."]]],
+      ["think", "A dimmer at full brightness: turning further does nothing."],
+      ["real", "<p class=\"small muted\">“Handgloves” shaped by HarfBuzz at requested vs edge values (total width in font units):</p><p><code>wght 1000 → same as 900 (5,435)</code><br><code>wght 100&nbsp; → same as 200 (5,188)</code><br><code>opsz 72&nbsp;&nbsp; → same as 60&nbsp; (4,713)</code><br><code>opsz 4&nbsp;&nbsp;&nbsp; → same as 8&nbsp;&nbsp; (5,960)</code></p>"],
+      ["why", "A design calling for wght 1000 silently gets 900. Read the axis range (Lesson 17) before writing values, especially in animations that overshoot."],
+      ["skip", "Browser differences in clamping; these results come from HarfBuzz only."]
+    ]},
+    {"title": "Optical size", "icon": "crosshair", "pill": ["good", 2], "blocks": [
+      ["words", [["Contrast", "How much thicker the thick strokes are than the thin ones."], ["Optical size", "Drawing a font differently for small and large sizes: sturdier and wider when small, finer when large."]]],
+      ["think", "Handwriting a sign vs a sticky note. You write bigger, bolder and looser on the sticky note so it still reads."],
+      ["real", "<p class=\"small muted\">Source Serif 4, measured on the o and the word “Handgloves”:</p><p><code>opsz 8&nbsp; · contrast 1.73 · x-height 508 · word 5,960</code><br><code>opsz 20 · contrast 2.07 · x-height 475 · word 5,219</code><br><code>opsz 60 · contrast 3.48 · x-height 452 · word 4,713</code></p>"],
+      ["why", "Small text needs low contrast and a big x-height to survive small sizes and rough printing. With font-optical-sizing: auto the browser picks opsz from the font size for you."],
+      ["draw", ["Draw an o three times: small and sturdy, medium, large with thin hairlines.", "Write the contrast under each: 1.73, 2.07, 3.48."]]
+    ]},
+    {"title": "Motion and reflow", "icon": "hand", "pill": ["must", 2], "blocks": [
+      ["words", [["Reflow", "Lines breaking in new places because text got wider or narrower."], ["Kinetic type", "Text that moves or changes style over time."]]],
+      ["think", "A row of people who all breathe in at once: someone at the end of the bench falls off."],
+      ["real", "<p class=\"small muted\">The same paragraph, the same 13.2-em measure:</p><p><code>wght 200 → 900: “Handgloves” grows from 5,188 to 5,435 units (+4.8%)</code><br><code>wght 400, line 1: “A variable font is one file that”</code><br><code>wght 700, line 1: “A variable font is one file”</code> (“that” drops to line 2, and every later break moves)</p>"],
+      ["why", "Animating weight on body text makes paragraphs jump. Animate headlines or single words, or reserve space, and never animate the weight of text someone is reading."],
+      ["skip", "Reduced-motion preferences and animation performance."],
+      ["draw", ["Write two lines of text, then the same text slightly wider.", "Show the last word of line 1 dropping to line 2."]]
+    ]}
+  ],
+  "recap": ["Declare the weight range in @font-face and prefer font-weight over raw axis settings.", "Values past an axis end are clamped to the end.", "Optical size trades contrast and x-height for legibility at small sizes.", "Changing weight changes widths, which can re-break every line after it."],
+  "quiz": [
+    {"q": "Source Serif 4’s weight axis ends at 900. You ask for 1000. Which weight do you get?", "a": 900, "why": "Values are clamped to the axis end."},
+    {"q": "“Handgloves” is 5,188 units at wght 200 and 5,435 at 900. How many units wider?", "a": 247, "why": "5435 − 5188 = 247."},
+    {"q": "Contrast is 1.73 at opsz 8 and 3.48 at opsz 60. Roughly how many times higher at 60? (round to whole number)", "a": 2, "why": "3.48 ÷ 1.73 ≈ 2.0."},
+    {"q": "x-height is 508 at opsz 8 and 452 at opsz 60. How many units smaller at 60?", "a": 56, "why": "508 − 452 = 56."},
+    {"q": "The paragraph sets in how many lines at both wght 400 and 700?", "a": 7, "why": "7 lines each, but with different breaks."}
+  ]
+}
