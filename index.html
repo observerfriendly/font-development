@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1797017124">
+<link rel="stylesheet" href="styles.css?v=1797025513">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -683,7 +683,7 @@
   <section id="a5s2" data-sec="2">
     <h2 class="sec-h"><span class="num">02</span> From character to shape</h2>
     <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Glyph ID</b><span>A glyph’s number inside one font. Other tables use it to find that glyph.</span></li><li><b>.notdef</b><span>Glyph 0, shown when the font has no glyph for a character.</span></li><li><b>loca</b><span>A list of starting points inside glyf, one per glyph ID, plus one extra at the end.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Glyph ID</b><span>A glyph’s number inside one font. Other tables use it to find that glyph.</span></li><li><b>.notdef</b><span>Glyph 0, shown when the font has no glyph for a character.</span></li><li><b>loca</b><span>A list of starting points inside glyf, one per glyph ID, plus one extra at the end. A glyph’s length in bytes is the next start minus its own start. A glyph with no outline, such as the space, has two equal starts, so its length is 0.</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A coat check. You hand over a ticket (the character), get a number (the glyph ID), and the number says which peg to go to.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>If a letter shows up as an empty box or a missing-letter mark, this chain is the first place to look.</p></div></div>
     <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the letter A in a circle on the left.</li><li>Draw an arrow to a box labelled cmap, and write “glyph ID” after it.</li><li>Draw an arrow to a box labelled loca, with two numbers in it: a start and the next start.</li><li>Draw an arrow to a long bar labelled glyf and shade the part between those two numbers.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
@@ -2420,14 +2420,16 @@
         <p class="small muted">Click to enlarge</p>
         <p class="small"><button type="button" class="linkbtn" id="knownLink">What you know so far →</button></p>
       </div>
+      <details class="side-known" id="sideKnown" hidden><summary>What you’ve learned</summary><div id="sideKnownBody"></div></details>
     </aside>
   </div>
   <button type="button" class="pill" id="sheetPill" hidden>Your sheet</button>
   <dialog class="sheet-dlg" id="sheetDlg" aria-label="Reference sheet">
-    <div class="dlg-head"><b>Your sheet</b><button class="btn btn-s" id="dlgClose" type="button">Close</button></div>
+    <div class="dlg-head"><b id="dlgTitle">Your sheet</b><button class="btn btn-s" id="dlgClose" type="button">Close</button></div>
     <div class="dlg-fig"><svg viewBox="0 0 440 300" role="img" aria-label="Reference sheet"></svg></div>
-    <p class="lbl">What you know so far</p>
+    <p class="lbl known-lbl">What you know so far</p>
     <ul class="known" id="knownDlg"></ul>
+    <div id="learnedDlg"></div>
   </dialog>
 </section>
 
@@ -2463,6 +2465,6 @@
 </section>
 
 </main>
-<script src="app.js?v=1797017124"></script>
+<script src="app.js?v=1797025513"></script>
 </body>
 </html>

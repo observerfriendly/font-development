@@ -226,6 +226,8 @@
     var btn = document.getElementById('resumeBtn');
     btn.href = '#lesson-' + key;
     btn.textContent = key === '0' ? (started ? 'Continue getting started' : 'Get started') : (started ? 'Continue ' : 'Start ') + LSN[key].label;
+    var sp = S.spot && S.spot[key];
+    if (started && sp && sp.sec > 1 && LSN[key].sections[sp.sec - 1]) btn.textContent += ' · ' + String(sp.sec).padStart(2, '0') + ' ' + LSN[key].sections[sp.sec - 1];
 
     document.getElementById('startHere').innerHTML = modHtml(HUES[0], ICONS[0], 'Start here', 'Getting started', rowHtml('0', '00', LSN['0'].title, '#lesson-0', true));
     var html = '';
@@ -812,9 +814,48 @@
   }
   var sideKey = null, curStepN = 1;
   function partsFor() { return curStepN <= 1 ? 'ink' : (curStepN === 2 ? 'ink adv' : 'all'); }
+  /* ---------- What you've learned: each lesson's "You now know" list, shown beside the lesson ---------- */
+  function nowKnowItems(k) {
+    var art = document.querySelector('article.lsn[data-lesson="' + k + '"]'), out = [];
+    if (!art) return out;
+    art.querySelectorAll('.blk').forEach(function (b) {
+      var l = b.querySelector('.lbl');
+      if (l && /^You now know/.test(l.textContent)) b.querySelectorAll('li').forEach(function (li) { out.push(li.innerHTML); });
+    });
+    return out;
+  }
+  function prevLessonKey(k) {
+    for (var i = Number(k) - 1; i >= 1; i--) if (document.querySelector('article.lsn[data-lesson="' + i + '"]')) return String(i);
+    return null;
+  }
+  function learnedList(items) { return '<ul class="known learned">' + items.map(function (x) { return '<li><b>·</b><span>' + x + '</span></li>'; }).join('') + '</ul>'; }
+  function learnedHtml(k) {
+    var cur = nowKnowItems(k), p = prevLessonKey(k), prev = p ? nowKnowItems(p) : [], h = '';
+    if (cur.length) h += '<p class="small muted">By the end of this lesson</p>' + learnedList(cur);
+    if (prev.length) h += '<p class="small muted">From ' + LSN[p].short + '</p>' + learnedList(prev);
+    return h;
+  }
+  var UI_KEY = 'fd:ui';
+  function uiRec() { try { return JSON.parse(localStorage.getItem(UI_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function setUi(k, v) { var r = uiRec(); r[k] = v; try { localStorage.setItem(UI_KEY, JSON.stringify(r)); } catch (e) {} }
+  var learnedKey = null;
+  function updateLearned(has) {
+    if (learnedKey === curKey) return;
+    learnedKey = curKey;
+    var h = learnedHtml(curKey), sk = document.getElementById('sideKnown');
+    document.getElementById('sideKnownBody').innerHTML = h;
+    document.getElementById('learnedDlg').innerHTML = h ? '<p class="lbl">What you’ve learned</p>' + h : '';
+    sk.hidden = !h; sk.open = uiRec().learnedOpen !== false;
+    document.getElementById('sheetDlg').classList.toggle('no-sheet', !has);
+    document.getElementById('dlgTitle').textContent = has ? 'Your sheet' : 'What you’ve learned';
+    var pill = document.getElementById('sheetPill');
+    pill.textContent = has ? 'Your sheet' : 'What you’ve learned';
+    pill.hidden = !has && !h;
+  }
   function updateSide() {
-    var has = !!KNOWN[curKey], box = document.getElementById('sideSheet'), pill = document.getElementById('sheetPill');
-    box.hidden = !has; pill.hidden = !has;
+    var has = !!KNOWN[curKey], box = document.getElementById('sideSheet');
+    updateLearned(has);
+    box.hidden = !has;
     if (!has) return;
     var sk = curKey + (curKey === '2' ? partsFor() : ''); if (sideKey !== sk) { var ms = document.querySelector('#sideFig svg'); if (curKey === '2') { figH(ms, partsFor(), { fs: 15 }); ms.setAttribute('viewBox', '0 0 440 300'); } else { ms.setAttribute('viewBox', '0 0 372 290'); figMini(ms, curKey === '1'); } sideKey = sk; }
     var h = knownHtml(curKey);
@@ -822,8 +863,9 @@
   }
   function initSide() {
     var dlg = document.getElementById('sheetDlg');
+    document.getElementById('sideKnown').addEventListener('toggle', function (e) { setUi('learnedOpen', e.target.open); });
     function open() {
-      if (curKey === '2') figH(dlg.querySelector('.dlg-fig svg'), partsFor()); else figSheet(dlg.querySelector('.dlg-fig svg'), 3, { units: curKey === '1' });
+      if (!KNOWN[curKey]) {} else if (curKey === '2') figH(dlg.querySelector('.dlg-fig svg'), partsFor()); else figSheet(dlg.querySelector('.dlg-fig svg'), 3, { units: curKey === '1' });
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     }
     document.getElementById('sideFig').addEventListener('click', open);
@@ -855,8 +897,32 @@
   window.addEventListener('scroll', function () {
     if (route() !== 'lesson') return;
     clearTimeout(scrollT);
-    scrollT = setTimeout(function () { S.scroll[curKey] = Math.round(window.scrollY); save(); }, 400);
+    scrollT = setTimeout(function () {
+      S.scroll[curKey] = Math.round(window.scrollY);
+      var sec = curArticle().querySelector('[data-sec="' + curStepN + '"]');
+      S.spot = S.spot || {};
+      S.spot[curKey] = { sec: curStepN, dy: sec ? Math.round(window.scrollY - (sec.getBoundingClientRect().top + window.scrollY)) : 0 };
+      save();
+    }, 400);
   }, { passive: true });
+
+  /* ---------- Go to my spot ---------- */
+  function restoreSpot() {
+    var sp = S.spot && S.spot[curKey], sec = sp && curArticle().querySelector('[data-sec="' + sp.sec + '"]');
+    if (!sec) { window.scrollTo(0, S.scroll[curKey] || 0); return; }
+    var go = function () { window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top + window.scrollY + Math.max(0, sp.dy || 0))); };
+    go(); requestAnimationFrame(go);
+    if (sp.sec > 1 || sp.dy > 300) spotToast(sp.sec);
+  }
+  function spotToast(n) {
+    var old = document.getElementById('spotToast'); if (old) old.remove();
+    var t = document.createElement('div'); t.id = 'spotToast'; t.className = 'spot-toast'; t.setAttribute('role', 'status');
+    t.innerHTML = '<span>Back where you left off · ' + String(n).padStart(2, '0') + ' ' + LSN[curKey].sections[n - 1] + '</span><button type="button" class="linkbtn">Start from the top</button>';
+    t.querySelector('button').addEventListener('click', function () { window.scrollTo(0, 0); t.remove(); });
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 6000);
+  }
+  window.addEventListener('hashchange', function () { var t = document.getElementById('spotToast'); if (t) t.remove(); });
 
   /* ---------- Backup ---------- */
   function initBackup() {
@@ -1899,6 +1965,26 @@
     });
   }
 
+  /* ---------- Video keys: space or k play/pause, ←/→ skip 15 s ---------- */
+  var lastVideo = null;
+  function onScreen(v) { var b = v.getBoundingClientRect(); return b.bottom > 0 && b.top < window.innerHeight; }
+  function initVideoKeys() {
+    document.addEventListener('play', function (e) { if (e.target.tagName === 'VIDEO') lastVideo = e.target; }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (/INPUT|TEXTAREA|SELECT|BUTTON/.test(tag) || (t && t.isContentEditable)) return;
+      var v = lastVideo && document.contains(lastVideo) ? lastVideo : null;
+      if (!v || v.closest('[hidden]') || (v.paused && !onScreen(v))) return;
+      if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if (v.paused) v.play(); else v.pause(); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var d = e.key === 'ArrowRight' ? 15 : -15;
+        v.currentTime = Math.max(0, Math.min((v.duration || Infinity) - 0.1, v.currentTime + d));
+      }
+    });
+  }
+
   /* ---------- Video facade ---------- */
   function initVideo() {
     var box = document.getElementById('videoBox'); if (!box) return;
@@ -1978,11 +2064,34 @@
     });
     return li;
   }
+  /* Quoted notes stay highlighted in the lesson (CSS Custom Highlight API: no DOM changes). */
+  function quoteRange(root, quote) {
+    var q = quote.replace(/\u2026$/, '').replace(/\s+/g, ''); if (q.length < 2) return null;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), s = '', map = [], n;
+    while ((n = w.nextNode())) {
+      if (n.parentElement.closest('svg,script,style,.tshow')) continue;
+      for (var i = 0; i < n.nodeValue.length; i++) if (!/\s/.test(n.nodeValue[i])) { s += n.nodeValue[i]; map.push([n, i]); }
+    }
+    var at = s.indexOf(q); if (at < 0) return null;
+    var r = document.createRange(), a = map[at], b = map[at + q.length - 1];
+    r.setStart(a[0], a[1]); r.setEnd(b[0], b[1] + 1); return r;
+  }
+  function markNotes() {
+    if (!window.CSS || !CSS.highlights || typeof Highlight === 'undefined') return;
+    var ranges = [];
+    S.annot.forEach(function (a) {
+      if (!a.quote || (a.lesson || 'o') !== curKey) return;
+      var art = document.querySelector('article.lsn[data-lesson="' + curKey + '"]'); if (!art) return;
+      var r = quoteRange((a.sec && art.querySelector('[data-sec="' + a.sec + '"]')) || art, a.quote) || quoteRange(art, a.quote);
+      if (r) ranges.push(r);
+    });
+    CSS.highlights.set('fd-note', new Highlight(...ranges));
+  }
   function renderAnnot() {
     var ol = document.getElementById('npList'), rows = allNotes(), n = rows.length; ol.innerHTML = '';
     rows.forEach(function (a, i) { var li = noteBubble(a), up = n - 1 - i; li.style.setProperty('--step', up % 3); li.style.animationDelay = Math.min(up, 10) * 55 + 'ms'; ol.appendChild(li); });
     ol.scrollTop = ol.scrollHeight;
-    annotCount();
+    annotCount(); if (curKey) markNotes();
   }
   function setPanel(open) {
     annot.open = open;
@@ -2193,7 +2302,7 @@
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
-      window.scrollTo(0, S.scroll[curKey] || 0);
+      restoreSpot();
       startObserving();
       if (ref.jump) { var j = ref.jump; ref.jump = null; setTimeout(function () { var t = document.getElementById(j); if (t) t.scrollIntoView(); }, 30); }
     }
@@ -2205,7 +2314,7 @@
     saveEl = document.getElementById('saveState');
     initBackup();
     initSync();
-    initLessonVideos(); renderSeries();
+    initLessonVideos(); renderSeries(); initVideoKeys();
     window.addEventListener('hashchange', show);
     if (!location.hash) history.replaceState(null, '', '#dashboard');
     show();
