@@ -191,8 +191,8 @@
   // v: bump when a video is re-uploaded to the same Blob path, so cached copies are skipped.
   function videoUrl(e, ext) { return VIDEO_BASE + '/ep' + e.n + '.' + ext + (e.v ? '?v=' + e.v : ''); }
   function videoHtml(e) {
-    return '<figure class="ep"><div class="video"><video controls preload="none" playsinline poster="' + videoUrl(e, 'jpg') + '">' +
-      '<source src="' + videoUrl(e, 'mp4') + '" type="video/mp4"></video></div>' +
+    return '<figure class="ep"><div class="video"><div class="vbox"><video controls preload="none" playsinline poster="' + videoUrl(e, 'jpg') + '">' +
+      '<source src="' + videoUrl(e, 'mp4') + '" type="video/mp4"></video><button type="button" class="vmini-x" aria-label="Close the mini player">Close ×</button></div></div>' +
       '<figcaption><b>Episode ' + e.n + '</b> · ' + e.title + ' <span class="muted">· ' + e.len + '</span></figcaption></figure>';
   }
   function lessonLinks(list) {
@@ -1965,6 +1965,88 @@
     });
   }
 
+  /* ---------- Search every lesson ---------- */
+  var searchJump = null;
+  function snippet(text, at, len) {
+    var a = Math.max(0, at - 60), b = Math.min(text.length, at + len + 80);
+    var esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    return (a ? '…' : '') + esc(text.slice(a, at)) + '<mark>' + esc(text.slice(at, at + len)) + '</mark>' + esc(text.slice(at + len, b)) + (b < text.length ? '…' : '');
+  }
+  function runSearch(q) {
+    var res = document.getElementById('searchRes'), msg = document.getElementById('searchMsg'); res.innerHTML = '';
+    q = q.trim(); if (q.length < 2) { msg.textContent = 'Type at least two characters.'; return; }
+    var lq = q.toLowerCase(), hits = [];
+    lessonKeys().forEach(function (k) {
+      document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec]').forEach(function (sec) {
+        var text = sec.textContent.replace(/[☆★]/g, '').replace(/\s+/g, ' '), low = text.toLowerCase(), at = low.indexOf(lq); if (at < 0) return;
+        var n = 0, i = at; while (i >= 0) { n++; i = low.indexOf(lq, i + lq.length); }
+        hits.push({ k: k, n: +sec.dataset.sec, count: n, html: snippet(text, at, q.length) });
+      });
+    });
+    msg.textContent = hits.length ? hits.length + ' section' + (hits.length === 1 ? '' : 's') + ' mention “' + q + '”' : 'Nothing mentions “' + q + '” yet.';
+    hits.slice(0, 60).forEach(function (h) {
+      var C = LSN[h.k], li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'sres';
+      b.innerHTML = '<span class="sres-where"><b>' + C.short + '</b> · ' + String(h.n).padStart(2, '0') + ' ' + C.sections[h.n - 1] + (h.count > 1 ? ' <span class="muted">(' + h.count + ')</span>' : '') + '</span><span class="sres-snip">' + h.html + '</span>';
+      b.addEventListener('click', function () {
+        document.getElementById('searchDlg').close();
+        searchJump = { k: h.k, n: h.n, q: q };
+        if (curLesson() === h.k) doSearchJump(); else location.hash = '#lesson-' + h.k;
+      });
+      li.appendChild(b); res.appendChild(li);
+    });
+  }
+  function doSearchJump() {
+    var j = searchJump; searchJump = null; if (!j) return;
+    var sec = document.querySelector('article.lsn[data-lesson="' + j.k + '"] [data-sec="' + j.n + '"]'); if (!sec) return;
+    sec.scrollIntoView();
+    if (!window.CSS || !CSS.highlights || typeof Highlight === 'undefined') return;
+    var ranges = [], lq = j.q.toLowerCase(), w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var low = n.nodeValue.toLowerCase(), i = low.indexOf(lq);
+      while (i >= 0) { var r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + lq.length); ranges.push(r); i = low.indexOf(lq, i + lq.length); }
+    }
+    CSS.highlights.set('fd-search', new Highlight(...ranges));
+    var first = ranges[0] && ranges[0].getBoundingClientRect();
+    if (first && (first.top < 80 || first.bottom > window.innerHeight)) window.scrollBy(0, first.top - window.innerHeight / 3);
+    setTimeout(function () { CSS.highlights.delete('fd-search'); }, 8000);
+  }
+  function initSearch() {
+    var dlg = document.getElementById('searchDlg'), inp = document.getElementById('searchIn'), t;
+    function open() { if (dlg.open) return; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); inp.select(); if (inp.value) runSearch(inp.value); }
+    document.getElementById('searchBtn').addEventListener('click', open);
+    document.getElementById('searchClose').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { runSearch(inp.value); }, 120); });
+    document.addEventListener('keydown', function (e) {
+      var tag = e.target && e.target.tagName;
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag) && !(e.target && e.target.isContentEditable))) { e.preventDefault(); open(); }
+    });
+  }
+
+  /* ---------- Mini player: a playing video follows you down the page ---------- */
+  function initMiniPlayer() {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var box = en.target, v = box.querySelector('video');
+        if (en.isIntersecting) box.classList.remove('mini');
+        else if (v && !v.paused && !box.closest('[hidden]')) {
+          document.querySelectorAll('.video.mini').forEach(function (x) { if (x !== box) { x.classList.remove('mini'); var o = x.querySelector('video'); if (o) o.pause(); } });
+          box.classList.add('mini');
+        }
+      });
+    }, { threshold: 0 });
+    document.querySelectorAll('.video').forEach(function (box) {
+      if (!box.querySelector('video')) return;
+      io.observe(box);
+      box.querySelector('.vmini-x').addEventListener('click', function () { box.querySelector('video').pause(); box.classList.remove('mini'); });
+    });
+  }
+  function stopHiddenVideos() {
+    document.querySelectorAll('video').forEach(function (v) { if (!v.paused && v.closest('[hidden]')) v.pause(); });
+    document.querySelectorAll('.video.mini').forEach(function (x) { if (x.closest('[hidden]')) x.classList.remove('mini'); });
+  }
+
   /* ---------- Video keys: space or k play/pause, ←/→ skip 15 s ---------- */
   var lastVideo = null;
   function onScreen(v) { var b = v.getBoundingClientRect(); return b.bottom > 0 && b.top < window.innerHeight; }
@@ -2069,7 +2151,7 @@
     var q = quote.replace(/\u2026$/, '').replace(/\s+/g, ''); if (q.length < 2) return null;
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), s = '', map = [], n;
     while ((n = w.nextNode())) {
-      if (n.parentElement.closest('svg,script,style,.tshow')) continue;
+      if (n.parentElement.closest('svg,script,style,.tshow,.star')) continue;
       for (var i = 0; i < n.nodeValue.length; i++) if (!/\s/.test(n.nodeValue[i])) { s += n.nodeValue[i]; map.push([n, i]); }
     }
     var at = s.indexOf(q); if (at < 0) return null;
@@ -2213,14 +2295,19 @@
   function renderGathered() {
     var host = document.getElementById('gathered'); if (!host) return;
     host.innerHTML = '';
-    var seen = {};
-    ['0', '1', '2', '3', '4', '5', '6'].forEach(function (k) {
+    var seen = {}, must = S.must || {}, f = (document.getElementById('termFilter').value || '').trim().toLowerCase(), only = document.getElementById('mustOnly').checked;
+    var nMust = Object.keys(must).length;
+    document.getElementById('mustCount').textContent = nMust ? '(' + nMust + ')' : '';
+    lessonKeys().forEach(function (k) {
       var rows = [];
       document.querySelectorAll('article.lsn[data-lesson="' + k + '"] [data-sec]').forEach(function (sec) {
         if (S.lessons[k].read.indexOf(+sec.dataset.sec) < 0) return;
         sec.querySelectorAll('ul.terms li').forEach(function (li) {
           var b = li.querySelector('b'), d = li.querySelector('span'); if (!b || !d) return;
-          var name = b.textContent.trim(); if (seen[name]) return; seen[name] = 1; rows.push([name, d.textContent.trim()]);
+          var name = termName(b), def = d.textContent.trim(); if (seen[name]) return; seen[name] = 1;
+          if (only && !must[name]) return;
+          if (f && (name + ' ' + def).toLowerCase().indexOf(f) < 0) return;
+          rows.push([name, def]);
         });
       });
       if (!rows.length) return;
@@ -2228,13 +2315,40 @@
       var grid = document.createElement('div'); grid.className = 'gath';
       rows.forEach(function (r) {
         var c = document.createElement('div'); c.className = 'gcard';
-        var t = document.createElement('b'); t.textContent = r[0]; var p = document.createElement('p'); p.textContent = r[1]; c.appendChild(t); c.appendChild(p);
+        var t = document.createElement('b'); t.textContent = r[0]; t.insertBefore(starBtn(r[0]), t.firstChild); var p = document.createElement('p'); p.textContent = r[1]; c.appendChild(t); c.appendChild(p);
         if (TERM_KEYS[r[0]]) c.appendChild(termFig(TERM_KEYS[r[0]], r[0]));
         grid.appendChild(c);
       });
       host.appendChild(grid);
     });
-    if (!host.children.length) host.innerHTML = '<p class="muted">Nothing yet. Terms appear here as you read each lesson section.</p>';
+    if (!host.children.length) host.innerHTML = '<p class="muted">' + (only ? 'No Must know terms yet. Star ☆ a term to add it.' : f ? 'No terms match “' + f.replace(/[<&]/g, '') + '”.' : 'Nothing yet. Terms appear here as you read each lesson section.') + '</p>';
+  }
+  /* ---------- Must know: starred terms ---------- */
+  function lessonKeys() { var o = ['0']; for (var i = 1; i <= 30; i++) if (document.querySelector('article.lsn[data-lesson="' + i + '"]')) o.push(String(i)); return o; }
+  function termName(b) { var c = b.cloneNode(true); c.querySelectorAll('button').forEach(function (x) { x.remove(); }); return c.textContent.trim(); }
+  function starBtn(name) {
+    var on = !!(S.must && S.must[name]), btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'star'; btn.dataset.term = name;
+    paintStar(btn, on);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      S.must = S.must || {};
+      if (S.must[name]) delete S.must[name]; else S.must[name] = Date.now();
+      save();
+      document.querySelectorAll('.star').forEach(function (x) { if (x.dataset.term === name) paintStar(x, !!S.must[name]); });
+      var c = document.getElementById('mustCount'), n = Object.keys(S.must).length; if (c) c.textContent = n ? '(' + n + ')' : '';
+    });
+    return btn;
+  }
+  function paintStar(btn, on) {
+    btn.textContent = on ? '★' : '☆';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + btn.dataset.term + (on ? ' from' : ' to') + ' Must know');
+    btn.title = on ? 'In Must know' : 'Add to Must know';
+  }
+  function initStars() {
+    document.querySelectorAll('#lessonBody ul.terms li > b').forEach(function (b) { if (!b.querySelector('.star')) b.insertBefore(starBtn(termName(b)), b.firstChild); });
+
   }
 
   function renderNotesView() {
@@ -2280,7 +2394,7 @@
     document.getElementById('view-notes').hidden = r !== 'notes';
     var nl = document.getElementById('navLesson'); nl.href = '#lesson-' + S.last; nl.textContent = LSN[S.last].label;
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.nav === r ? 'page' : 'false'); });
-    stopObserving(); pauseAnims();
+    stopObserving(); pauseAnims(); stopHiddenVideos();
     document.getElementById('notesBtn').hidden = r !== 'lesson';
     if (r !== 'lesson') { setPanel(false); document.getElementById('selBtn').hidden = true; }
     if (r === 'notes') {
@@ -2298,11 +2412,11 @@
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps(); initStars();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
-      restoreSpot();
+      if (searchJump && searchJump.k === curKey) doSearchJump(); else restoreSpot();
       startObserving();
       if (ref.jump) { var j = ref.jump; ref.jump = null; setTimeout(function () { var t = document.getElementById(j); if (t) t.scrollIntoView(); }, 30); }
     }
@@ -2314,7 +2428,8 @@
     saveEl = document.getElementById('saveState');
     initBackup();
     initSync();
-    initLessonVideos(); renderSeries(); initVideoKeys();
+    initLessonVideos(); renderSeries(); initVideoKeys(); initMiniPlayer(); initSearch();
+    ['termFilter', 'mustOnly'].forEach(function (id) { document.getElementById(id).addEventListener('input', renderGathered); });
     window.addEventListener('hashchange', show);
     if (!location.hash) history.replaceState(null, '', '#dashboard');
     show();

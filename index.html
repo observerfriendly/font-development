@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1797025513">
+<link rel="stylesheet" href="styles.css?v=1797026212">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -26,6 +26,7 @@
     <a href="#lesson-0" data-nav="lesson" id="navLesson">Get started</a>
     <a href="#reference" data-nav="reference">Reference</a>
     <a href="#notes" data-nav="notes">All notes <span class="nav-count" id="navNotesCount">0</span></a>
+    <button type="button" class="nav-search" id="searchBtn" aria-haspopup="dialog" title="Search every lesson ( / )">Search</button>
   </nav>
   <button class="btn btn-s notes-btn" id="notesBtn" type="button" aria-expanded="false" aria-controls="notesPanel" hidden>Notes <span id="notesCount">0</span></button>
   <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
@@ -2442,6 +2443,11 @@
     <div id="nvList"></div>
   </div>
 </section>
+<dialog class="search-dlg" id="searchDlg" aria-label="Search every lesson">
+  <div class="dlg-head"><input type="search" id="searchIn" placeholder="Search every lesson, e.g. .notdef" aria-label="Search every lesson" autocomplete="off"><button class="btn btn-s" id="searchClose" type="button">Close</button></div>
+  <p class="small muted" id="searchMsg"></p>
+  <ol class="search-res" id="searchRes"></ol>
+</dialog>
 <section id="view-reference" class="view" hidden>
   <div class="wrap">
     <div class="ref-head">
@@ -2451,6 +2457,11 @@
     </div>
 
     <h2 class="sec-h"><span class="num">01</span> Your terms</h2>
+    <div class="term-tools">
+      <input type="search" id="termFilter" placeholder="Filter terms, e.g. .notdef" aria-label="Filter your terms">
+      <label class="tick"><input type="checkbox" id="mustOnly"> Must know only <span class="muted small" id="mustCount"></span></label>
+    </div>
+    <p class="small muted">Star ☆ a term, here or in a lesson’s Words, to add it to Must know.</p>
     <div id="gathered"></div>
 
     <h2 class="sec-h"><span class="num">02</span> Concept map</h2>
@@ -2465,6 +2476,6 @@
 </section>
 
 </main>
-<script src="app.js?v=1797025513"></script>
+<script src="app.js?v=1797026212"></script>
 </body>
 </html>
