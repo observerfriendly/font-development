@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/videos", "destination": "/#videos", "permanent": false }
+  ]
+}

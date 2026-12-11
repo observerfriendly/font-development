@@ -2156,6 +2156,8 @@
       renderNotesView(); document.title = 'All notes \u00b7 Font Development'; window.scrollTo(0, 0);
     } else if (r === 'dashboard') {
       renderDashboard(); document.title = 'Font Development'; window.scrollTo(0, 0);
+      // #videos is a shareable link straight to the video series
+      if (/^#videos/.test(location.hash)) setTimeout(function () { var v = document.getElementById('series'); if (v) v.previousElementSibling.previousElementSibling.scrollIntoView(); }, 30);
     } else if (r === 'reference') {
       if (!ref.ready) { initReference(); decorateIcons(); }
       renderGathered(); applyDragMode(); drawEdges(); document.title = 'Reference · Font Development'; window.scrollTo(0, 0);
