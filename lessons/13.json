@@ -1,0 +1,42 @@
+{
+  "n": 13, "readMin": 5, "rowIcon": "check", "pill": ["must", 2],
+  "lede": "By the end you will be able to write a script that runs the same checks on a whole folder of fonts and prints a pass/fail table.",
+  "sections": [
+    {"title": "What to check, and why automate", "icon": "check", "pill": ["must", 1], "blocks": [
+      ["words", [["Check", "One yes/no question about a font, such as “is the no-break space mapped?”."], ["Inspection", "Running a fixed list of checks on every font, every time."], ["Inventory", "The list of fonts a job or library depends on."]]],
+      ["think", "A pre-flight checklist. Pilots don’t skip items because the plane looked fine yesterday; the list is the same on every flight."],
+      ["why", "A migration can involve hundreds of fonts. Reading each one in TTX doesn’t scale; a script asks the same questions of all of them in seconds, and asks them the same way next month."],
+      ["draw", ["Write a checklist of five items from Lessons 05 to 12, such as “.notdef is glyph 0”.", "Draw a tick box beside each."]],
+      ["source", [["Google Fonts: Font Bakery checks", "https://fontbakery.readthedocs.io/"]]]
+    ]},
+    {"title": "Writing checks as functions", "icon": "pen", "pill": ["must", 2], "blocks": [
+      ["words", [["Function", "A named block of code. Here, one function returns every check’s result for one font."], ["Boolean", "True or False. Each check is one."]]],
+      ["think", "Each check is one question on a form; the function fills in the whole form for one font."],
+      ["real", "<p class=\"small muted\">font_inspect.py (excerpt):</p><p><code>def checks(f):</code><br><code>&nbsp;&nbsp;cmap = f.getBestCmap()</code><br><code>&nbsp;&nbsp;return {</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;\"notdef first\": f.getGlyphOrder()[0] == \".notdef\",</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;\"nbsp mapped\": 0xA0 in cmap,</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;\"weight sane\": 1 &lt;= f[\"OS/2\"].usWeightClass &lt;= 1000, … }</code></p>"],
+      ["why", "One small function per question keeps each check easy to read and easy to trust. Adding a new check means adding one line, not rewriting the script."],
+      ["skip", "Don’t name your script inspect.py: Python already has a module with that name, and the script then imports itself and fails. That really happened while this lesson was being written."]
+    ]},
+    {"title": "Running a folder", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["Batch", "Running the same thing over many files."], ["Report", "One row per font, one column per check."]]],
+      ["think", "A class register. Each row is a pupil, each column a subject, and a FAIL jumps out of the page."],
+      ["real", "<p class=\"small muted\"><code>python font_inspect.py fonts/</code> on five fonts, one of them deliberately broken:</p><p><code>font&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nbsp mapped&nbsp; mac=win family</code><br><code>BrokenSans-Regular.ttf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FAIL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FAIL</code><br><code>Lato-Regular.ttf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PASS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PASS</code><br><code>NimbusRoman-Regular.otf&nbsp;&nbsp;&nbsp;&nbsp;PASS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PASS</code><br><code>5 fonts, 2 failures</code></p><p class=\"small muted\">The broken copy had its Windows family name changed but not its Mac one (Lesson 12), and lost the no-break space mapping (Lesson 09). 7 checks ran on each font; only those two failed.</p>"],
+      ["why", "Seeded faults prove the checks work. A check that has never failed on purpose might be checking nothing."],
+      ["draw", ["Draw a grid: 5 rows of fonts, 7 columns of checks.", "Mark the two FAIL cells in red.", "Write “35 checks, 2 failures” under it."]]
+    ]},
+    {"title": "Comparing two versions", "icon": "crosshair", "pill": ["good", 2], "blocks": [
+      ["words", [["Diff check", "Comparing the same values in an old and a new font, glyph by glyph."], ["AFM", "The Type 1 metrics file from Lesson 06."]]],
+      ["think", "Counting the cards after the move (Lesson 06), done by a machine instead of by hand."],
+      ["real", "<p class=\"small muted\">Every width in NimbusRoman-Regular.afm against the converted .otf’s hmtx:</p><p><code>afm glyphs 855 · match 855 · differ 0 · missing 0</code></p>"],
+      ["why", "This is the core acceptance test of a Type 1 to OpenType migration. Zero differences means line breaks won’t move because of widths."],
+      ["draw", ["Draw two columns of numbers labelled AFM and OTF.", "Draw an equals sign between each pair.", "Write the totals: 855 match, 0 differ."]]
+    ]}
+  ],
+  "recap": ["Automated inspection asks the same questions of every font, every time.", "Write each check as one True/False line in a function.", "Run a folder and print one row per font, one column per check.", "Seed a broken font to prove the checks catch faults.", "Compare old and new fonts value by value, such as AFM widths."],
+  "quiz": [
+    {"q": "5 fonts are each run through 7 checks. How many results is that?", "a": 35, "why": "5 × 7 = 35."},
+    {"q": "35 results, 2 failures. How many passed?", "a": 33, "why": "35 − 2 = 33."},
+    {"q": "The AFM lists 855 widths and all match. How many differ?", "a": 0, "why": "855 − 855 = 0."},
+    {"q": "A folder holds 300 fonts and each takes 0.2 seconds to check. How many seconds for the whole folder?", "a": 60, "why": "300 × 0.2 = 60 seconds."},
+    {"q": "Which codepoint does the “nbsp mapped” check look for, in decimal? (U+00A0)", "a": 160, "why": "0xA0 = 10 × 16 = 160."}
+  ]
+}

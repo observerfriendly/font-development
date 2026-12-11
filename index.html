@@ -1115,6 +1115,64 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="12" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="13" hidden>
+  <p class="eyebrow">Module 04 · Python and FontTools · Lesson 13</p>
+  <h1>Automated font inspection</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to write a script that runs the same checks on a whole folder of fonts and prints a pass/fail table.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a13s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> What to check, and why automate</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Check</b><span>One yes/no question about a font, such as “is the no-break space mapped?”.</span></li><li><b>Inspection</b><span>Running a fixed list of checks on every font, every time.</span></li><li><b>Inventory</b><span>The list of fonts a job or library depends on.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A pre-flight checklist. Pilots don’t skip items because the plane looked fine yesterday; the list is the same on every flight.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A migration can involve hundreds of fonts. Reading each one in TTX doesn’t scale; a script asks the same questions of all of them in seconds, and asks them the same way next month.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write a checklist of five items from Lessons 05 to 12, such as “.notdef is glyph 0”.</li><li>Draw a tick box beside each.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fontbakery.readthedocs.io/" target="_blank" rel="noopener">Google Fonts: Font Bakery checks ↗</a></p></div></div>
+  </section>
+
+  <section id="a13s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Writing checks as functions</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Function</b><span>A named block of code. Here, one function returns every check’s result for one font.</span></li><li><b>Boolean</b><span>True or False. Each check is one.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Each check is one question on a form; the function fills in the whole form for one font.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">font_inspect.py (excerpt):</p><p><code>def checks(f):</code><br><code>&nbsp;&nbsp;cmap = f.getBestCmap()</code><br><code>&nbsp;&nbsp;return {</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;"notdef first": f.getGlyphOrder()[0] == ".notdef",</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;"nbsp mapped": 0xA0 in cmap,</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;"weight sane": 1 &lt;= f["OS/2"].usWeightClass &lt;= 1000, … }</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>One small function per question keeps each check easy to read and easy to trust. Adding a new check means adding one line, not rewriting the script.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Don’t name your script inspect.py: Python already has a module with that name, and the script then imports itself and fails. That really happened while this lesson was being written.</p></div></div>
+  </section>
+
+  <section id="a13s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Running a folder</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Batch</b><span>Running the same thing over many files.</span></li><li><b>Report</b><span>One row per font, one column per check.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A class register. Each row is a pupil, each column a subject, and a FAIL jumps out of the page.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted"><code>python font_inspect.py fonts/</code> on five fonts, one of them deliberately broken:</p><p><code>font&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nbsp mapped&nbsp; mac=win family</code><br><code>BrokenSans-Regular.ttf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FAIL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FAIL</code><br><code>Lato-Regular.ttf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PASS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PASS</code><br><code>NimbusRoman-Regular.otf&nbsp;&nbsp;&nbsp;&nbsp;PASS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PASS</code><br><code>5 fonts, 2 failures</code></p><p class="small muted">The broken copy had its Windows family name changed but not its Mac one (Lesson 12), and lost the no-break space mapping (Lesson 09). 7 checks ran on each font; only those two failed.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Seeded faults prove the checks work. A check that has never failed on purpose might be checking nothing.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a grid: 5 rows of fonts, 7 columns of checks.</li><li>Mark the two FAIL cells in red.</li><li>Write “35 checks, 2 failures” under it.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a13s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Comparing two versions</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Diff check</b><span>Comparing the same values in an old and a new font, glyph by glyph.</span></li><li><b>AFM</b><span>The Type 1 metrics file from Lesson 06.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Counting the cards after the move (Lesson 06), done by a machine instead of by hand.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Every width in NimbusRoman-Regular.afm against the converted .otf’s hmtx:</p><p><code>afm glyphs 855 · match 855 · differ 0 · missing 0</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is the core acceptance test of a Type 1 to OpenType migration. Zero differences means line breaks won’t move because of widths.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw two columns of numbers labelled AFM and OTF.</li><li>Draw an equals sign between each pair.</li><li>Write the totals: 855 match, 0 differ.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a13s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="13" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Automated inspection asks the same questions of every font, every time.</li><li>Write each check as one True/False line in a function.</li><li>Run a folder and print one row per font, one column per check.</li><li>Seed a broken font to prove the checks catch faults.</li><li>Compare old and new fonts value by value, such as AFM widths.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="13" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

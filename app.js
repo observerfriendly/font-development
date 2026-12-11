@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -58,7 +58,7 @@
     '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 00', sections: ['Many ways to write', 'Joining scripts: Arabic', 'Reordering and conjuncts: Devanagari', 'Setting many scripts together', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'lever', 'grid', 'check'] },
     '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 00', sections: ['A folder with its own Python', 'Installing FontTools', 'Your first script', 'Keeping it repeatable', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'check', 'check'] },
     '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 00', sections: ['The name table', 'OS/2 and post', 'Changing metadata with a script', 'Checking every record agrees', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'pen', icons: ['pen', 'list', 'pen', 'check', 'check'] },
-    '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
+    '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 00', sections: ['What to check, and why automate', 'Writing checks as functions', 'Running a folder', 'Comparing two versions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'check', icons: ['check', 'pen', 'list', 'crosshair', 'check'] },
     '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 05', sections: ['What is GSUB', 'Lookup types', 'Feature tags', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'lever', icons: ['lever', 'list', 'pen', 'hand', 'check', 'note'] },
     '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 05', sections: ['What is GPOS', 'Pair positioning', 'Mark attachment', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'crosshair', icons: ['crosshair', 'pen', 'list', 'hand', 'check', 'note'] },
     '16': { label: 'Lesson 16', short: 'L16', title: LESSONS[15], crumb: 'Module 06', sections: ['Ligature basics', 'Feature code', 'Testing features', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'lever', 'check', 'hand', 'check', 'note'] },
@@ -434,6 +434,13 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '13': [
+      { q: '5 fonts are each run through 7 checks. How many results is that?', a: 35, why: '5 × 7 = 35.' },
+      { q: '35 results, 2 failures. How many passed?', a: 33, why: '35 − 2 = 33.' },
+      { q: 'The AFM lists 855 widths and all match. How many differ?', a: 0, why: '855 − 855 = 0.' },
+      { q: 'A folder holds 300 fonts and each takes 0.2 seconds to check. How many seconds for the whole folder?', a: 60, why: '300 × 0.2 = 60 seconds.' },
+      { q: 'Which codepoint does the “nbsp mapped” check look for, in decimal? (U+00A0)', a: 160, why: '0xA0 = 10 × 16 = 160.' }
+    ],
     '12': [
       { q: 'Which name ID holds the PostScript name?', a: 6, why: 'ID 6, for example Lato-Regular.' },
       { q: 'What usWeightClass does a Bold style normally have?', a: 700, why: 'Regular 400, Bold 700.' },
