@@ -35,6 +35,12 @@
   ];
   var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
+  /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
+     dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
+  var MODULE_LESSONS = [
+    [1, 2, 3], [4, 5, 6, 7], [8, 9, 10], [11, 12, 13], [14, 15, 16],
+    [17, 18, 19], [20, 21, 22], [23, 24, 25], [26, 27], [28, 29, 30]
+  ];
   var WAITING = ['The letter template and pixels', 'Spacing, metrics and optical correction'];
   var SECTIONS = ['Glyph position and metrics', 'Ink bounds and advance', 'The letter template', 'Plot a point', 'Character to glyph', 'Quiz', 'Your notes'];
   /* Lesson keys: '0' = Getting started, '1' = rebuilt Lesson 01, 'o' = original draft of Lesson 01 (kept intact) */
@@ -72,6 +78,9 @@
     '30': { label: 'Lesson 30', short: 'L30', title: LESSONS[29], crumb: 'Module 10', sections: ['Project brief', 'Architecture', 'Implementation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'grid', 'pen', 'hand', 'check', 'note'] },
     'o': { label: 'Original draft', short: 'Draft', title: 'Original draft of Lesson 01', crumb: 'Original draft', sections: SECTIONS, readMin: 5, rowIcon: 'pen', icons: ['grid', 'bounds', 'pen', 'crosshair', 'play', 'check', 'note'] }
   };
+  MODULE_LESSONS.forEach(function (list, m) {
+    list.forEach(function (n) { if (LSN[n]) LSN[n].crumb = 'Module ' + String(m + 1).padStart(2, '0'); });
+  });
   var LKEYS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', 'o'];
 
   function hueStyle(h) { return '--fg-c:oklch(0.4 0.14 ' + h + ');--bg-c:oklch(0.95 0.04 ' + h + ')'; }
@@ -179,10 +188,10 @@
 
     document.getElementById('startHere').innerHTML = modHtml(HUES[0], ICONS[0], 'Start here', 'Getting started', rowHtml('0', '00', LSN['0'].title, '#lesson-0', true));
     var html = '';
-    for (var m = 0; m < 10; m++) {
+    for (var m = 0; m < MODULE_LESSONS.length; m++) {
       var rows = '';
-      for (var j = 1; j <= 3; j++) {
-        var n = m * 3 + j;
+      for (var j = 0; j < MODULE_LESSONS[m].length; j++) {
+        var n = MODULE_LESSONS[m][j];
         rows += rowHtml(String(n), String(n).padStart(2, '0'), LESSONS[n - 1], '#lesson-' + n, !!AVAILABLE[n]);
       }
       html += modHtml(HUES[m], ICONS[m], 'Module ' + String(m + 1).padStart(2, '0'), MODULES[m], rows);
@@ -1853,8 +1862,9 @@
   /* ---------- Routing ---------- */
   function curLesson() {
     var h = location.hash, m = /^#lesson-(30|[12]\d|[0-9]|o)(?![A-Za-z0-9])/.exec(h);
-    if (m) return m[1];
-    return /^#start/.test(h) ? '0' : null;
+    var key = m ? m[1] : /^#start/.test(h) ? '0' : null;
+    /* Unwritten lessons have no article yet: treat their links as the dashboard. */
+    return key !== null && document.querySelector('article.lsn[data-lesson="' + key + '"]') ? key : null;
   }
   function route() { return curLesson() !== null ? 'lesson' : /^#reference/.test(location.hash) ? 'reference' : /^#notes/.test(location.hash) ? 'notes' : 'dashboard'; }
   var lessonReady = false;

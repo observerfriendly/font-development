@@ -2,6 +2,8 @@
 
 Scope: the live site (`observerfriendly/font-development`), the 11 videos, and the target role (government publishing: Type 1 → OpenType migration, XML/XSLT, XPP composition).
 
+> **Decision (Dec 11):** no dedicated XSLT lessons — XSLT is introduced organically inside the lessons that already use XML (TTX, UFO/designspace, publishing). Sections 2–3 below are superseded on that point. **Done:** problems 1 and 2 fixed with a data-driven `MODULE_LESSONS` map (lesson numbers unchanged; TTX sits in Module 02, Module 09 has two lessons). Problem 5: add a short install step to L07 instead of moving lessons.
+
 ## 1. What's broken now
 
 | # | Problem | Where | Effect |
