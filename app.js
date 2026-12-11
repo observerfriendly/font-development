@@ -2108,6 +2108,8 @@
     }
   }
 
+  // Installable on phones: register the offline helper on the live site only (the Mac app loads file:// and updates itself).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
   document.addEventListener('DOMContentLoaded', function () {
     saveEl = document.getElementById('saveState');
     initBackup();
