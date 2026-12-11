@@ -1,0 +1,41 @@
+{
+  "n": 28, "readMin": 5, "rowIcon": "pen", "pill": ["later", 2],
+  "lede": "By the end you will be able to read a glyph’s outline in code, change it with a rule, and repeat the result exactly with a seed.",
+  "sections": [
+    {"title": "Outlines as data", "icon": "pen", "pill": ["good", 2], "blocks": [
+      ["words", [["Pen", "A FontTools object that receives a glyph’s drawing commands: moveTo, lineTo, curveTo, closePath."], ["RecordingPen", "A pen that stores those commands as a list you can read and change."]]],
+      ["think", "A pen plotter’s instruction tape. Record the tape, edit it, play it back."],
+      ["real", "<p class=\"small muted\">Lato’s o, drawn into a RecordingPen:</p><p><code>moveTo ×2 · qCurveTo ×8 · closePath ×2</code>: two contours (outside and counter), quadratic curves (Lesson 03)<br><code>36 points in total</code></p>"],
+      ["why", "Once a glyph is a list of numbers, any rule can change it: jitter, round, stretch, swap curves for lines. That is generative typography."],
+      ["draw", ["Draw an o with two contours.", "Write the tape beside it: move, 4 curves, close; move, 4 curves, close."]],
+      ["source", [["FontTools: pens", "https://fonttools.readthedocs.io/en/latest/pens/index.html"]]]
+    ]},
+    {"title": "Rules and randomness", "icon": "lever", "pill": ["good", 2], "blocks": [
+      ["words", [["Rule", "A function from old points to new points, such as “move each point up to 20 units in any direction”."], ["Seed", "The starting number of a random generator. The same seed gives the same “random” numbers every time."]]],
+      ["think", "Shuffling a deck in exactly the same way each time: it looks random, but you can deal the same hand again."],
+      ["real", "<p class=\"small muted\">Jitter every point of the o by up to ±20 units in x and y, seed 7:</p><p><code>36 points moved · largest move 26.3 units</code><br><code>first three offsets with seed 7: −7.05, −13.97, 6.04, and the same again on a rerun</code></p>"],
+      ["why", "±20 in both x and y can move a point up to √(20² + 20²) ≈ 28 units diagonally, which is why the largest move is over 20. Seeds make generative work reviewable: anyone can rebuild the exact same output."],
+      ["draw", ["Draw a point and a 40 × 40 box around it.", "Mark the farthest corner and write “≈ 28”."]]
+    ]},
+    {"title": "Data-driven type", "icon": "arc", "pill": ["later", 2], "blocks": [
+      ["words", [["Data-driven", "Mapping a value (weight, size, position) to a number from data."], ["Ink area", "The filled area of a glyph in square font units, from FontTools’ StatisticsPen."]]],
+      ["think", "A bar chart made from letters: the data sets how heavy or wide each one is."],
+      ["real", "<p class=\"small muted\">“Type” in Lato, ink area per letter:</p><p><code>T 427,996 · y 389,555 · p 530,717 · e 423,070</code></p><p class=\"small muted\">The Kinetic wave from Episode 09 maps a sine wave to wght per letter: 200, 332, 628, 865, 865, 628, 332.</p>"],
+      ["why", "Variable axes (Lessons 17–19) make data-driven type practical: you change a number, not a drawing. Keep it for headlines and graphics; body text must stay consistent."],
+      ["skip", "Writing generated glyphs back into a font, and creative-coding libraries."]
+    ]},
+    {"title": "Keeping it honest", "icon": "check", "pill": ["good", 1], "blocks": [
+      ["words", [["Reproducible", "Someone else can rebuild the same output from your code, inputs and seed."]]],
+      ["think", "A recipe card with exact quantities, not “a pinch of this”."],
+      ["why", "Record the font, version, rule and seed beside every generated image. The same habit you use for builds (Lesson 21) and measurements (Lesson 27)."]
+    ]}
+  ],
+  "recap": ["A pen turns a glyph into a list of drawing commands.", "A rule changes the points; a seed makes randomness repeatable.", "Variable axes let data drive type without redrawing.", "Record font, rule and seed so anyone can reproduce the result."],
+  "quiz": [
+    {"q": "Lato’s o has how many contours?", "a": 2, "why": "Two moveTo commands: outside and counter."},
+    {"q": "How many qCurveTo commands does the o use?", "a": 8, "why": "qCurveTo × 8."},
+    {"q": "Points move up to ±20 units in x and in y. What is the largest possible diagonal move, rounded to a whole unit?", "a": 28, "why": "√(20² + 20²) ≈ 28.3."},
+    {"q": "Which letter of “Type” has the most ink: T, y, p or e? Answer with its ink area in thousands (round).", "a": 531, "why": "p: 530,717, about 531 thousand."},
+    {"q": "The wave’s heaviest letters reach which wght? (round to whole number)", "a": 865, "why": "865.3 → 865."}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "n": 29, "readMin": 5, "rowIcon": "list", "pill": ["must", 2],
+  "lede": "By the end you will be able to turn the checks from this course into one command-line tool that reports clearly and fails a build when it should.",
+  "sections": [
+    {"title": "Designing the tool", "icon": "list", "pill": ["must", 2], "blocks": [
+      ["words", [["Check", "One small function that takes a font and returns pass or fail with a message."], ["Registry", "A list of checks the tool runs. Adding a check means adding one function to the list."]]],
+      ["think", "A pilot’s checklist: each line is short, and new lines can be added without rewriting the rest."],
+      ["real", "<p class=\"small muted\">The Lesson 13 tool, font_inspect.py, as the starting point:</p><p><code>7 checks · 5 fonts · BrokenSans fails 2 (no-break space missing, Mac and Windows family names differ)</code></p>"],
+      ["why", "One function per check keeps each rule easy to read, test and switch off. This is the same idea as Font Bakery’s profiles (Lesson 22), at the size you need."],
+      ["draw", ["Draw a list of 7 boxes labelled check 1 to 7.", "Draw an arrow from a font into the list and a report out of it."]]
+    ]},
+    {"title": "Checks worth including", "icon": "check", "pill": ["must", 2], "blocks": [
+      ["words", [["Coverage", "Does cmap include every character the job needs? (Lesson 09)"], ["Metadata", "Names, weight class, fsType, vendor (Lesson 12)."], ["Metrics", "Advance widths against a reference (Lessons 13 and 24)."], ["Shaping", "Glyph runs for test strings against golden output (Lesson 23)."]]],
+      ["think", "The four questions of every migration: can it set the text, is it named right, is it the same width, does it shape the same?"],
+      ["real", "<p class=\"small muted\">Results this course already produced that the tool can reuse as tests:</p><p><code>AFM vs OTF widths, Nimbus Roman: 855 match, 0 differ</code><br><code>“Wave” glyph run: total advance 4,991</code><br><code>Font Bakery on Lato: FAIL 5, ERROR 0</code></p>"],
+      ["why", "Each number above is now a known-good baseline. The tool’s job is to say quickly whether a new font still matches it."],
+      ["skip", "Checks for colour fonts, math fonts and vertical text."]
+    ]},
+    {"title": "Reports and exit codes", "icon": "note", "pill": ["must", 2], "blocks": [
+      ["words", [["JSON report", "Machine-readable results, one entry per font and check, saved next to the build."], ["Exit code", "0 when every required check passes; non-zero otherwise, so scripts and CI stop."], ["Severity", "Required checks fail the build; advisory checks only warn."]]],
+      ["think", "A smoke alarm (exit code) and a written incident log (JSON): one stops people, the other explains why."],
+      ["real", "<p><code>python font_inspect.py fonts/*.otf --report report.json</code><br><code>BrokenSans-Regular.otf&nbsp; FAIL nbsp-present, FAIL family-names-match</code><br><code>4 passed · 1 failed · exit code 1</code></p>"],
+      ["why", "An exit code lets the tool guard a pipeline automatically. The JSON report is the evidence you attach to a sign-off (Lesson 22)."],
+      ["draw", ["Draw a traffic light: green = exit 0, red = exit 1.", "Draw a page labelled report.json beside it."]]
+    ]},
+    {"title": "Testing the tester", "icon": "pen", "pill": ["good", 2], "blocks": [
+      ["words", [["Fixture", "A font made on purpose to pass or fail one check, like BrokenSans."]]],
+      ["think", "Testing a smoke alarm by holding a match under it."],
+      ["why", "A check that never fails might be broken. Keep one fixture per check that must fail it, and run them every time the tool changes."]
+    ]}
+  ],
+  "recap": ["Write one small function per check and keep them in a list.", "Cover coverage, metadata, metrics and shaping.", "Write a JSON report and exit non-zero when a required check fails.", "Keep failing fixtures to prove each check works."],
+  "quiz": [
+    {"q": "The Lesson 13 tool ran how many checks?", "a": 7, "why": "7 checks."},
+    {"q": "How many checks did BrokenSans fail?", "a": 2, "why": "nbsp and family names."},
+    {"q": "5 fonts, one fails. How many passed?", "a": 4, "why": "5 − 1 = 4."},
+    {"q": "What exit code should the tool return when every required check passes?", "a": 0, "why": "0 means success."},
+    {"q": "The AFM vs OTF comparison found how many differing widths?", "a": 0, "why": "855 match, 0 differ."}
+  ]
+}

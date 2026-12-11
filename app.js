@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 17: true, 18: true, 19: true, 20: true, 21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true, 28: true, 29: true, 30: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -73,9 +73,9 @@
     '25': { label: 'Lesson 25', short: 'L25', title: LESSONS[24], crumb: 'Module 00', sections: ['Rasterization', 'Hinting basics', 'Grid fitting changes widths', 'Print vs screen', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'rsb', 'check', 'check'] },
     '26': { label: 'Lesson 26', short: 'L26', title: LESSONS[25], crumb: 'Module 00', sections: ['Subsetting', 'unicode-range', 'Subset strategies and their risks', 'Checking a subset', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'lsb', icons: ['lsb', 'list', 'pen', 'check', 'check'] },
     '27': { label: 'Lesson 27', short: 'L27', title: LESSONS[26], crumb: 'Module 00', sections: ['Delivery formats', 'font-display', 'Loading strategies', 'Measuring performance', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'flag', icons: ['flag', 'play', 'pen', 'check', 'check'] },
-    '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 10', sections: ['Generative design', 'Parameter systems', 'Typography as code', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'play', icons: ['play', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '29': { label: 'Lesson 29', short: 'L29', title: LESSONS[28], crumb: 'Module 10', sections: ['Tool architecture', 'Inspection views', 'Building the UI', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'book', icons: ['book', 'grid', 'pen', 'hand', 'check', 'note'] },
-    '30': { label: 'Lesson 30', short: 'L30', title: LESSONS[29], crumb: 'Module 10', sections: ['Project brief', 'Architecture', 'Implementation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'stamp', icons: ['stamp', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '28': { label: 'Lesson 28', short: 'L28', title: LESSONS[27], crumb: 'Module 00', sections: ['Outlines as data', 'Rules and randomness', 'Data-driven type', 'Keeping it honest', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'pen', icons: ['pen', 'lever', 'arc', 'check', 'check'] },
+    '29': { label: 'Lesson 29', short: 'L29', title: LESSONS[28], crumb: 'Module 00', sections: ['Designing the tool', 'Checks worth including', 'Reports and exit codes', 'Testing the tester', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2'], exReq: false, rowIcon: 'list', icons: ['list', 'check', 'note', 'pen', 'check'] },
+    '30': { label: 'Lesson 30', short: 'L30', title: LESSONS[29], crumb: 'Module 00', sections: ['The brief', 'The plan', 'The evidence pack', 'Presenting the result', 'Check it and recap'], readMin: 6, paper: ['p1', 'p2'], exReq: false, rowIcon: 'flag', icons: ['flag', 'list', 'note', 'check', 'check'] },
     'o': { label: 'Original draft', short: 'Draft', title: 'Original draft of Lesson 01', crumb: 'Original draft', sections: SECTIONS, readMin: 5, rowIcon: 'pen', icons: ['grid', 'bounds', 'pen', 'crosshair', 'play', 'check', 'note'] }
   };
   MODULE_LESSONS.forEach(function (list, m) {
@@ -434,6 +434,27 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '30': [
+      { q: 'How many steps are in the migration plan?', a: 5, why: 'Inventory, convert, compare, validate, sign off.' },
+      { q: '“fifty office” is 12 characters and shapes to 9 glyphs. How many characters did ligatures absorb?', a: 3, why: '12 − 9 = 3.' },
+      { q: 'Adding liga grew the file from 107,092 to 107,212 bytes. By how many bytes?', a: 120, why: '107212 − 107092 = 120.' },
+      { q: 'How many widths matched between the AFM and the OTF?', a: 855, why: '855 match, 0 differ.' },
+      { q: 'How many files are in the suggested evidence pack (counting shaping/ as one)?', a: 5, why: 'README, commands, inspect.json, fontbakery.txt, shaping/.' }
+    ],
+    '29': [
+      { q: 'The Lesson 13 tool ran how many checks?', a: 7, why: '7 checks.' },
+      { q: 'How many checks did BrokenSans fail?', a: 2, why: 'nbsp and family names.' },
+      { q: '5 fonts, one fails. How many passed?', a: 4, why: '5 − 1 = 4.' },
+      { q: 'What exit code should the tool return when every required check passes?', a: 0, why: '0 means success.' },
+      { q: 'The AFM vs OTF comparison found how many differing widths?', a: 0, why: '855 match, 0 differ.' }
+    ],
+    '28': [
+      { q: 'Lato’s o has how many contours?', a: 2, why: 'Two moveTo commands: outside and counter.' },
+      { q: 'How many qCurveTo commands does the o use?', a: 8, why: 'qCurveTo × 8.' },
+      { q: 'Points move up to ±20 units in x and in y. What is the largest possible diagonal move, rounded to a whole unit?', a: 28, why: '√(20² + 20²) ≈ 28.3.' },
+      { q: 'Which letter of “Type” has the most ink: T, y, p or e? Answer with its ink area in thousands (round).', a: 531, why: 'p: 530,717, about 531 thousand.' },
+      { q: 'The wave’s heaviest letters reach which wght? (round to whole number)', a: 865, why: '865.3 → 865.' }
+    ],
     '27': [
       { q: 'The .otf is 82,264 bytes and the .woff2 is 53,552. How many bytes smaller is the woff2?', a: 28712, why: '82264 − 53552 = 28712.' },
       { q: 'Text appeared at 2,890 ms with block and 869 ms with swap. How many ms sooner with swap?', a: 2021, why: '2890 − 869 = 2021.' },
