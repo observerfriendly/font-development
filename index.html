@@ -817,6 +817,64 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="7" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="8" hidden>
+  <p class="eyebrow">Module 03 · Unicode and writing systems · Lesson 08</p>
+  <h1>Characters, codepoints and glyph IDs</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+  <p class="lede">By the end you will be able to tell a character from a glyph, read a codepoint such as U+00E9, and explain why a glyph’s number belongs to one font only.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a8s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Characters vs glyphs</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Character</b><span>A unit of meaning in text, such as “capital A”. It has no shape of its own.</span></li><li><b>Glyph</b><span>A drawn shape inside one font. The same character has a different glyph in every font.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A word and its handwriting. “A” is the same word whoever writes it; each font is a different hand.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Text files store characters. Fonts store glyphs. Swapping a font, as in a Type 1 conversion, must change every glyph while leaving every character alone.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write “capital A” in a box on the left.</li><li>Draw three arrows to the right.</li><li>At the end of each, draw an A in a different style: plain, serif, script.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/standard/principles.html" target="_blank" rel="noopener">Unicode: characters, not glyphs ↗</a></p></div></div>
+  </section>
+
+  <section id="a8s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Codepoints</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Unicode</b><span>The worldwide list that gives every character a number.</span></li><li><b>Codepoint</b><span>That number, written U+ and hexadecimal: A is U+0041, é is U+00E9, € is U+20AC.</span></li><li><b>UTF-8</b><span>The usual way to store codepoints as bytes. Common letters take 1 byte; others take 2 to 4.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A postcode for every character on Earth. The postcode never changes, whichever font delivers the letter.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>A</code> → U+0041 → 65 → UTF-8 <code>41</code><br><code>é</code> → U+00E9 → 233 → UTF-8 <code>c3 a9</code><br><code>€</code> → U+20AC → 8364 → UTF-8 <code>e2 82 ac</code></p><p class="small muted">From Python: <code>ord('é')</code> and <code>'é'.encode('utf-8')</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When text shows the wrong letters, such as “Ã©” where “é” should be, the bytes were read with the wrong encoding. The font is not the problem.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Make three columns: character, codepoint, bytes.</li><li>Fill in the A, é and € rows from the output above.</li><li>Circle the row that takes the most bytes.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">Unicode: UTF-8 FAQ ↗</a></p></div></div>
+  </section>
+
+  <section id="a8s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Glyph IDs</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Glyph ID</b><span>A glyph’s position in one font, counting from 0. Glyph 0 is always .notdef.</span></li><li><b>Glyph order</b><span>The list of every glyph by ID. TTX shows it as <code>&lt;GlyphOrder&gt;</code>.</span></li><li><b>Glyph name</b><span>A readable label such as <code>A</code> or <code>eacute</code>. Handy for people; software uses the ID.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A seat number in one theatre. Seat 3 means something in this theatre only; the next theatre puts someone else there.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular, 3,023 glyphs:</p><p><code>0 .notdef · 1 uni0000 · 2 space · 3 A · 4 Aogonek …</code><br><code>a</code> → glyph 45 · <code>é</code> (eacute) → glyph 2256 · <code>€</code> (Euro) → glyph 360</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Glyph IDs follow the designer’s order, not the alphabet. Kerning, substitutions and widths all point at IDs, so two versions of “the same” font can disagree. Always look characters up through cmap (Lesson 09), never by guessing an ID.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a row of five seats numbered 0 to 4.</li><li>Write Lato’s glyph names on them from the output above.</li><li>Under seat 0, write “shown when a glyph is missing”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a8s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Glyphs without a codepoint</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Unencoded glyph</b><span>A glyph no codepoint points to, such as a small capital or an alternate form.</span></li><li><b>Many to one</b><span>Several codepoints can share one glyph, such as a space and a no-break space.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Backstage crew. They never appear in the programme, but the show calls them on when it needs them.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Counted with FontTools on Lato Regular:</p><p>3,023 glyphs · 2,164 codepoints in cmap · <b>867 glyphs with no codepoint</b></p><p class="small muted">So 2,156 glyphs are reached by 2,164 codepoints: a few glyphs answer to more than one.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Unencoded glyphs only appear through layout features, GSUB in Lesson 14. A conversion that keeps the codepoints but drops the features loses them silently.</p></div></div>
+  </section>
+
+  <section id="a8s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="8" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>A character is meaning; a glyph is one font’s drawing of it.</li><li>Codepoints are fixed worldwide numbers; UTF-8 stores them in 1 to 4 bytes.</li><li>Glyph IDs are seat numbers in one font, starting with .notdef at 0.</li><li>Some glyphs have no codepoint and appear only through layout features.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="8" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>
