@@ -180,15 +180,17 @@
     { n: '05', title: 'Building an OpenType Font', len: '4:20', lessons: [6, 16, 21] },
     { n: '06', title: 'Automated Validation', len: '4:36', lessons: [6, 13, 22, 23, 25] },
     { n: '07', title: 'Composition and Publishing', len: '4:21', lessons: [27] },
-    { n: '08', title: 'Inside a Variable Font', len: '4:29', lessons: [17, 18] },
-    { n: '09', title: 'Type That Moves', len: '4:24', lessons: [19] },
+    { n: '08', title: 'Inside a Variable Font', len: '4:29', lessons: [17, 18], v: 2 },
+    { n: '09', title: 'Type That Moves', len: '4:24', lessons: [19], v: 2 },
     { n: '10', title: 'Squeezing the Font', len: '4:23', lessons: [4, 27] },
     { n: '11', title: 'Only the Glyphs You Need', len: '4:23', lessons: [26, 27] }
   ];
   function episodesFor(lesson) { return EPISODES.filter(function (e) { return e.lessons.indexOf(lesson) !== -1; }); }
+  // v: bump when a video is re-uploaded to the same Blob path, so cached copies are skipped.
+  function videoUrl(e, ext) { return VIDEO_BASE + '/ep' + e.n + '.' + ext + (e.v ? '?v=' + e.v : ''); }
   function videoHtml(e) {
-    return '<figure class="ep"><div class="video"><video controls preload="none" playsinline poster="' + VIDEO_BASE + '/ep' + e.n + '.jpg">' +
-      '<source src="' + VIDEO_BASE + '/ep' + e.n + '.mp4" type="video/mp4"></video></div>' +
+    return '<figure class="ep"><div class="video"><video controls preload="none" playsinline poster="' + videoUrl(e, 'jpg') + '">' +
+      '<source src="' + videoUrl(e, 'mp4') + '" type="video/mp4"></video></div>' +
       '<figcaption><b>Episode ' + e.n + '</b> · ' + e.title + ' <span class="muted">· ' + e.len + '</span></figcaption></figure>';
   }
   function lessonLinks(list) {
