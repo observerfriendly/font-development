@@ -934,6 +934,67 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="9" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="10" hidden>
+  <p class="eyebrow">Module 03 · Unicode and writing systems · Lesson 10</p>
+  <h1>Multiscript typography</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to explain why Arabic and Devanagari can’t be typeset letter by letter, and read a shaping result that proves it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a10s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Many ways to write</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Script</b><span>A writing system, such as Latin, Arabic or Devanagari (Lesson 09).</span></li><li><b>Direction</b><span>Latin runs left to right (LTR). Arabic and Hebrew run right to left (RTL).</span></li><li><b>Shaping</b><span>Choosing and placing the right glyphs for a run of characters. A shaping engine such as HarfBuzz does it.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>One stage, different choreography. Latin dancers stand in a line. Arabic dancers hold hands and change pose depending on their neighbours. Devanagari dancers sometimes swap places or merge into one figure.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>For Latin, one character usually becomes one glyph. For many scripts it doesn’t, so a font, a layout engine and a proof all have to understand the script’s rules.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw three short arrows: two pointing right (Latin, Devanagari) and one pointing left (Arabic).</li><li>Label each arrow with its script name.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.w3.org/International/layout" target="_blank" rel="noopener">W3C: Language enablement ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Joining scripts: Arabic</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Contextual form</b><span>An Arabic letter can have up to four shapes: isolated, initial, medial and final.</span></li><li><b>Ligature</b><span>Two or more characters drawn as one glyph. Lam followed by alef must join as lam-alef.</span></li><li><b>Cluster</b><span>The characters a glyph came from, counted from 0.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Joined-up handwriting. The same letter looks different at the start, middle or end of a word.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz shaping the word سلام (salaam, 4 characters) with Geeza Pro, built into macOS:</p><p><code>hb-shape GeezaPro.ttc "سلام"</code><br><code>[u0645.meem=3 | u0644_u0627.final.lamAlef=1 | u0633.initial.seen=0]</code></p><p class="small muted">Three glyphs, listed left to right as they appear on screen. Seen takes its initial form; lam and alef become one glyph; the number after = is the cluster.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>4 characters became 3 glyphs, and the order on screen is the reverse of the order typed. Counting glyphs as if they were characters, or proofing without a shaping engine, gives the wrong answer.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the four letters س ل ا م in a row, right to left, as separate shapes.</li><li>Underneath, write the joined word سلام.</li><li>Circle the lam-alef pair and write “1 glyph”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/what-is-harfbuzz.html" target="_blank" rel="noopener">HarfBuzz: what is shaping? ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Reordering and conjuncts: Devanagari</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Vowel sign</b><span>A mark attached to a consonant. The sign for i (ि) is typed after the consonant but drawn before it.</span></li><li><b>Conjunct</b><span>Two or more consonants joined into one shape, linked by a virama (्).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A sentence where one word is spoken last but written first. The text stores the spoken order; the shaper rearranges it for the eye.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz with Kohinoor Devanagari (macOS):</p><p><code>कि</code> (U+0915 U+093F) → <code>[uni093F.alt05 | uni0915]</code>: the vowel sign comes first<br><code>क्ष</code> (3 characters) → <code>[uni0915094D0937]</code>: one conjunct glyph<br><code>हिन्दी</code> (6 characters) → 4 glyphs</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font has to carry these extra glyphs and the rules (GSUB, Lesson 14) that call them. If a converted font loses the rules, the text still has the right characters but reads wrongly.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> The full Indic shaping model: syllable clusters, reph and the order of feature application.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write क then ि in the order they are typed.</li><li>Draw an arrow that moves ि to the left of क.</li><li>Write कि underneath as it appears.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/script-development/devanagari" target="_blank" rel="noopener">Microsoft: developing Devanagari fonts ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Setting many scripts together</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Font stack</b><span>An ordered list of fonts. Software tries the first, then the next, for each missing character.</span></li><li><b>Harmonizing</b><span>Matching size, weight and line height across fonts so mixed text looks like one family.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A choir from several towns. Each sings in its own language; the conductor makes sure they keep the same volume and tempo.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>No single font covers everything well. Lato has no Arabic (Lesson 09), so a document mixing English and Arabic needs a second font chosen on purpose, not left to fallback.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">A web font stack that names a font for each script:</p><p><code>font-family: Lato, "Geeza Pro", "Kohinoor Devanagari", sans-serif;</code></p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Google Fonts: Noto, a family for every script ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="10" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Shaping turns characters into glyphs using the script’s rules.</li><li>Arabic letters change shape with their neighbours, and some pairs must form ligatures.</li><li>Devanagari reorders vowel signs and joins consonants into conjuncts.</li><li>Glyph count and screen order can differ from character count and typing order.</li><li>Mixed-script text needs a planned font for each script.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="10" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

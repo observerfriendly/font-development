@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -55,7 +55,7 @@
     '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 02', sections: ['Font to text and back', 'Dumping a font', 'Reading the XML', 'Asking the XML questions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'list', 'pen', 'crosshair', 'check'] },
     '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Glyphs without a codepoint', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check'] },
     '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Subtables and formats', 'Script coverage', 'When a character is missing', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check'] },
-    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 04', sections: ['Writing systems', 'Complex scripts', 'Shaping requirements', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'grid', 'hand', 'check', 'note'] },
+    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 00', sections: ['Many ways to write', 'Joining scripts: Arabic', 'Reordering and conjuncts: Devanagari', 'Setting many scripts together', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'lever', 'grid', 'check'] },
     '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 04', sections: ['Python setup', 'FontTools basics', 'Your first script', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'hand', 'check', 'note'] },
     '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
     '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 05', sections: ['Inspection goals', 'Building checks', 'Automation', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'check', icons: ['check', 'list', 'pen', 'hand', 'check', 'note'] },
@@ -434,6 +434,13 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '10': [
+      { q: 'سلام has 4 characters and shapes to 3 glyphs. How many fewer glyphs than characters?', a: 1, why: '4 − 3 = 1: lam and alef became one glyph.' },
+      { q: 'How many contextual forms can one Arabic letter have at most?', a: 4, why: 'Isolated, initial, medial and final.' },
+      { q: 'क्ष is 3 characters. How many glyphs does Kohinoor Devanagari draw?', a: 1, why: 'The whole conjunct is one glyph.' },
+      { q: 'हिन्दी has 6 characters and shapes to 4 glyphs. How many fewer glyphs?', a: 2, why: '6 − 4 = 2.' },
+      { q: 'In कि, how many characters are typed before the vowel sign ि?', a: 1, why: 'क is typed first; ि comes second but is drawn first.' }
+    ],
     '3': [
       { q: 'How many off-curve points does one quadratic curve segment use?', a: 1, why: 'Start point, one handle, end point.' },
       { q: 'How many off-curve points does one cubic curve segment use?', a: 2, why: 'Start point, two handles, end point.' },

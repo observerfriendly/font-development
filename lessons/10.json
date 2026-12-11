@@ -1,0 +1,45 @@
+{
+  "n": 10, "readMin": 5, "rowIcon": "book", "pill": ["must", 2],
+  "lede": "By the end you will be able to explain why Arabic and Devanagari can’t be typeset letter by letter, and read a shaping result that proves it.",
+  "sections": [
+    {"title": "Many ways to write", "icon": "book", "pill": ["must", 1], "blocks": [
+      ["words", [["Script", "A writing system, such as Latin, Arabic or Devanagari (Lesson 09)."], ["Direction", "Latin runs left to right (LTR). Arabic and Hebrew run right to left (RTL)."], ["Shaping", "Choosing and placing the right glyphs for a run of characters. A shaping engine such as HarfBuzz does it."]]],
+      ["think", "One stage, different choreography. Latin dancers stand in a line. Arabic dancers hold hands and change pose depending on their neighbours. Devanagari dancers sometimes swap places or merge into one figure."],
+      ["why", "For Latin, one character usually becomes one glyph. For many scripts it doesn’t, so a font, a layout engine and a proof all have to understand the script’s rules."],
+      ["draw", ["Draw three short arrows: two pointing right (Latin, Devanagari) and one pointing left (Arabic).", "Label each arrow with its script name."]],
+      ["source", [["W3C: Language enablement", "https://www.w3.org/International/layout"]]]
+    ]},
+    {"title": "Joining scripts: Arabic", "icon": "pen", "pill": ["must", 2], "blocks": [
+      ["words", [["Contextual form", "An Arabic letter can have up to four shapes: isolated, initial, medial and final."], ["Ligature", "Two or more characters drawn as one glyph. Lam followed by alef must join as lam-alef."], ["Cluster", "The characters a glyph came from, counted from 0."]]],
+      ["think", "Joined-up handwriting. The same letter looks different at the start, middle or end of a word."],
+      ["real", "<p class=\"small muted\">HarfBuzz shaping the word سلام (salaam, 4 characters) with Geeza Pro, built into macOS:</p><p><code>hb-shape GeezaPro.ttc \"سلام\"</code><br><code>[u0645.meem=3 | u0644_u0627.final.lamAlef=1 | u0633.initial.seen=0]</code></p><p class=\"small muted\">Three glyphs, listed left to right as they appear on screen. Seen takes its initial form; lam and alef become one glyph; the number after = is the cluster.</p>"],
+      ["why", "4 characters became 3 glyphs, and the order on screen is the reverse of the order typed. Counting glyphs as if they were characters, or proofing without a shaping engine, gives the wrong answer."],
+      ["draw", ["Write the four letters س ل ا م in a row, right to left, as separate shapes.", "Underneath, write the joined word سلام.", "Circle the lam-alef pair and write “1 glyph”."]],
+      ["source", [["HarfBuzz: what is shaping?", "https://harfbuzz.github.io/what-is-harfbuzz.html"]]]
+    ]},
+    {"title": "Reordering and conjuncts: Devanagari", "icon": "lever", "pill": ["good", 2], "blocks": [
+      ["words", [["Vowel sign", "A mark attached to a consonant. The sign for i (ि) is typed after the consonant but drawn before it."], ["Conjunct", "Two or more consonants joined into one shape, linked by a virama (्)."]]],
+      ["think", "A sentence where one word is spoken last but written first. The text stores the spoken order; the shaper rearranges it for the eye."],
+      ["real", "<p class=\"small muted\">HarfBuzz with Kohinoor Devanagari (macOS):</p><p><code>कि</code> (U+0915 U+093F) → <code>[uni093F.alt05 | uni0915]</code>: the vowel sign comes first<br><code>क्ष</code> (3 characters) → <code>[uni0915094D0937]</code>: one conjunct glyph<br><code>हिन्दी</code> (6 characters) → 4 glyphs</p>"],
+      ["why", "A font has to carry these extra glyphs and the rules (GSUB, Lesson 14) that call them. If a converted font loses the rules, the text still has the right characters but reads wrongly."],
+      ["skip", "The full Indic shaping model: syllable clusters, reph and the order of feature application."],
+      ["draw", ["Write क then ि in the order they are typed.", "Draw an arrow that moves ि to the left of क.", "Write कि underneath as it appears."]],
+      ["source", [["Microsoft: developing Devanagari fonts", "https://learn.microsoft.com/en-us/typography/script-development/devanagari"]]]
+    ]},
+    {"title": "Setting many scripts together", "icon": "grid", "pill": ["good", 2], "blocks": [
+      ["words", [["Font stack", "An ordered list of fonts. Software tries the first, then the next, for each missing character."], ["Harmonizing", "Matching size, weight and line height across fonts so mixed text looks like one family."]]],
+      ["think", "A choir from several towns. Each sings in its own language; the conductor makes sure they keep the same volume and tempo."],
+      ["why", "No single font covers everything well. Lato has no Arabic (Lesson 09), so a document mixing English and Arabic needs a second font chosen on purpose, not left to fallback."],
+      ["real", "<p class=\"small muted\">A web font stack that names a font for each script:</p><p><code>font-family: Lato, \"Geeza Pro\", \"Kohinoor Devanagari\", sans-serif;</code></p>"],
+      ["source", [["Google Fonts: Noto, a family for every script", "https://fonts.google.com/noto"]]]
+    ]}
+  ],
+  "recap": ["Shaping turns characters into glyphs using the script’s rules.", "Arabic letters change shape with their neighbours, and some pairs must form ligatures.", "Devanagari reorders vowel signs and joins consonants into conjuncts.", "Glyph count and screen order can differ from character count and typing order.", "Mixed-script text needs a planned font for each script."],
+  "quiz": [
+    {"q": "سلام has 4 characters and shapes to 3 glyphs. How many fewer glyphs than characters?", "a": 1, "why": "4 − 3 = 1: lam and alef became one glyph."},
+    {"q": "How many contextual forms can one Arabic letter have at most?", "a": 4, "why": "Isolated, initial, medial and final."},
+    {"q": "क्ष is 3 characters. How many glyphs does Kohinoor Devanagari draw?", "a": 1, "why": "The whole conjunct is one glyph."},
+    {"q": "हिन्दी has 6 characters and shapes to 4 glyphs. How many fewer glyphs?", "a": 2, "why": "6 − 4 = 2."},
+    {"q": "In कि, how many characters are typed before the vowel sign ि?", "a": 1, "why": "क is typed first; ि comes second but is drawn first."}
+  ]
+}
