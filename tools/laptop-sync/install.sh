@@ -1,5 +1,6 @@
 #!/bin/zsh
-# One-time setup on another Mac: clone the three course repos and keep them in sync automatically.
+# One-time setup on another Mac: install the Font Development app, clone the three course repos and keep them in sync.
+# Safe to run again: existing repos are kept, the app is replaced with the latest.
 #   - every 30 minutes (and at login) each repo pulls from GitHub (fast-forward only, never overwrites local work)
 #   - every commit made on this Mac is pushed automatically
 # Run:  zsh install.sh        Undo:  zsh install.sh --uninstall
@@ -51,4 +52,13 @@ cat > $PLIST <<PL
 PL
 launchctl bootout gui/$(id -u)/$LABEL 2>/dev/null || true
 launchctl bootstrap gui/$(id -u) $PLIST
+# Install the Font Development app (its lessons update themselves on launch).
+TMP=$(mktemp -d)
+gh release download app-latest -R observerfriendly/font-development-app -p '*.zip' -D $TMP --clobber
+mkdir -p ~/Applications && rm -rf ~/Applications/"Font Development.app"
+ditto -x -k $TMP/*.zip ~/Applications/ && rm -rf $TMP
+echo "Installed: ~/Applications/Font Development.app"
+open ~/Applications/"Font Development.app"
+
 echo "Done. Repos in $BASE pull every 30 min; log: ~/Library/Logs/course-sync.log"
+echo "Open the app any time with Spotlight (Cmd+Space, type: Font Development)."
