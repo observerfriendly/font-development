@@ -875,6 +875,65 @@
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="8" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
+<article class="lsn" data-lesson="9" hidden>
+  <p class="eyebrow">Module 03 · Unicode and writing systems · Lesson 09</p>
+  <h1>Character mapping and script coverage</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to read a font’s cmap, say which writing systems it covers, and predict what happens when a character is missing.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a9s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> The cmap table</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>cmap</b><span>The character map. It turns a codepoint (Lesson 08) into a glyph.</span></li><li><b>Mapping</b><span>One pair: a codepoint and the glyph it points to.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A phone book. You look up a name (the codepoint) and get a number to call (the glyph). Names not in the book get no answer.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">From <code>ttx -t cmap Lato-Regular.ttf</code>:</p><p><code>&lt;map code="0x141" name="Lslash"/&gt;</code> Ł<br><code>&lt;map code="0x416" name="uni0416"/&gt;</code> Ж</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>cmap is the only door from text into a font. If a codepoint is not listed, no other table can help: the character cannot be drawn by this font.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a two-column table: codepoint, glyph.</li><li>Fill in U+0041 → A, U+0141 → Lslash, U+0416 → uni0416.</li><li>Add U+0905 and write “not listed” next to it.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/cmap" target="_blank" rel="noopener">Microsoft: cmap ↗</a></p></div></div>
+  </section>
+
+  <section id="a9s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Subtables and formats</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Subtable</b><span>One complete phone book. A cmap can hold several, one per platform and encoding.</span></li><li><b>Platform 3, encoding 1</b><span>The Windows Unicode subtable. The one most software reads first.</span></li><li><b>Format 4</b><span>Stores codepoints up to U+FFFF in compact ranges.</span></li><li><b>Format 12</b><span>Stores any codepoint, including emoji and rare scripts above U+FFFF.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The same phone book printed in different editions. Each reader picks the edition it knows best.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s cmap has three subtables:</p><p><code>platform 0 · encoding 3 · format 4 · 2,164 entries</code><br><code>platform 1 · encoding 0 · format 6 · 223 entries</code> (old Mac)<br><code>platform 3 · encoding 1 · format 4 · 2,164 entries</code></p><p class="small muted">Count them yourself: <code>xmllint --xpath 'count(//cmap_format_4[@platformID="3"]/map)' lato.ttx</code> → <code>2164</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The Unicode subtables should agree. When a converted font’s subtables disagree, one app shows a letter and another shows a box.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Format 14, which maps variation selectors, and the byte layout of format 4 segments.</p></div></div>
+  </section>
+
+  <section id="a9s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Script coverage</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Script</b><span>A writing system, such as Latin, Greek, Cyrillic, Arabic or Devanagari.</span></li><li><b>Block</b><span>A named range of codepoints, such as Latin Extended-A (U+0100 to U+017F).</span></li><li><b>Coverage</b><span>How many of a block’s characters the font maps.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A passport with stamps. Each block is a country; coverage says which ones this font has visited and how thoroughly.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular, assigned characters mapped per block (counted with FontTools):</p><p>Basic Latin <b>95/95</b> · Latin-1 Supplement <b>96/96</b> · Latin Extended-A <b>128/128</b><br>Greek and Coptic <b>127/135</b> · Cyrillic <b>255/256</b><br>Arabic <b>0/256</b> · Devanagari <b>0/128</b></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>“Supports Polish” means every Polish letter is mapped, not most. Check by block or by a language’s letter list before you promise a font for a job.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw seven bars, one per block above.</li><li>Shade each bar to its coverage: full, nearly full or empty.</li><li>Write “needs another font” beside the empty bars.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/" target="_blank" rel="noopener">Unicode: code charts by block ↗</a></p></div></div>
+  </section>
+
+  <section id="a9s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> When a character is missing</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>.notdef</b><span>Glyph 0, usually an empty box. Drawn when the font has no mapping.</span></li><li><b>Fallback</b><span>When software quietly borrows the character from another font instead.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A missing actor. Either an empty chair sits on stage (.notdef), or an understudy from another company steps in (fallback) and looks a little different.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Browsers usually fall back, so a gap can look fine on screen and still be wrong. Print and composition systems often draw .notdef instead, so the gap shows up on the page. Check coverage before the job, not after the proof.</p></div></div>
+    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the word “Łódź अ” in Lato’s style.</li><li>Draw an empty box where अ would go.</li><li>Next to it, draw अ in a different style and label it “fallback”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+  </section>
+
+  <section id="a9s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="9" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>cmap is the only way from a codepoint to a glyph.</li><li>A cmap holds several subtables; Windows Unicode (3, 1) is read most.</li><li>Format 4 covers up to U+FFFF; format 12 covers everything.</li><li>Coverage is counted per block or per language, and gaps show as .notdef or as fallback.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="9" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
 <article class="lsn" data-lesson="o" hidden>
       <p class="eyebrow">Original draft · Lesson 01, kept intact</p>
       <div class="banner"><p><b>This is the first, longer draft of Lesson 01.</b> It is kept whole while Lessons 02 and 03 are rebuilt from it. Your progress and notes on it are saved separately.</p><p><a href="#lesson-1">Go to the rebuilt Lesson 01 ↗</a></p></div>

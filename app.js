@@ -33,7 +33,7 @@
     'M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01',
     'M12 3v6M12 15v6M3 12h6M15 12h6'
   ];
-  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true };
+  var AVAILABLE = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true };
   /* topics that used to sit at 02 and 03, kept here until you choose where they go */
   /* Which lessons belong to each module (index matches MODULES). Single source of truth for the
      dashboard grid and every lesson's breadcrumb; modules may hold any number of lessons. */
@@ -54,7 +54,7 @@
     '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['Same letters, new cabinet', 'Inside a Type 1 font', 'What the compiler needs', 'What to check afterwards', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'note', 'pen', 'list', 'check'] },
     '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 02', sections: ['Font to text and back', 'Dumping a font', 'Reading the XML', 'Asking the XML questions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'list', 'pen', 'crosshair', 'check'] },
     '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Glyphs without a codepoint', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check'] },
-    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Script coverage', 'Mapping strategies', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check', 'note'] },
+    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Subtables and formats', 'Script coverage', 'When a character is missing', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check'] },
     '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 04', sections: ['Writing systems', 'Complex scripts', 'Shaping requirements', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'grid', 'hand', 'check', 'note'] },
     '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 04', sections: ['Python setup', 'FontTools basics', 'Your first script', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'hand', 'check', 'note'] },
     '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 04', sections: ['Name table', 'OS/2 and post', 'Writing metadata', 'Try it', 'Check it', 'Recap'], readMin: 4, paper: [], exReq: true, rowIcon: 'pen', icons: ['pen', 'list', 'book', 'hand', 'check', 'note'] },
@@ -468,6 +468,13 @@
       { q: 'How many bytes does € (U+20AC) take in UTF-8?', a: 3, why: 'e2 82 ac: three bytes.' },
       { q: 'A font has 500 glyphs. What is the highest glyph ID?', a: 499, why: 'IDs count from 0, so the last is 500 − 1 = 499.' },
       { q: 'Lato has 3,023 glyphs and 867 have no codepoint. How many can be reached straight from a codepoint?', a: 2156, why: '3023 − 867 = 2156.' }
+    ],
+    '9': [
+      { q: 'Latin Extended-A runs from U+0100 to U+017F. How many codepoints is that?', a: 128, why: '0x17F − 0x100 + 1 = 383 − 256 + 1 = 128.' },
+      { q: 'Lato maps 127 of the 135 assigned Greek and Coptic characters. How many are missing?', a: 8, why: '135 − 127 = 8.' },
+      { q: 'Lato\u2019s Windows subtable has 2,164 entries and the old Mac one has 223. How many more does Windows have?', a: 1941, why: '2164 − 223 = 1941.' },
+      { q: 'A font has no mapping for अ and no fallback is used. Which glyph ID is drawn?', a: 0, why: 'Glyph 0, .notdef, the empty box.' },
+      { q: 'What is the highest codepoint a format 4 subtable can hold, in decimal? (U+FFFF)', a: 65535, why: '0xFFFF = 65535. Beyond that needs format 12.' }
     ],
     '5': [
       { q: 'A TrueType-outline font has 250 glyphs. How many offsets are in loca?', a: 251, why: 'One per glyph plus one extra at the end: 250 + 1.' },
