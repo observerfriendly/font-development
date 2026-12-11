@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1797027109">
+<link rel="stylesheet" href="styles.css?v=1797027817">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -800,7 +800,8 @@
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A translator for a sealed binder. Lesson 04’s tables are written in bytes no person can read. TTX reads them aloud as plain text, and can turn your edited text back into bytes.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Every table from Lesson 05 becomes something you can read, search, compare and edit in a text editor. It is the fastest way to answer “what is really inside this font?”</p></div></div>
     <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>TTX comes with FontTools. In Terminal, run <code>pip install fonttools</code>, then <code>ttx --version</code>. A number such as <code>4.69.1</code> means it is ready. Lesson 11 sets up the full environment.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a closed box on the left and write “font.ttf (bytes)”.</li><li>Draw a page of lines on the right and write “font.ttx (text)”.</li><li>Draw an arrow along the top labelled “dump” and one along the bottom labelled “compile”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l7-roundtrip&quot;, &quot;prompt&quot;: &quot;Which side of the round trip does each belong to?&quot;, &quot;zones&quot;: [&quot;Font file (bytes)&quot;, &quot;TTX file (text)&quot;], &quot;items&quot;: [[&quot;font.ttf&quot;, 0], [&quot;What apps read&quot;, 0], [&quot;Made by ttx font.ttx&quot;, 0], [&quot;font.ttx&quot;, 1], [&quot;Readable XML&quot;, 1], [&quot;Made by ttx font.ttf&quot;, 1]]}"></div></div></div>
+    <div class="blk xvb"><p class="lbl">Pull it apart</p><div class="bd"><div class="xv" data-xv="{&quot;hint&quot;: &quot;ttx turns the font into one XML file with a section per table. Pull it apart to see a few of Lato’s.&quot;, &quot;layers&quot;: [{&quot;label&quot;: &quot;&amp;lt;ttFont&amp;gt;&quot;, &quot;hue&quot;: 20, &quot;body&quot;: &quot;&lt;code&gt;lato.ttx&lt;/code&gt;&quot;, &quot;text&quot;: &quot;The whole font as readable XML. ttx can turn it back into a font.&quot;}, {&quot;label&quot;: &quot;head&quot;, &quot;hue&quot;: 250, &quot;body&quot;: &quot;&lt;code&gt;unitsPerEm 2000&lt;/code&gt;&quot;, &quot;text&quot;: &quot;Global facts. Lato’s em is 2,000 units.&quot;}, {&quot;label&quot;: &quot;cmap&quot;, &quot;hue&quot;: 205, &quot;body&quot;: &quot;&lt;code&gt;0x41 → A&lt;/code&gt;&quot;, &quot;text&quot;: &quot;Character codes mapped to glyph names.&quot;}, {&quot;label&quot;: &quot;hmtx&quot;, &quot;hue&quot;: 65, &quot;body&quot;: &quot;&lt;code&gt;H width 1527 lsb 183&lt;/code&gt;&quot;, &quot;text&quot;: &quot;Advance width and left side bearing for every glyph.&quot;}, {&quot;label&quot;: &quot;glyf&quot;, &quot;hue&quot;: 135, &quot;body&quot;: &quot;&lt;code&gt;H: 12 points, xMax 1344&lt;/code&gt;&quot;, &quot;text&quot;: &quot;The outlines: every point of every glyph, the biggest table at 397,998 bytes.&quot;}, {&quot;label&quot;: &quot;name&quot;, &quot;hue&quot;: 320, &quot;body&quot;: &quot;&lt;code&gt;Lato · Regular&lt;/code&gt;&quot;, &quot;text&quot;: &quot;The font’s names, version and licence.&quot;}]}"></div></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/ttx.html" target="_blank" rel="noopener">FontTools: TTX ↗</a></p></div></div>
   </section>
 
@@ -811,7 +812,7 @@
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Asking an archive for just the pages you need. The list (<code>-l</code>) is the catalogue; <code>-t</code> fetches single pages.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A full dump of a big font can run to hundreds of thousands of lines. Asking for one or two tables keeps the file small enough to read.</p></div></div>
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Part of <code>ttx -l Lato-Regular.ttf</code> (Lato 2.0, OFL):</p><p><code>head&nbsp; 0x0BB083D7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 54&nbsp;&nbsp;&nbsp;&nbsp; 268</code><br><code>hmtx&nbsp; 0x90C51A25&nbsp;&nbsp; 12092&nbsp;&nbsp;&nbsp;&nbsp; 488</code><br><code>glyf&nbsp; 0x42649D8E&nbsp; 397998&nbsp;&nbsp; 33352</code></p><p class="small muted">Tag, checksum, length in bytes, offset in bytes. These are the same columns as the table directory in Lesson 04.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write three rows: head, hmtx, glyf.</li><li>Next to each, write its length from the output above.</li><li>Circle the biggest one. That is where the outlines live.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l7-lengths&quot;, &quot;prompt&quot;: &quot;Match each of Lato’s tables to its length and offset from ttx -l.&quot;, &quot;zones&quot;: [&quot;head&quot;, &quot;hmtx&quot;, &quot;glyf&quot;], &quot;items&quot;: [[&quot;54 bytes&quot;, 0], [&quot;offset 268&quot;, 0], [&quot;12,092 bytes&quot;, 1], [&quot;offset 488&quot;, 1], [&quot;397,998 bytes: the biggest&quot;, 2], [&quot;offset 33352&quot;, 2]]}"></div></div></div>
   </section>
 
   <section id="a7s3" data-sec="3">
@@ -822,7 +823,7 @@
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato’s capital H, from <code>-t hmtx</code> and <code>-t glyf</code> (unitsPerEm is 2000):</p><p><code>&lt;mtx name="H" width="1527" lsb="183"/&gt;</code><br><code>&lt;TTGlyph name="H" xMin="183" yMin="0" xMax="1344" yMax="1433"&gt;</code><br><code>&nbsp;&nbsp;&lt;pt x="1344" y="1433" on="1"/&gt;</code> … 12 points, all <code>on="1"</code></p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lesson 02, in real numbers. The left side bearing 183 equals xMin. The right side bearing is advance − xMax = 1527 − 1344 = 183. An H made of straight lines needs no handles, so every point is on the curve.</p></div></div>
     <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> The <code>&lt;instructions&gt;</code> block under each glyph. That is hinting, covered in Lesson 25.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a box 1527 wide. Draw the H inside it from x = 183 to x = 1344.</li><li>Label both gaps 183.</li><li>Number the 12 points of the H, going round the outline.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l7-h&quot;, &quot;prompt&quot;: &quot;Lato’s capital H: put each number where it belongs.&quot;, &quot;zones&quot;: [&quot;Advance width&quot;, &quot;Left side bearing&quot;, &quot;xMax (right edge of ink)&quot;, &quot;yMax (top of ink)&quot;], &quot;items&quot;: [[&quot;1527&quot;, 0], [&quot;183&quot;, 1], [&quot;1344&quot;, 2], [&quot;1433&quot;, 3]]}"></div></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/glyf" target="_blank" rel="noopener">Microsoft: glyf ↗</a> · <a href="https://github.com/latofonts/lato-source" target="_blank" rel="noopener">Lato sources ↗</a></p></div></div>
   </section>
 
@@ -861,7 +862,8 @@
     <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Character</b><span>A unit of meaning in text, such as “capital A”. It has no shape of its own.</span></li><li><b>Glyph</b><span>A drawn shape inside one font. The same character has a different glyph in every font.</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A word and its handwriting. “A” is the same word whoever writes it; each font is a different hand.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Text files store characters. Fonts store glyphs. Swapping a font, as in a Type 1 conversion, must change every glyph while leaving every character alone.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write “capital A” in a box on the left.</li><li>Draw three arrows to the right.</li><li>At the end of each, draw an A in a different style: plain, serif, script.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l8-charglyph&quot;, &quot;prompt&quot;: &quot;Character or glyph?&quot;, &quot;zones&quot;: [&quot;Character (a meaning)&quot;, &quot;Glyph (a drawing)&quot;], &quot;items&quot;: [[&quot;capital A&quot;, 0], [&quot;U+0041&quot;, 0], [&quot;é as typed&quot;, 0], [&quot;A in a serif font&quot;, 1], [&quot;A in a script font&quot;, 1], [&quot;the fi ligature drawing&quot;, 1]]}"></div></div></div>
+    <div class="blk xvb"><p class="lbl">Pull it apart</p><div class="bd"><div class="xv" data-xv="{&quot;hint&quot;: &quot;One letter goes through several steps from your keyboard to the screen. Pull é apart.&quot;, &quot;layers&quot;: [{&quot;label&quot;: &quot;What you type&quot;, &quot;hue&quot;: 250, &quot;body&quot;: &quot;&lt;span class=\&quot;xv-big\&quot;&gt;é&lt;/span&gt;&quot;, &quot;text&quot;: &quot;One character: a meaning, not a shape.&quot;}, {&quot;label&quot;: &quot;Codepoint&quot;, &quot;hue&quot;: 205, &quot;body&quot;: &quot;&lt;code&gt;U+00E9 · 233&lt;/code&gt;&quot;, &quot;text&quot;: &quot;Unicode’s number for é.&quot;}, {&quot;label&quot;: &quot;UTF-8 bytes&quot;, &quot;hue&quot;: 170, &quot;body&quot;: &quot;&lt;code&gt;c3 a9&lt;/code&gt;&quot;, &quot;text&quot;: &quot;How the number is stored in a file: 2 bytes for é.&quot;}, {&quot;label&quot;: &quot;cmap&quot;, &quot;hue&quot;: 135, &quot;body&quot;: &quot;&lt;code&gt;U+00E9 → eacute&lt;/code&gt;&quot;, &quot;text&quot;: &quot;The font’s map from the codepoint to its glyph.&quot;}, {&quot;label&quot;: &quot;Glyph ID&quot;, &quot;hue&quot;: 65, &quot;body&quot;: &quot;&lt;code&gt;2256 in Lato&lt;/code&gt;&quot;, &quot;text&quot;: &quot;The glyph’s seat number inside this one font. Another font uses a different number.&quot;}, {&quot;label&quot;: &quot;The drawing&quot;, &quot;hue&quot;: 20, &quot;body&quot;: &quot;&lt;span class=\&quot;xv-big\&quot;&gt;é&lt;/span&gt;&quot;, &quot;text&quot;: &quot;The outline that is finally drawn on screen.&quot;}]}"></div></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/standard/principles.html" target="_blank" rel="noopener">Unicode: characters, not glyphs ↗</a></p></div></div>
   </section>
 
@@ -872,7 +874,7 @@
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A postcode for every character on Earth. The postcode never changes, whichever font delivers the letter.</p></div></div>
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>A</code> → U+0041 → 65 → UTF-8 <code>41</code><br><code>é</code> → U+00E9 → 233 → UTF-8 <code>c3 a9</code><br><code>€</code> → U+20AC → 8364 → UTF-8 <code>e2 82 ac</code></p><p class="small muted">From Python: <code>ord('é')</code> and <code>'é'.encode('utf-8')</code>.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>When text shows the wrong letters, such as “Ã©” where “é” should be, the bytes were read with the wrong encoding. The font is not the problem.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Make three columns: character, codepoint, bytes.</li><li>Fill in the A, é and € rows from the output above.</li><li>Circle the row that takes the most bytes.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l8-bytes&quot;, &quot;prompt&quot;: &quot;How many bytes does each take in UTF-8?&quot;, &quot;zones&quot;: [&quot;1 byte&quot;, &quot;2 bytes&quot;, &quot;3 bytes&quot;], &quot;items&quot;: [[&quot;A&quot;, 0], [&quot;z&quot;, 0], [&quot;é&quot;, 1], [&quot;Ł&quot;, 1], [&quot;€&quot;, 2], [&quot;अ&quot;, 2]]}"></div></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">Unicode: UTF-8 FAQ ↗</a></p></div></div>
   </section>
 
@@ -883,7 +885,7 @@
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A seat number in one theatre. Seat 3 means something in this theatre only; the next theatre puts someone else there.</p></div></div>
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular, 3,023 glyphs:</p><p><code>0 .notdef · 1 uni0000 · 2 space · 3 A · 4 Aogonek …</code><br><code>a</code> → glyph 45 · <code>é</code> (eacute) → glyph 2256 · <code>€</code> (Euro) → glyph 360</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Glyph IDs follow the designer’s order, not the alphabet. Kerning, substitutions and widths all point at IDs, so two versions of “the same” font can disagree. Always look characters up through cmap (Lesson 09), never by guessing an ID.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a row of five seats numbered 0 to 4.</li><li>Write Lato’s glyph names on them from the output above.</li><li>Under seat 0, write “shown when a glyph is missing”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l8-ids&quot;, &quot;prompt&quot;: &quot;Seat Lato’s first glyphs by ID.&quot;, &quot;zones&quot;: [&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;], &quot;items&quot;: [[&quot;.notdef&quot;, 0], [&quot;shown when a glyph is missing&quot;, 0], [&quot;uni0000&quot;, 1], [&quot;space&quot;, 2], [&quot;A&quot;, 3]]}"></div></div></div>
   </section>
 
   <section id="a8s4" data-sec="4">
@@ -920,7 +922,7 @@
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A phone book. You look up a name (the codepoint) and get a number to call (the glyph). Names not in the book get no answer.</p></div></div>
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">From <code>ttx -t cmap Lato-Regular.ttf</code>:</p><p><code>&lt;map code="0x141" name="Lslash"/&gt;</code> Ł<br><code>&lt;map code="0x416" name="uni0416"/&gt;</code> Ж</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>cmap is the only door from text into a font. If a codepoint is not listed, no other table can help: the character cannot be drawn by this font.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a two-column table: codepoint, glyph.</li><li>Fill in U+0041 → A, U+0141 → Lslash, U+0416 → uni0416.</li><li>Add U+0905 and write “not listed” next to it.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l9-cmap&quot;, &quot;prompt&quot;: &quot;Where does Lato’s cmap send each codepoint?&quot;, &quot;zones&quot;: [&quot;Lslash&quot;, &quot;uni0416&quot;, &quot;A&quot;, &quot;Not in Lato’s cmap&quot;], &quot;items&quot;: [[&quot;U+0141 Ł&quot;, 0], [&quot;U+0416 Ж&quot;, 1], [&quot;U+0041 A&quot;, 2], [&quot;U+0905 अ&quot;, 3]]}"></div></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/cmap" target="_blank" rel="noopener">Microsoft: cmap ↗</a></p></div></div>
   </section>
 
@@ -941,7 +943,7 @@
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A passport with stamps. Each block is a country; coverage says which ones this font has visited and how thoroughly.</p></div></div>
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular, assigned characters mapped per block (counted with FontTools):</p><p>Basic Latin <b>95/95</b> · Latin-1 Supplement <b>96/96</b> · Latin Extended-A <b>128/128</b><br>Greek and Coptic <b>127/135</b> · Cyrillic <b>255/256</b><br>Arabic <b>0/256</b> · Devanagari <b>0/128</b></p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>“Supports Polish” means every Polish letter is mapped, not most. Check by block or by a language’s letter list before you promise a font for a job.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw seven bars, one per block above.</li><li>Shade each bar to its coverage: full, nearly full or empty.</li><li>Write “needs another font” beside the empty bars.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l9-coverage&quot;, &quot;prompt&quot;: &quot;Sort Lato’s blocks by coverage.&quot;, &quot;zones&quot;: [&quot;Full&quot;, &quot;Nearly full&quot;, &quot;Empty: needs another font&quot;], &quot;items&quot;: [[&quot;Basic Latin 95/95&quot;, 0], [&quot;Latin-1 96/96&quot;, 0], [&quot;Latin Extended-A 128/128&quot;, 0], [&quot;Greek 127/135&quot;, 1], [&quot;Cyrillic 255/256&quot;, 1], [&quot;Arabic 0/256&quot;, 2], [&quot;Devanagari 0/128&quot;, 2]]}"></div></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.unicode.org/charts/" target="_blank" rel="noopener">Unicode: code charts by block ↗</a></p></div></div>
   </section>
 
@@ -951,7 +953,7 @@
     <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>.notdef</b><span>Glyph 0, usually an empty box. Drawn when the font has no mapping.</span></li><li><b>Fallback</b><span>When software quietly borrows the character from another font instead.</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A missing actor. Either an empty chair sits on stage (.notdef), or an understudy from another company steps in (fallback) and looks a little different.</p></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Browsers usually fall back, so a gap can look fine on screen and still be wrong. Print and composition systems often draw .notdef instead, so the gap shows up on the page. Check coverage before the job, not after the proof.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the word “Łódź अ” in Lato’s style.</li><li>Draw an empty box where अ would go.</li><li>Next to it, draw अ in a different style and label it “fallback”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l9-fallback&quot;, &quot;prompt&quot;: &quot;Setting “Łódź अ” in Lato: which font draws each character?&quot;, &quot;zones&quot;: [&quot;Lato&quot;, &quot;A fallback font&quot;], &quot;items&quot;: [[&quot;Ł&quot;, 0], [&quot;ó&quot;, 0], [&quot;d&quot;, 0], [&quot;ź&quot;, 0], [&quot;अ&quot;, 1]]}"></div></div></div>
   </section>
 
   <section id="a9s5" data-sec="5">
@@ -963,187 +965,6 @@
     </form>
     <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>cmap is the only way from a codepoint to a glyph.</li><li>A cmap holds several subtables; Windows Unicode (3, 1) is read most.</li><li>Format 4 covers up to U+FFFF; format 12 covers everything.</li><li>Coverage is counted per block or per language, and gaps show as .notdef or as fallback.</li></ul></div></div>
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="9" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
-  </section>
-</article>
-<article class="lsn" data-lesson="10" hidden>
-  <p class="eyebrow">Module 03 · Unicode and writing systems · Lesson 10</p>
-  <h1>Multiscript typography</h1>
-  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-  <p class="lede">By the end you will be able to explain why Arabic and Devanagari can’t be typeset letter by letter, and read a shaping result that proves it.</p>
-  <div class="meta"><span class="meta-stages"></span></div>
-
-  <section id="a10s1" data-sec="1">
-    <h2 class="sec-h"><span class="num">01</span> Many ways to write</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Script</b><span>A writing system, such as Latin, Arabic or Devanagari (Lesson 09).</span></li><li><b>Direction</b><span>Latin runs left to right (LTR). Arabic and Hebrew run right to left (RTL).</span></li><li><b>Shaping</b><span>Choosing and placing the right glyphs for a run of characters. A shaping engine such as HarfBuzz does it.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>One stage, different choreography. Latin dancers stand in a line. Arabic dancers hold hands and change pose depending on their neighbours. Devanagari dancers sometimes swap places or merge into one figure.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>For Latin, one character usually becomes one glyph. For many scripts it doesn’t, so a font, a layout engine and a proof all have to understand the script’s rules.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw three short arrows: two pointing right (Latin, Devanagari) and one pointing left (Arabic).</li><li>Label each arrow with its script name.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.w3.org/International/layout" target="_blank" rel="noopener">W3C: Language enablement ↗</a></p></div></div>
-  </section>
-
-  <section id="a10s2" data-sec="2">
-    <h2 class="sec-h"><span class="num">02</span> Joining scripts: Arabic</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Contextual form</b><span>An Arabic letter can have up to four shapes: isolated, initial, medial and final.</span></li><li><b>Ligature</b><span>Two or more characters drawn as one glyph. Lam followed by alef must join as lam-alef.</span></li><li><b>Cluster</b><span>The characters a glyph came from, counted from 0.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Joined-up handwriting. The same letter looks different at the start, middle or end of a word.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz shaping the word سلام (salaam, 4 characters) with Geeza Pro, built into macOS:</p><p><code>hb-shape GeezaPro.ttc "سلام"</code><br><code>[u0645.meem=3 | u0644_u0627.final.lamAlef=1 | u0633.initial.seen=0]</code></p><p class="small muted">Three glyphs, listed left to right as they appear on screen. Seen takes its initial form; lam and alef become one glyph; the number after = is the cluster.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>4 characters became 3 glyphs, and the order on screen is the reverse of the order typed. Counting glyphs as if they were characters, or proofing without a shaping engine, gives the wrong answer.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write the four letters س ل ا م in a row, right to left, as separate shapes.</li><li>Underneath, write the joined word سلام.</li><li>Circle the lam-alef pair and write “1 glyph”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/what-is-harfbuzz.html" target="_blank" rel="noopener">HarfBuzz: what is shaping? ↗</a></p></div></div>
-  </section>
-
-  <section id="a10s3" data-sec="3">
-    <h2 class="sec-h"><span class="num">03</span> Reordering and conjuncts: Devanagari</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Vowel sign</b><span>A mark attached to a consonant. The sign for i (ि) is typed after the consonant but drawn before it.</span></li><li><b>Conjunct</b><span>Two or more consonants joined into one shape, linked by a virama (्).</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A sentence where one word is spoken last but written first. The text stores the spoken order; the shaper rearranges it for the eye.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz with Kohinoor Devanagari (macOS):</p><p><code>कि</code> (U+0915 U+093F) → <code>[uni093F.alt05 | uni0915]</code>: the vowel sign comes first<br><code>क्ष</code> (3 characters) → <code>[uni0915094D0937]</code>: one conjunct glyph<br><code>हिन्दी</code> (6 characters) → 4 glyphs</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font has to carry these extra glyphs and the rules (GSUB, Lesson 14) that call them. If a converted font loses the rules, the text still has the right characters but reads wrongly.</p></div></div>
-    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> The full Indic shaping model: syllable clusters, reph and the order of feature application.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write क then ि in the order they are typed.</li><li>Draw an arrow that moves ि to the left of क.</li><li>Write कि underneath as it appears.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/script-development/devanagari" target="_blank" rel="noopener">Microsoft: developing Devanagari fonts ↗</a></p></div></div>
-  </section>
-
-  <section id="a10s4" data-sec="4">
-    <h2 class="sec-h"><span class="num">04</span> Setting many scripts together</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Font stack</b><span>An ordered list of fonts. Software tries the first, then the next, for each missing character.</span></li><li><b>Harmonizing</b><span>Matching size, weight and line height across fonts so mixed text looks like one family.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A choir from several towns. Each sings in its own language; the conductor makes sure they keep the same volume and tempo.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>No single font covers everything well. Lato has no Arabic (Lesson 09), so a document mixing English and Arabic needs a second font chosen on purpose, not left to fallback.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">A web font stack that names a font for each script:</p><p><code>font-family: Lato, "Geeza Pro", "Kohinoor Devanagari", sans-serif;</code></p></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Google Fonts: Noto, a family for every script ↗</a></p></div></div>
-  </section>
-
-  <section id="a10s5" data-sec="5">
-    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
-    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
-    <form class="quizf" data-quiz="10" novalidate>
-      <ol class="qs"></ol>
-      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
-    </form>
-    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Shaping turns characters into glyphs using the script’s rules.</li><li>Arabic letters change shape with their neighbours, and some pairs must form ligatures.</li><li>Devanagari reorders vowel signs and joins consonants into conjuncts.</li><li>Glyph count and screen order can differ from character count and typing order.</li><li>Mixed-script text needs a planned font for each script.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="10" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
-  </section>
-</article>
-<article class="lsn" data-lesson="11" hidden>
-  <p class="eyebrow">Module 04 · Python and FontTools · Lesson 11</p>
-  <h1>Engineering environment</h1>
-  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-  <p class="lede">By the end you will have a project folder with its own Python, FontTools installed, and a five-line script that reports on any font.</p>
-  <div class="meta"><span class="meta-stages"></span></div>
-
-  <section id="a11s1" data-sec="1">
-    <h2 class="sec-h"><span class="num">01</span> A folder with its own Python</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Python</b><span>The language most font tools are written in. macOS can install it with Homebrew or uv.</span></li><li><b>Virtual environment</b><span>A private copy of Python inside one project folder, usually called .venv.</span></li><li><b>Terminal</b><span>The app where you type commands such as <code>python3 --version</code>.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A workbench per job. Each project gets its own drawer of tools, so upgrading a tool for one job never breaks another.</p></div></div>
-    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>In Terminal: <code>mkdir font-lab &amp;&amp; cd font-lab</code>, then <code>python3 -m venv .venv</code>, then <code>source .venv/bin/activate</code>. The prompt now starts with <code>(.venv)</code>.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Font work depends on exact tool versions. A width check that passes with one FontTools version should pass again next month, on any machine.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a folder labelled font-lab.</li><li>Inside it, draw a smaller box labelled .venv with “python” and “fonttools” in it.</li><li>Next to it, draw a second folder with its own .venv.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Python: venv ↗</a></p></div></div>
-  </section>
-
-  <section id="a11s2" data-sec="2">
-    <h2 class="sec-h"><span class="num">02</span> Installing FontTools</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>pip</b><span>Python’s installer. <code>pip install fonttools</code> fetches the library and the <code>ttx</code> command.</span></li><li><b>Extras</b><span>Optional parts in brackets: <code>fonttools[woff,unicode,ufo]</code> adds WOFF2, Unicode data and UFO support.</span></li><li><b>Version</b><span>Check with <code>ttx --version</code>. This course uses 4.69.1.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Buying one toolbox that already has the screwdriver (ttx), the measuring tape (subset) and the level (inspection) inside.</p></div></div>
-    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>With the environment active: <code>pip install "fonttools[woff,unicode,ufo]"</code>, then <code>ttx --version</code>.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lessons 07 to 10 used ttx; everything from here on uses the same library from Python, where you can loop over thousands of glyphs at once.</p></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/" target="_blank" rel="noopener">FontTools documentation ↗</a></p></div></div>
-  </section>
-
-  <section id="a11s3" data-sec="3">
-    <h2 class="sec-h"><span class="num">03</span> Your first script</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>TTFont</b><span>The FontTools object for one font file. You open it with <code>TTFont("file.ttf")</code>.</span></li><li><b>font["head"]</b><span>Gives you one table, with its fields as Python attributes.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Asking the font questions out loud instead of reading its whole file.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">first.py:</p><p><code>from fontTools.ttLib import TTFont</code><br><code>font = TTFont(sys.argv[1])</code><br><code>print("Family:", font["name"].getBestFamilyName())</code><br><code>print("Glyphs:", font["maxp"].numGlyphs)</code><br><code>print("UPM:", font["head"].unitsPerEm)</code></p><p class="small muted">Run <code>python first.py Lato-Regular.ttf</code>:</p><p><code>Family: Lato · Glyphs: 3023 · UPM: 2000</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The same numbers you found by hand in Lessons 05, 07 and 08, now in one command. Point it at a folder of 300 fonts and you have an inventory.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Write three questions: family name? glyph count? units per em?</li><li>Next to each, write the table that answers it: name, maxp, head.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/ttLib/index.html" target="_blank" rel="noopener">FontTools: ttLib ↗</a></p></div></div>
-  </section>
-
-  <section id="a11s4" data-sec="4">
-    <h2 class="sec-h"><span class="num">04</span> Keeping it repeatable</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>requirements.txt</b><span>A file listing the exact versions, such as <code>fonttools==4.69.1</code>.</span></li><li><b>Git</b><span>Version control. It records every change to your scripts and fonts with a message.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A recipe card for the workbench. Anyone can rebuild the same bench from it.</p></div></div>
-    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p><code>pip freeze &gt; requirements.txt</code>, then <code>git init</code> and <code>git add . &amp;&amp; git commit -m "First script"</code>.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>In migration work you must be able to show which tool version produced a result. A pinned file and a commit history are that proof.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a card labelled requirements.txt with one line: fonttools==4.69.1.</li><li>Draw a timeline of three dots labelled with commit messages.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
-  </section>
-
-  <section id="a11s5" data-sec="5">
-    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
-    <p>Four short questions. Your answers are saved as you type and graded when you press Submit.</p>
-    <form class="quizf" data-quiz="11" novalidate>
-      <ol class="qs"></ol>
-      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
-    </form>
-    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Give each project its own virtual environment.</li><li>pip install fonttools brings the library and ttx.</li><li>TTFont opens a font; font["tag"] gives one table.</li><li>Pin versions and use Git so results can be reproduced.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="11" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
-  </section>
-</article>
-<article class="lsn" data-lesson="12" hidden>
-  <p class="eyebrow">Module 04 · Python and FontTools · Lesson 12</p>
-  <h1>Reading and modifying metadata</h1>
-  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-  <p class="lede">By the end you will be able to read a font’s names, weight and licence from its tables, and change them safely with a script.</p>
-  <div class="meta"><span class="meta-stages"></span></div>
-
-  <section id="a12s1" data-sec="1">
-    <h2 class="sec-h"><span class="num">01</span> The name table</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Name record</b><span>One piece of text with a number (name ID), a platform and a language.</span></li><li><b>ID 1 and 2</b><span>Family and subfamily: “Lato” and “Regular”.</span></li><li><b>ID 4</b><span>Full name: “Lato Regular”.</span></li><li><b>ID 6</b><span>PostScript name: no spaces, such as “Lato-Regular”. Print and composition systems often look fonts up by it.</span></li><li><b>ID 13</b><span>The licence description.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The label on a jar. The contents are the glyphs; the label tells every shelf system what the jar is called.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular, Windows English records (30 records in total):</p><p><code>1 Lato · 2 Regular · 4 Lato Regular · 6 Lato-Regular</code><br><code>5 Version 2.015; 2015-08-06</code><br><code>13 … with Reserved Font Name "Lato". Licensed under the SIL Open Font License, Version 1.1</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A document or composition job asks for a font by name. If a converted font’s PostScript name changes, every job that names it breaks, even though the letters are identical.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw a jar with a label.</li><li>Write four lines on the label: 1 family, 2 style, 4 full name, 6 PostScript name.</li><li>Underline ID 6 and write “jobs look me up here”.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p1"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/name" target="_blank" rel="noopener">Microsoft: name ↗</a></p></div></div>
-  </section>
-
-  <section id="a12s2" data-sec="2">
-    <h2 class="sec-h"><span class="num">02</span> OS/2 and post</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>usWeightClass</b><span>Weight from 1 to 1000. Regular 400, Bold 700.</span></li><li><b>usWidthClass</b><span>Width from 1 to 9. Normal is 5.</span></li><li><b>fsSelection</b><span>A row of on/off flags such as italic, bold and regular.</span></li><li><b>fsType</b><span>Embedding permissions. 0 means the font may be embedded in documents.</span></li><li><b>italicAngle</b><span>In post. 0 for upright styles.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The specification sheet stuck to the back of the jar: weight, width, and what you are allowed to do with it.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>usWeightClass 400 · usWidthClass 5 · fsType 0 · achVendID tyPL</code><br><code>fsSelection 0b11000000</code> (bit 6 Regular, bit 7 Use typo metrics)<br><code>post italicAngle 0.0 · isFixedPitch 0</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>These values decide menu grouping, style linking (Regular ↔ Bold ↔ Italic) and whether a PDF may embed the font. A wrong weight class can put Bold above Black in a menu.</p></div></div>
-    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Every fsSelection bit, and how OS/2 metrics differ between versions 0 to 5.</p></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/os2" target="_blank" rel="noopener">Microsoft: OS/2 ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/post" target="_blank" rel="noopener">Microsoft: post ↗</a></p></div></div>
-  </section>
-
-  <section id="a12s3" data-sec="3">
-    <h2 class="sec-h"><span class="num">03</span> Changing metadata with a script</h2>
-    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>setName</b><span><code>font["name"].setName(text, nameID, platform, encoding, language)</code> adds or replaces one record.</span></li><li><b>save</b><span><code>font.save("new.ttf")</code> writes a new file. Never overwrite the original.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Relabelling a copy of the jar, never the original on the shelf.</p></div></div>
-    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Renaming a copy for practice:</p><p><code>for nid, text in ((1, "Practice Sans"), (4, "Practice Sans Regular"), (6, "PracticeSans-Regular")):</code><br><code>&nbsp;&nbsp;font["name"].setName(text, nid, 3, 1, 0x409)</code><br><code>font.save("PracticeSans-Regular.ttf")</code></p><p class="small muted">Reopened: <code>Practice Sans | PracticeSans-Regular</code></p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lato’s licence (ID 13) reserves the name “Lato”. A modified copy must use a different name. Reading ID 13 before you edit is part of the job.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Draw two jars: Original and Copy.</li><li>Cross out the name on the copy and write the new one.</li><li>Draw a padlock on the original.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p2"> I drew this on paper</label></div></div>
-    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://openfontlicense.org/ofl-faq/" target="_blank" rel="noopener">SIL: Open Font License FAQ ↗</a></p></div></div>
-  </section>
-
-  <section id="a12s4" data-sec="4">
-    <h2 class="sec-h"><span class="num">04</span> Checking every record agrees</h2>
-    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
-    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Platform 1 and 3</b><span>Old Mac and Windows records. Both should carry the same names.</span></li><li><b>Consistency check</b><span>A script that compares the same name ID across platforms and flags differences.</span></li></ul></div></div>
-    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A jar labelled in two languages: both labels must say the same thing.</p></div></div>
-    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>After a rename that touches only Windows records, the Mac record still says the old name, and some apps show it. That is why the script above should update both platforms.</p></div></div>
-    <div class="blk draw"><p class="lbl">Draw it</p><div class="bd"><ol class="do"><li>Make a two-column table: Windows (3), Mac (1).</li><li>Write ID 1, 4 and 6 down the side and fill in matching names.</li><li>Circle any row where the columns would differ.</li></ol><label class="tick"><input type="checkbox" class="paper" data-p="p3"> I drew this on paper</label></div></div>
-  </section>
-
-  <section id="a12s5" data-sec="5">
-    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
-    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
-    <form class="quizf" data-quiz="12" novalidate>
-      <ol class="qs"></ol>
-      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
-    </form>
-    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>The name table holds family, style, full and PostScript names.</li><li>OS/2 and post hold weight, width, style flags, embedding rights and italic angle.</li><li>Edit a copy with setName and save; never overwrite the original.</li><li>Read the licence first; reserved names can’t be kept on modified fonts.</li><li>Keep Mac and Windows records consistent.</li></ul></div></div>
-    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="12" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
 <article class="lsn" data-lesson="13" hidden>
@@ -2452,6 +2273,7 @@ for name, a, b in BLOCKS:
     <h2 class="sec-h"><span class="num">03</span> What a missing glyph does to the PDF</h2>
     <p class="fp-row"><span class="fpill fp-must" title="Difficulty 3 of 3"><b>Must know</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span></p>
     <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">The sample set in Nimbus Roman OTF and printed to PDF by Chromium, then checked with <code>pdffonts names.pdf</code>:</p><p><code>name                         type          emb sub uni</code><br><code>AAAAAA+NimbusRoman-Regular   Type 3        yes yes yes</code><br><code>BAAAAA+Times-Roman           CID TrueType  yes yes yes</code></p><p class="small muted">Then <code>pdftotext names.pdf -</code>:</p><p><code>ʻ</code><br><code>ʻ</code><br><code>ʻ</code><br><code>ễ</code><br><code>Hawai i · Lāna i · Kaho olawe · Nguy n · Łódź · Ștefan …</code></p></div></div>
+    <div class="blk xvb"><p class="lbl">Pull it apart</p><div class="bd"><div class="xv" data-xv="{&quot;hint&quot;: &quot;A PDF is layers too. Pull it apart to see what sits under the page you read.&quot;, &quot;layers&quot;: [{&quot;label&quot;: &quot;The page you see&quot;, &quot;hue&quot;: 250, &quot;body&quot;: &quot;Hawaiʻi · Lānaʻi · Nguyễn&quot;, &quot;text&quot;: &quot;What a reader sees. It looks almost right.&quot;}, {&quot;label&quot;: &quot;Content stream&quot;, &quot;hue&quot;: 205, &quot;body&quot;: &quot;&lt;code&gt;BT /F1 14 Tf (Hawai) Tj …&lt;/code&gt;&quot;, &quot;text&quot;: &quot;Drawing commands: which font, which glyphs, where. Glyphs from two fonts are mixed on the same line.&quot;}, {&quot;label&quot;: &quot;Font: Nimbus Roman&quot;, &quot;hue&quot;: 135, &quot;body&quot;: &quot;&lt;code&gt;AAAAAA+NimbusRoman · Type 3&lt;/code&gt;&quot;, &quot;text&quot;: &quot;The font you chose, embedded as a subset. Chromium turned it into Type 3, which some print and archive checks reject.&quot;}, {&quot;label&quot;: &quot;Font: Times-Roman&quot;, &quot;hue&quot;: 20, &quot;body&quot;: &quot;&lt;code&gt;BAAAAA+Times-Roman · fallback&lt;/code&gt;&quot;, &quot;text&quot;: &quot;A font you never chose. It came in silently to supply ʻ and ễ, which Nimbus lacks.&quot;}, {&quot;label&quot;: &quot;ToUnicode map&quot;, &quot;hue&quot;: 65, &quot;body&quot;: &quot;&lt;code&gt;glyph → U+02BB&lt;/code&gt;&quot;, &quot;text&quot;: &quot;Maps each glyph back to its character. Copy, search and screen readers rely on it.&quot;}, {&quot;label&quot;: &quot;Extracted text&quot;, &quot;hue&quot;: 320, &quot;body&quot;: &quot;&lt;code&gt;Hawai i · Lāna i · Nguy n&lt;/code&gt;&quot;, &quot;text&quot;: &quot;What pdftotext, search and screen readers get. The fallback letters come out separately, so the names break.&quot;}]}"></div></div></div>
     <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Silent fallback</b><span>Times-Roman appears in the PDF even though only Nimbus was asked for. It supplied the ʻ and ễ.</span></li><li><b>Broken reading order</b><span>The fallback letters come out separately at the top, so “Hawaiʻi” reads as “Hawai i”. Search and screen readers get it wrong too.</span></li><li><b>Type 3</b><span>Chromium turned the OpenType font into a Type 3 font. Type 3 is a simple, older PDF font form, which some print and archive checks reject.</span></li></ul></div></div>
     <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>This is a Section 508 problem, not just a looks problem. The page looks almost right, but the text underneath is wrong.</p></div></div>
     <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://manpages.debian.org/testing/poppler-utils/pdffonts.1.en.html" target="_blank" rel="noopener">Poppler pdffonts manual ↗</a></p></div></div>
@@ -2476,6 +2298,188 @@ for name, a, b in BLOCKS:
     </form>
     <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Check coverage against real sample text, not just the alphabet.</li><li>A missing glyph brings in a fallback font and breaks copy, search and screen readers.</li><li>pdffonts shows every font in a PDF; pdftotext shows the text underneath.</li><li>Fix by adding glyphs or changing fonts, then rerun every check for the evidence pack.</li></ul></div></div>
     <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="35" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="10" hidden>
+  <p class="eyebrow">Module 03 · Unicode and writing systems · Lesson 10</p>
+  <h1>Multiscript typography</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to explain why Arabic and Devanagari can’t be typeset letter by letter, and read a shaping result that proves it.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a10s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> Many ways to write</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Script</b><span>A writing system, such as Latin, Arabic or Devanagari (Lesson 09).</span></li><li><b>Direction</b><span>Latin runs left to right (LTR). Arabic and Hebrew run right to left (RTL).</span></li><li><b>Shaping</b><span>Choosing and placing the right glyphs for a run of characters. A shaping engine such as HarfBuzz does it.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>One stage, different choreography. Latin dancers stand in a line. Arabic dancers hold hands and change pose depending on their neighbours. Devanagari dancers sometimes swap places or merge into one figure.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>For Latin, one character usually becomes one glyph. For many scripts it doesn’t, so a font, a layout engine and a proof all have to understand the script’s rules.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l10-dir&quot;, &quot;prompt&quot;: &quot;Which way does each script run?&quot;, &quot;zones&quot;: [&quot;Left to right&quot;, &quot;Right to left&quot;], &quot;items&quot;: [[&quot;Latin&quot;, 0], [&quot;Devanagari&quot;, 0], [&quot;Cyrillic&quot;, 0], [&quot;Arabic&quot;, 1], [&quot;Hebrew&quot;, 1]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://www.w3.org/International/layout" target="_blank" rel="noopener">W3C: Language enablement ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Joining scripts: Arabic</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Contextual form</b><span>An Arabic letter can have up to four shapes: isolated, initial, medial and final.</span></li><li><b>Ligature</b><span>Two or more characters drawn as one glyph. Lam followed by alef must join as lam-alef.</span></li><li><b>Cluster</b><span>The characters a glyph came from, counted from 0.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Joined-up handwriting. The same letter looks different at the start, middle or end of a word.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz shaping the word سلام (salaam, 4 characters) with Geeza Pro, built into macOS:</p><p><code>hb-shape GeezaPro.ttc "سلام"</code><br><code>[u0645.meem=3 | u0644_u0627.final.lamAlef=1 | u0633.initial.seen=0]</code></p><p class="small muted">Three glyphs, listed left to right as they appear on screen. Seen takes its initial form; lam and alef become one glyph; the number after = is the cluster.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>4 characters became 3 glyphs, and the order on screen is the reverse of the order typed. Counting glyphs as if they were characters, or proofing without a shaping engine, gives the wrong answer.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l10-salaam&quot;, &quot;prompt&quot;: &quot;HarfBuzz shaped سلام into three glyphs. Which glyph does each letter end up in?&quot;, &quot;zones&quot;: [&quot;Seen, initial form&quot;, &quot;Lam-alef: one glyph&quot;, &quot;Meem&quot;], &quot;items&quot;: [[&quot;س&quot;, 0], [&quot;ل&quot;, 1], [&quot;ا&quot;, 1], [&quot;م&quot;, 2]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://harfbuzz.github.io/what-is-harfbuzz.html" target="_blank" rel="noopener">HarfBuzz: what is shaping? ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Reordering and conjuncts: Devanagari</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Vowel sign</b><span>A mark attached to a consonant. The sign for i (ि) is typed after the consonant but drawn before it.</span></li><li><b>Conjunct</b><span>Two or more consonants joined into one shape, linked by a virama (्).</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A sentence where one word is spoken last but written first. The text stores the spoken order; the shaper rearranges it for the eye.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">HarfBuzz with Kohinoor Devanagari (macOS):</p><p><code>कि</code> (U+0915 U+093F) → <code>[uni093F.alt05 | uni0915]</code>: the vowel sign comes first<br><code>क्ष</code> (3 characters) → <code>[uni0915094D0937]</code>: one conjunct glyph<br><code>हिन्दी</code> (6 characters) → 4 glyphs</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A font has to carry these extra glyphs and the rules (GSUB, Lesson 14) that call them. If a converted font loses the rules, the text still has the right characters but reads wrongly.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> The full Indic shaping model: syllable clusters, reph and the order of feature application.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l10-deva&quot;, &quot;prompt&quot;: &quot;How many glyphs does HarfBuzz make from each?&quot;, &quot;zones&quot;: [&quot;1 glyph&quot;, &quot;2 glyphs&quot;, &quot;4 glyphs&quot;], &quot;items&quot;: [[&quot;क्ष (3 characters)&quot;, 0], [&quot;कि (2 characters)&quot;, 1], [&quot;हिन्दी (6 characters)&quot;, 2]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/script-development/devanagari" target="_blank" rel="noopener">Microsoft: developing Devanagari fonts ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Setting many scripts together</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Font stack</b><span>An ordered list of fonts. Software tries the first, then the next, for each missing character.</span></li><li><b>Harmonizing</b><span>Matching size, weight and line height across fonts so mixed text looks like one family.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A choir from several towns. Each sings in its own language; the conductor makes sure they keep the same volume and tempo.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>No single font covers everything well. Lato has no Arabic (Lesson 09), so a document mixing English and Arabic needs a second font chosen on purpose, not left to fallback.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">A web font stack that names a font for each script:</p><p><code>font-family: Lato, "Geeza Pro", "Kohinoor Devanagari", sans-serif;</code></p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Google Fonts: Noto, a family for every script ↗</a></p></div></div>
+  </section>
+
+  <section id="a10s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="10" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Shaping turns characters into glyphs using the script’s rules.</li><li>Arabic letters change shape with their neighbours, and some pairs must form ligatures.</li><li>Devanagari reorders vowel signs and joins consonants into conjuncts.</li><li>Glyph count and screen order can differ from character count and typing order.</li><li>Mixed-script text needs a planned font for each script.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="10" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="11" hidden>
+  <p class="eyebrow">Module 04 · Python and FontTools · Lesson 11</p>
+  <h1>Engineering environment</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+  <p class="lede">By the end you will have a project folder with its own Python, FontTools installed, and a five-line script that reports on any font.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a11s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> A folder with its own Python</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Python</b><span>The language most font tools are written in. macOS can install it with Homebrew or uv.</span></li><li><b>Virtual environment</b><span>A private copy of Python inside one project folder, usually called .venv.</span></li><li><b>Terminal</b><span>The app where you type commands such as <code>python3 --version</code>.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A workbench per job. Each project gets its own drawer of tools, so upgrading a tool for one job never breaks another.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>In Terminal: <code>mkdir font-lab &amp;&amp; cd font-lab</code>, then <code>python3 -m venv .venv</code>, then <code>source .venv/bin/activate</code>. The prompt now starts with <code>(.venv)</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Font work depends on exact tool versions. A width check that passes with one FontTools version should pass again next month, on any machine.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l11-venv&quot;, &quot;prompt&quot;: &quot;Where does each thing live?&quot;, &quot;zones&quot;: [&quot;Inside .venv&quot;, &quot;In your project folder&quot;], &quot;items&quot;: [[&quot;python&quot;, 0], [&quot;fonttools&quot;, 0], [&quot;first.py&quot;, 1], [&quot;requirements.txt&quot;, 1], [&quot;Lato-Regular.ttf&quot;, 1]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Python: venv ↗</a></p></div></div>
+  </section>
+
+  <section id="a11s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> Installing FontTools</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>pip</b><span>Python’s installer. <code>pip install fonttools</code> fetches the library and the <code>ttx</code> command.</span></li><li><b>Extras</b><span>Optional parts in brackets: <code>fonttools[woff,unicode,ufo]</code> adds WOFF2, Unicode data and UFO support.</span></li><li><b>Version</b><span>Check with <code>ttx --version</code>. This course uses 4.69.1.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Buying one toolbox that already has the screwdriver (ttx), the measuring tape (subset) and the level (inspection) inside.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p>With the environment active: <code>pip install "fonttools[woff,unicode,ufo]"</code>, then <code>ttx --version</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lessons 07 to 10 used ttx; everything from here on uses the same library from Python, where you can loop over thousands of glyphs at once.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/" target="_blank" rel="noopener">FontTools documentation ↗</a></p></div></div>
+  </section>
+
+  <section id="a11s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Your first script</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>TTFont</b><span>The FontTools object for one font file. You open it with <code>TTFont("file.ttf")</code>.</span></li><li><b>font["head"]</b><span>Gives you one table, with its fields as Python attributes.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Asking the font questions out loud instead of reading its whole file.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">first.py:</p><p><code>from fontTools.ttLib import TTFont</code><br><code>font = TTFont(sys.argv[1])</code><br><code>print("Family:", font["name"].getBestFamilyName())</code><br><code>print("Glyphs:", font["maxp"].numGlyphs)</code><br><code>print("UPM:", font["head"].unitsPerEm)</code></p><p class="small muted">Run <code>python first.py Lato-Regular.ttf</code>:</p><p><code>Family: Lato · Glyphs: 3023 · UPM: 2000</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>The same numbers you found by hand in Lessons 05, 07 and 08, now in one command. Point it at a folder of 300 fonts and you have an inventory.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l11-tables&quot;, &quot;prompt&quot;: &quot;Which table answers each question?&quot;, &quot;zones&quot;: [&quot;name&quot;, &quot;maxp&quot;, &quot;head&quot;], &quot;items&quot;: [[&quot;Family name: Lato&quot;, 0], [&quot;Glyph count: 3023&quot;, 1], [&quot;Units per em: 2000&quot;, 2]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://fonttools.readthedocs.io/en/latest/ttLib/index.html" target="_blank" rel="noopener">FontTools: ttLib ↗</a></p></div></div>
+  </section>
+
+  <section id="a11s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Keeping it repeatable</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 1 of 3"><b>Good to know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>requirements.txt</b><span>A file listing the exact versions, such as <code>fonttools==4.69.1</code>.</span></li><li><b>Git</b><span>Version control. It records every change to your scripts and fonts with a message.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A recipe card for the workbench. Anyone can rebuild the same bench from it.</p></div></div>
+    <div class="blk"><p class="lbl">Set it up</p><div class="bd"><p><code>pip freeze &gt; requirements.txt</code>, then <code>git init</code> and <code>git add . &amp;&amp; git commit -m "First script"</code>.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>In migration work you must be able to show which tool version produced a result. A pinned file and a commit history are that proof.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l11-repeat&quot;, &quot;prompt&quot;: &quot;What records what?&quot;, &quot;zones&quot;: [&quot;requirements.txt&quot;, &quot;git history&quot;], &quot;items&quot;: [[&quot;fonttools==4.69.1&quot;, 0], [&quot;Which versions to install&quot;, 0], [&quot;Commit messages&quot;, 1], [&quot;What changed, and when&quot;, 1]]}"></div></div></div>
+  </section>
+
+  <section id="a11s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Four short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="11" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>Give each project its own virtual environment.</li><li>pip install fonttools brings the library and ttx.</li><li>TTFont opens a font; font["tag"] gives one table.</li><li>Pin versions and use Git so results can be reproduced.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="11" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
+  </section>
+</article>
+<article class="lsn" data-lesson="12" hidden>
+  <p class="eyebrow">Module 04 · Python and FontTools · Lesson 12</p>
+  <h1>Reading and modifying metadata</h1>
+  <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+  <p class="lede">By the end you will be able to read a font’s names, weight and licence from its tables, and change them safely with a script.</p>
+  <div class="meta"><span class="meta-stages"></span></div>
+
+  <section id="a12s1" data-sec="1">
+    <h2 class="sec-h"><span class="num">01</span> The name table</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 1 of 3"><b>Must know</b><i aria-hidden="true">●○○</i><span class="sr">Difficulty 1 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Name record</b><span>One piece of text with a number (name ID), a platform and a language.</span></li><li><b>ID 1 and 2</b><span>Family and subfamily: “Lato” and “Regular”.</span></li><li><b>ID 4</b><span>Full name: “Lato Regular”.</span></li><li><b>ID 6</b><span>PostScript name: no spaces, such as “Lato-Regular”. Print and composition systems often look fonts up by it.</span></li><li><b>ID 13</b><span>The licence description.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The label on a jar. The contents are the glyphs; the label tells every shelf system what the jar is called.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Lato Regular, Windows English records (30 records in total):</p><p><code>1 Lato · 2 Regular · 4 Lato Regular · 6 Lato-Regular</code><br><code>5 Version 2.015; 2015-08-06</code><br><code>13 … with Reserved Font Name "Lato". Licensed under the SIL Open Font License, Version 1.1</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>A document or composition job asks for a font by name. If a converted font’s PostScript name changes, every job that names it breaks, even though the letters are identical.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l12-ids&quot;, &quot;prompt&quot;: &quot;Put each of Lato’s names on its record.&quot;, &quot;zones&quot;: [&quot;ID 1&quot;, &quot;ID 2&quot;, &quot;ID 4&quot;, &quot;ID 6&quot;], &quot;items&quot;: [[&quot;Lato&quot;, 0], [&quot;Regular&quot;, 1], [&quot;Lato Regular&quot;, 2], [&quot;Lato-Regular&quot;, 3]]}"></div></div></div>
+    <div class="blk xvb"><p class="lbl">Pull it apart</p><div class="bd"><div class="xv" data-xv="{&quot;hint&quot;: &quot;The name table is a stack of numbered records. Pull Lato’s apart.&quot;, &quot;layers&quot;: [{&quot;label&quot;: &quot;ID 1 · Family&quot;, &quot;hue&quot;: 250, &quot;body&quot;: &quot;Lato&quot;, &quot;text&quot;: &quot;The family name apps group styles under.&quot;}, {&quot;label&quot;: &quot;ID 2 · Style&quot;, &quot;hue&quot;: 205, &quot;body&quot;: &quot;Regular&quot;, &quot;text&quot;: &quot;The style within the family.&quot;}, {&quot;label&quot;: &quot;ID 4 · Full name&quot;, &quot;hue&quot;: 170, &quot;body&quot;: &quot;Lato Regular&quot;, &quot;text&quot;: &quot;Family and style together, for menus.&quot;}, {&quot;label&quot;: &quot;ID 5 · Version&quot;, &quot;hue&quot;: 135, &quot;body&quot;: &quot;Version 2.015; 2015-08-06&quot;, &quot;text&quot;: &quot;Which release this is. Compare it when two copies disagree.&quot;}, {&quot;label&quot;: &quot;ID 6 · PostScript name&quot;, &quot;hue&quot;: 65, &quot;body&quot;: &quot;Lato-Regular&quot;, &quot;text&quot;: &quot;No spaces. PDFs and print jobs look fonts up by this name.&quot;}, {&quot;label&quot;: &quot;ID 13 · Licence&quot;, &quot;hue&quot;: 20, &quot;body&quot;: &quot;SIL Open Font License 1.1&quot;, &quot;text&quot;: &quot;What you may do with the font.&quot;}]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/name" target="_blank" rel="noopener">Microsoft: name ↗</a></p></div></div>
+  </section>
+
+  <section id="a12s2" data-sec="2">
+    <h2 class="sec-h"><span class="num">02</span> OS/2 and post</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>usWeightClass</b><span>Weight from 1 to 1000. Regular 400, Bold 700.</span></li><li><b>usWidthClass</b><span>Width from 1 to 9. Normal is 5.</span></li><li><b>fsSelection</b><span>A row of on/off flags such as italic, bold and regular.</span></li><li><b>fsType</b><span>Embedding permissions. 0 means the font may be embedded in documents.</span></li><li><b>italicAngle</b><span>In post. 0 for upright styles.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>The specification sheet stuck to the back of the jar: weight, width, and what you are allowed to do with it.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p><code>usWeightClass 400 · usWidthClass 5 · fsType 0 · achVendID tyPL</code><br><code>fsSelection 0b11000000</code> (bit 6 Regular, bit 7 Use typo metrics)<br><code>post italicAngle 0.0 · isFixedPitch 0</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>These values decide menu grouping, style linking (Regular ↔ Bold ↔ Italic) and whether a PDF may embed the font. A wrong weight class can put Bold above Black in a menu.</p></div></div>
+    <div class="blk"><p class="lbl">Skip for now</p><div class="bd"><p><span class="fpill fp-later" title="Difficulty 3 of 3"><b>Later</b><i aria-hidden="true">●●●</i><span class="sr">Difficulty 3 of 3</span></span> Every fsSelection bit, and how OS/2 metrics differ between versions 0 to 5.</p></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://learn.microsoft.com/en-us/typography/opentype/spec/os2" target="_blank" rel="noopener">Microsoft: OS/2 ↗</a> · <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/post" target="_blank" rel="noopener">Microsoft: post ↗</a></p></div></div>
+  </section>
+
+  <section id="a12s3" data-sec="3">
+    <h2 class="sec-h"><span class="num">03</span> Changing metadata with a script</h2>
+    <p class="fp-row"><span class="fpill fp-must" title="Difficulty 2 of 3"><b>Must know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>setName</b><span><code>font["name"].setName(text, nameID, platform, encoding, language)</code> adds or replaces one record.</span></li><li><b>save</b><span><code>font.save("new.ttf")</code> writes a new file. Never overwrite the original.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>Relabelling a copy of the jar, never the original on the shelf.</p></div></div>
+    <div class="blk"><p class="lbl">Real output</p><div class="bd"><p class="small muted">Renaming a copy for practice:</p><p><code>for nid, text in ((1, "Practice Sans"), (4, "Practice Sans Regular"), (6, "PracticeSans-Regular")):</code><br><code>&nbsp;&nbsp;font["name"].setName(text, nid, 3, 1, 0x409)</code><br><code>font.save("PracticeSans-Regular.ttf")</code></p><p class="small muted">Reopened: <code>Practice Sans | PracticeSans-Regular</code></p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>Lato’s licence (ID 13) reserves the name “Lato”. A modified copy must use a different name. Reading ID 13 before you edit is part of the job.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l12-copy&quot;, &quot;prompt&quot;: &quot;Never edit the original. Sort each item.&quot;, &quot;zones&quot;: [&quot;Original (never touched)&quot;, &quot;Copy (renamed)&quot;], &quot;items&quot;: [[&quot;Lato-Regular.ttf&quot;, 0], [&quot;Lato&quot;, 0], [&quot;PracticeSans-Regular.ttf&quot;, 1], [&quot;Practice Sans&quot;, 1], [&quot;font.save() writes here&quot;, 1]]}"></div></div></div>
+    <div class="blk"><p class="lbl">Source</p><div class="bd"><p class="small muted"><a href="https://openfontlicense.org/ofl-faq/" target="_blank" rel="noopener">SIL: Open Font License FAQ ↗</a></p></div></div>
+  </section>
+
+  <section id="a12s4" data-sec="4">
+    <h2 class="sec-h"><span class="num">04</span> Checking every record agrees</h2>
+    <p class="fp-row"><span class="fpill fp-good" title="Difficulty 2 of 3"><b>Good to know</b><i aria-hidden="true">●●○</i><span class="sr">Difficulty 2 of 3</span></span></p>
+    <div class="blk"><p class="lbl">Words</p><div class="bd"><ul class="terms"><li><b>Platform 1 and 3</b><span>Old Mac and Windows records. Both should carry the same names.</span></li><li><b>Consistency check</b><span>A script that compares the same name ID across platforms and flags differences.</span></li></ul></div></div>
+    <div class="blk"><p class="lbl">Think of it as</p><div class="bd"><p>A jar labelled in two languages: both labels must say the same thing.</p></div></div>
+    <div class="blk"><p class="lbl">Why it matters</p><div class="bd"><p>After a rename that touches only Windows records, the Mac record still says the old name, and some apps show it. That is why the script above should update both platforms.</p></div></div>
+    <div class="blk place"><p class="lbl">Place it</p><div class="bd"><div class="dnd" data-dnd="{&quot;id&quot;: &quot;l12-platforms&quot;, &quot;prompt&quot;: &quot;Which platform does each describe?&quot;, &quot;zones&quot;: [&quot;Platform 3 (Windows)&quot;, &quot;Platform 1 (Mac)&quot;], &quot;items&quot;: [[&quot;setName(…, 3, 1, 0x409)&quot;, 0], [&quot;Windows, English (US)&quot;, 0], [&quot;setName(…, 1, 0, 0)&quot;, 1], [&quot;Old Mac Roman&quot;, 1]]}"></div></div></div>
+  </section>
+
+  <section id="a12s5" data-sec="5">
+    <h2 class="sec-h"><span class="num">05</span> Check it and recap</h2>
+    <p>Five short questions. Your answers are saved as you type and graded when you press Submit.</p>
+    <form class="quizf" data-quiz="12" novalidate>
+      <ol class="qs"></ol>
+      <p class="row"><button class="btn btn-p" type="submit">Submit answers</button><button class="btn btn-s quiz-reset" type="button">Clear answers</button><span class="quiz-msg" role="status" aria-live="polite"></span></p>
+    </form>
+    <div class="blk"><p class="lbl">You now know</p><div class="bd"><ul class="plain"><li>The name table holds family, style, full and PostScript names.</li><li>OS/2 and post hold weight, width, style flags, embedding rights and italic angle.</li><li>Edit a copy with setName and save; never overwrite the original.</li><li>Read the licence first; reserved names can’t be kept on modified fonts.</li><li>Keep Mac and Windows records consistent.</li></ul></div></div>
+    <div class="blk"><p class="lbl">Finish</p><div class="bd"><p class="row"><button class="btn btn-p lcomplete" data-complete="12" type="button" aria-pressed="false">Mark lesson complete</button><span class="muted small">Only you can mark this. It is not automatic.</span></p></div></div>
   </section>
 </article>
 <article class="lsn" data-lesson="o" hidden>
@@ -2762,6 +2766,6 @@ for name, a, b in BLOCKS:
 </section>
 
 </main>
-<script src="app.js?v=1797027109"></script>
+<script src="app.js?v=1797027817"></script>
 </body>
 </html>

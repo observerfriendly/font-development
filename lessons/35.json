@@ -74,6 +74,50 @@
      "<p class=\"small muted\">The sample set in Nimbus Roman OTF and printed to PDF by Chromium, then checked with <code>pdffonts names.pdf</code>:</p><p><code>name                         type          emb sub uni</code><br><code>AAAAAA+NimbusRoman-Regular   Type 3        yes yes yes</code><br><code>BAAAAA+Times-Roman           CID TrueType  yes yes yes</code></p><p class=\"small muted\">Then <code>pdftotext names.pdf -</code>:</p><p><code>ʻ</code><br><code>ʻ</code><br><code>ʻ</code><br><code>ễ</code><br><code>Hawai i · Lāna i · Kaho olawe · Nguy n · Łódź · Ștefan …</code></p>"
     ],
     [
+     "explode",
+     {
+      "hint": "A PDF is layers too. Pull it apart to see what sits under the page you read.",
+      "layers": [
+       {
+        "label": "The page you see",
+        "hue": 250,
+        "body": "Hawaiʻi · Lānaʻi · Nguyễn",
+        "text": "What a reader sees. It looks almost right."
+       },
+       {
+        "label": "Content stream",
+        "hue": 205,
+        "body": "<code>BT /F1 14 Tf (Hawai) Tj …</code>",
+        "text": "Drawing commands: which font, which glyphs, where. Glyphs from two fonts are mixed on the same line."
+       },
+       {
+        "label": "Font: Nimbus Roman",
+        "hue": 135,
+        "body": "<code>AAAAAA+NimbusRoman · Type 3</code>",
+        "text": "The font you chose, embedded as a subset. Chromium turned it into Type 3, which some print and archive checks reject."
+       },
+       {
+        "label": "Font: Times-Roman",
+        "hue": 20,
+        "body": "<code>BAAAAA+Times-Roman · fallback</code>",
+        "text": "A font you never chose. It came in silently to supply ʻ and ễ, which Nimbus lacks."
+       },
+       {
+        "label": "ToUnicode map",
+        "hue": 65,
+        "body": "<code>glyph → U+02BB</code>",
+        "text": "Maps each glyph back to its character. Copy, search and screen readers rely on it."
+       },
+       {
+        "label": "Extracted text",
+        "hue": 320,
+        "body": "<code>Hawai i · Lāna i · Nguy n</code>",
+        "text": "What pdftotext, search and screen readers get. The fallback letters come out separately, so the names break."
+       }
+      ]
+     }
+    ],
+    [
      "words",
      [
       [

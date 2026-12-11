@@ -57,12 +57,12 @@
     '4': { label: 'Lesson 04', short: 'L04', title: LESSONS[3], crumb: 'Module 02', sections: ['Inside a font file', 'Two kinds of outline', 'TTF or OTF', 'WOFF2', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'note', icons: ['note', 'arc', 'book', 'bounds', 'check'] },
     '5': { label: 'Lesson 05', short: 'L05', title: LESSONS[4], crumb: 'Module 02', sections: ['The required tables', 'From character to shape', 'Measurements', 'Names and style', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3', 'p4'], exReq: false, rowIcon: 'list', icons: ['list', 'crosshair', 'rsb', 'book', 'check'] },
     '6': { label: 'Lesson 06', short: 'L06', title: LESSONS[5], crumb: 'Module 02', sections: ['Same letters, new cabinet', 'Inside a Type 1 font', 'What the compiler needs', 'What to check afterwards', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'note', 'pen', 'list', 'check'] },
-    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 02', sections: ['Font to text and back', 'Dumping a font', 'Reading the XML', 'Asking the XML questions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'list', 'pen', 'crosshair', 'check'] },
-    '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Glyphs without a codepoint', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check'] },
-    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Subtables and formats', 'Script coverage', 'When a character is missing', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check'] },
-    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 00', sections: ['Many ways to write', 'Joining scripts: Arabic', 'Reordering and conjuncts: Devanagari', 'Setting many scripts together', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'lever', 'grid', 'check'] },
-    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 00', sections: ['A folder with its own Python', 'Installing FontTools', 'Your first script', 'Keeping it repeatable', 'Check it and recap'], readMin: 4, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'check', 'check'] },
-    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 00', sections: ['The name table', 'OS/2 and post', 'Changing metadata with a script', 'Checking every record agrees', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'pen', icons: ['pen', 'list', 'pen', 'check', 'check'] },
+    '7': { label: 'Lesson 07', short: 'L07', title: LESSONS[6], crumb: 'Module 02', sections: ['Font to text and back', 'Dumping a font', 'Reading the XML', 'Asking the XML questions', 'Check it and recap'], readMin: 5, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'list', 'pen', 'crosshair', 'check'] },
+    '8': { label: 'Lesson 08', short: 'L08', title: LESSONS[7], crumb: 'Module 03', sections: ['Characters vs glyphs', 'Codepoints', 'Glyph IDs', 'Glyphs without a codepoint', 'Check it and recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'dot', icons: ['dot', 'crosshair', 'list', 'hand', 'check'] },
+    '9': { label: 'Lesson 09', short: 'L09', title: LESSONS[8], crumb: 'Module 03', sections: ['The cmap table', 'Subtables and formats', 'Script coverage', 'When a character is missing', 'Check it and recap'], readMin: 5, paper: [], exReq: false, rowIcon: 'list', icons: ['list', 'grid', 'pen', 'hand', 'check'] },
+    '10': { label: 'Lesson 10', short: 'L10', title: LESSONS[9], crumb: 'Module 00', sections: ['Many ways to write', 'Joining scripts: Arabic', 'Reordering and conjuncts: Devanagari', 'Setting many scripts together', 'Check it and recap'], readMin: 5, paper: [], exReq: false, rowIcon: 'book', icons: ['book', 'pen', 'lever', 'grid', 'check'] },
+    '11': { label: 'Lesson 11', short: 'L11', title: LESSONS[10], crumb: 'Module 00', sections: ['A folder with its own Python', 'Installing FontTools', 'Your first script', 'Keeping it repeatable', 'Check it and recap'], readMin: 4, paper: [], exReq: false, rowIcon: 'grid', icons: ['grid', 'pen', 'book', 'check', 'check'] },
+    '12': { label: 'Lesson 12', short: 'L12', title: LESSONS[11], crumb: 'Module 00', sections: ['The name table', 'OS/2 and post', 'Changing metadata with a script', 'Checking every record agrees', 'Check it and recap'], readMin: 5, paper: [], exReq: false, rowIcon: 'pen', icons: ['pen', 'list', 'pen', 'check', 'check'] },
     '13': { label: 'Lesson 13', short: 'L13', title: LESSONS[12], crumb: 'Module 00', sections: ['What to check, and why automate', 'Writing checks as functions', 'Running a folder', 'Comparing two versions', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'check', icons: ['check', 'pen', 'list', 'crosshair', 'check'] },
     '14': { label: 'Lesson 14', short: 'L14', title: LESSONS[13], crumb: 'Module 00', sections: ['What GSUB does', 'Scripts, features and lookups', 'Lookup types', 'Proving a feature works', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'lever', icons: ['lever', 'list', 'grid', 'hand', 'check'] },
     '15': { label: 'Lesson 15', short: 'L15', title: LESSONS[14], crumb: 'Module 00', sections: ['What GPOS does', 'Pair kerning', 'Mark attachment', 'Reading a positioning run', 'Check it and recap'], readMin: 5, paper: ['p1', 'p2', 'p3'], exReq: false, rowIcon: 'crosshair', icons: ['crosshair', 'rsb', 'dot', 'hand', 'check'] },
@@ -455,6 +455,26 @@
 
   /* ---------- Quizzes ---------- */
   var QUIZ_SETS = {
+    '12': [
+      { q: 'Which name ID holds the PostScript name?', a: 6, why: 'ID 6, for example Lato-Regular.' },
+      { q: 'What usWeightClass does a Bold style normally have?', a: 700, why: 'Regular 400, Bold 700.' },
+      { q: 'fsSelection is 0b11000000. Bits are counted from 0 on the right. Which is the lowest bit that is on?', a: 6, why: 'The two 1s are bits 6 and 7; 6 is Regular.' },
+      { q: 'Lato’s name table has 30 records. You add 3 new records for a new platform. How many now?', a: 33, why: '30 + 3 = 33.' },
+      { q: 'fsType 0 means the font may be embedded. What fsType value does Lato have?', a: 0, why: 'Lato reports fsType 0: installable embedding.' }
+    ],
+    '11': [
+      { q: 'The script reports 3,023 glyphs. What is the highest glyph ID?', a: 3022, why: 'IDs count from 0: 3023 − 1 = 3022.' },
+      { q: 'font.keys() returns 17 names, one of which is GlyphOrder (not a real table). How many tables does Lato have?', a: 16, why: '17 − 1 = 16, the same count ttx -l lists.' },
+      { q: 'FontTools version 4.69.1: what is the major version number?', a: 4, why: 'The first number is the major version.' },
+      { q: 'You run three projects, each with its own virtual environment. How many .venv folders is that?', a: 3, why: 'One per project.' }
+    ],
+    '10': [
+      { q: 'سلام has 4 characters and shapes to 3 glyphs. How many fewer glyphs than characters?', a: 1, why: '4 − 3 = 1: lam and alef became one glyph.' },
+      { q: 'How many contextual forms can one Arabic letter have at most?', a: 4, why: 'Isolated, initial, medial and final.' },
+      { q: 'क्ष is 3 characters. How many glyphs does Kohinoor Devanagari draw?', a: 1, why: 'The whole conjunct is one glyph.' },
+      { q: 'हिन्दी has 6 characters and shapes to 4 glyphs. How many fewer glyphs?', a: 2, why: '6 − 4 = 2.' },
+      { q: 'In कि, how many characters are typed before the vowel sign ि?', a: 1, why: 'क is typed first; ि comes second but is drawn first.' }
+    ],
     '35': [
       { q: 'How many different fonts did pdffonts find in names.pdf?', a: 2, why: 'NimbusRoman-Regular and the Times-Roman fallback.' },
       { q: 'How many sample characters was Nimbus Roman missing?', a: 2, why: 'ʻ (U+02BB) and ễ (U+1EC5).' },
@@ -614,26 +634,6 @@
       { q: 'The AFM lists 855 widths and all match. How many differ?', a: 0, why: '855 − 855 = 0.' },
       { q: 'A folder holds 300 fonts and each takes 0.2 seconds to check. How many seconds for the whole folder?', a: 60, why: '300 × 0.2 = 60 seconds.' },
       { q: 'Which codepoint does the “nbsp mapped” check look for, in decimal? (U+00A0)', a: 160, why: '0xA0 = 10 × 16 = 160.' }
-    ],
-    '12': [
-      { q: 'Which name ID holds the PostScript name?', a: 6, why: 'ID 6, for example Lato-Regular.' },
-      { q: 'What usWeightClass does a Bold style normally have?', a: 700, why: 'Regular 400, Bold 700.' },
-      { q: 'fsSelection is 0b11000000. Bits are counted from 0 on the right. Which is the lowest bit that is on?', a: 6, why: 'The two 1s are bits 6 and 7; 6 is Regular.' },
-      { q: 'Lato’s name table has 30 records. You add 3 new records for a new platform. How many now?', a: 33, why: '30 + 3 = 33.' },
-      { q: 'fsType 0 means the font may be embedded. What fsType value does Lato have?', a: 0, why: 'Lato reports fsType 0: installable embedding.' }
-    ],
-    '11': [
-      { q: 'The script reports 3,023 glyphs. What is the highest glyph ID?', a: 3022, why: 'IDs count from 0: 3023 − 1 = 3022.' },
-      { q: 'font.keys() returns 17 names, one of which is GlyphOrder (not a real table). How many tables does Lato have?', a: 16, why: '17 − 1 = 16, the same count ttx -l lists.' },
-      { q: 'FontTools version 4.69.1: what is the major version number?', a: 4, why: 'The first number is the major version.' },
-      { q: 'You run three projects, each with its own virtual environment. How many .venv folders is that?', a: 3, why: 'One per project.' }
-    ],
-    '10': [
-      { q: 'سلام has 4 characters and shapes to 3 glyphs. How many fewer glyphs than characters?', a: 1, why: '4 − 3 = 1: lam and alef became one glyph.' },
-      { q: 'How many contextual forms can one Arabic letter have at most?', a: 4, why: 'Isolated, initial, medial and final.' },
-      { q: 'क्ष is 3 characters. How many glyphs does Kohinoor Devanagari draw?', a: 1, why: 'The whole conjunct is one glyph.' },
-      { q: 'हिन्दी has 6 characters and shapes to 4 glyphs. How many fewer glyphs?', a: 2, why: '6 − 4 = 2.' },
-      { q: 'In कि, how many characters are typed before the vowel sign ि?', a: 1, why: 'क is typed first; ि comes second but is drawn first.' }
     ],
     '3': [
       { q: 'How many off-curve points does one quadratic curve segment use?', a: 1, why: 'Start point, one handle, end point.' },
@@ -2014,6 +2014,61 @@
     });
   }
 
+  /* ---------- Exploded view: layers stacked in 3D at an angle. Drag to turn, slider to pull apart. ---------- */
+  function initExplode(root) {
+    (root || document).querySelectorAll('.xv[data-xv]').forEach(function (box) {
+      if (box.dataset.bound) return; box.dataset.bound = '1';
+      var spec = JSON.parse(box.dataset.xv), n = spec.layers.length, turn = -32, tilt = 56, gap = 0, sel = -1;
+      box.innerHTML = '<div class="xv-stage"><div class="xv-rig">' + spec.layers.map(function (L, i) {
+        return '<button type="button" class="xv-layer" data-i="' + i + '" style="--h:' + (L.hue || 230) + '"><span class="xv-tag">' + L.label + '</span><span class="xv-body">' + (L.body || '') + '</span></button>';
+      }).join('') + '</div></div>' +
+        '<div class="xv-ctl"><label>Pull apart <input type="range" min="0" max="100" value="0" class="xv-gap" aria-label="Pull the layers apart"></label>' +
+        '<button type="button" class="btn btn-s xv-back">Put it back together</button><span class="small muted">Drag to turn. Tap a layer to read it.</span></div>' +
+        '<p class="xv-info" aria-live="polite">' + (spec.hint || '') + '</p>';
+      var rig = box.querySelector('.xv-rig'), layers = box.querySelectorAll('.xv-layer'), range = box.querySelector('.xv-gap'), info = box.querySelector('.xv-info');
+      // Each layer carries its own full 3D transform (no preserve-3d), so WebKit/Safari draws it the same as Chrome.
+      function paint() {
+        layers.forEach(function (el, i) {
+          var lift = (n - 1 - i) * (4 + gap * 0.55) + (i === sel ? 14 : 0);
+          el.style.transform = 'perspective(1400px) rotateX(' + tilt + 'deg) rotateZ(' + turn + 'deg) translateZ(' + lift + 'px)';
+          el.style.zIndex = String(n - i);
+          el.classList.toggle('on', i === sel);
+        });
+      }
+      function animateGap(to) {
+        var from = gap, t0 = performance.now();
+        (function step(t) { var k = Math.min(1, (t - t0) / 450); k = 1 - Math.pow(1 - k, 3); gap = from + (to - from) * k; range.value = Math.round(gap); paint(); if (k < 1) requestAnimationFrame(step); })(t0);
+      }
+      range.addEventListener('input', function () { gap = +range.value; paint(); });
+      box.querySelector('.xv-back').addEventListener('click', function () { sel = -1; info.textContent = spec.hint || ''; animateGap(0); });
+      layers.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          if (box.dataset.moved) return;
+          sel = sel === i ? -1 : i; info.innerHTML = sel < 0 ? (spec.hint || '') : '<b>' + spec.layers[i].label + ':</b> ' + spec.layers[i].text;
+          if (gap < 40) animateGap(70); else paint();
+        });
+      });
+      var stage = box.querySelector('.xv-stage');
+      stage.addEventListener('pointerdown', function (e) {
+        var sx = e.clientX, sy = e.clientY, t0 = turn, k0 = tilt, moved = false;
+        function mv(ev) {
+          var dx = ev.clientX - sx, dy = ev.clientY - sy;
+          if (!moved && Math.hypot(dx, dy) < 5) return;
+          moved = true; box.dataset.moved = '1';
+          turn = t0 + dx * 0.4; tilt = Math.max(20, Math.min(75, k0 - dy * 0.25)); paint();
+        }
+        function up() { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); setTimeout(function () { delete box.dataset.moved; }, 0); }
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+      });
+      paint();
+      // first time it scrolls into view, pull it apart once so the idea is obvious
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { if (gap === 0) animateGap(60); }, 300); } }, { threshold: 0.6 });
+        io.observe(box);
+      }
+    });
+  }
+
   /* ---------- Place it: drag-and-drop sorting (pointer events, so touch works; tap-to-place as a fallback) ---------- */
   function dndState(id) { S.dnd = S.dnd || {}; return S.dnd[id] = S.dnd[id] || { at: {}, done: false }; }
   function initDnd(root) {
@@ -2523,7 +2578,7 @@
       document.querySelectorAll('article.lsn').forEach(function (a) { a.hidden = a.dataset.lesson !== curKey; });
       if (!lessonReady) {
         lessonReady = true;
-        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps(); initStars(); initDnd();
+        initOutlineEvents(); initSide(); initLab(); initPaper(); initExercises(); initQuizzes(); initNotes(); initStatic(); initAnims(); initVideo(); decorateIcons(); initAnnot(); initTermFigs(); initFigSteps(); initStars(); initDnd(); initExplode();
       }
       buildOutline(); updateOutlineMini(); setCurrent(1); renderAnnot(null);
       document.title = LSN[curKey].label + ' · Font Development';
