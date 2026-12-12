@@ -202,6 +202,37 @@
     { n: '10', title: 'Squeezing the Font', len: '4:23', lessons: [4, 27] },
     { n: '11', title: 'Only the Glyphs You Need', len: '4:23', lessons: [26, 27] }
   ];
+  var CUES_L08 = [[0.8, 3.32, "Type one letter, é."], [4.0, 6.04, "Before it reaches the screen,"], [6.04, 7.98, "it passes through six steps,"], [7.98, 10.75, "and each step gives it a different number."], [11.36, 13.16, "Let's pull it apart."], [15.7, 17.7, "Everything rests on one difference."], [17.7, 21.52, "A character is a meaning: capital A."], [21.52, 24.64, "A glyph is a drawing of it."], [24.64, 28.14, "Here are three drawings of that one character,"], [28.14, 29.52, "from three fonts."], [29.52, 33.14, "One character, many glyphs."], [35.53, 39.2, "Unicode gives every character one number."], [39.75, 44.81, "é is U+00E9: 233."], [45.53, 49.31, "Saved as UTF-8, that number becomes bytes."], [49.93, 54.53, "One byte for A, two for é, three for the euro sign."], [57.17, 59.52, "Now the font takes over."], [59.97, 64.26, "Its cmap table looks up the number and finds a glyph."], [64.61, 70.47, "In Lato, é is glyph 2256."], [70.47, 73.59, "That number is a seat in this one font."], [73.95, 79.01, "In Nimbus Roman, the same letter sits in seat 207."], [81.63, 84.5, "And some glyphs have no number at all."], [85.31, 93.2, "Lato holds 3,023 glyphs, but only 2,156 are in its cmap."], [93.87, 96.79, "Hundreds of the rest wait for a feature to call them:"], [96.79, 101.29, "a ligature, an alternate g, an old-style euro."], [101.91, 103.92, "You can't type them."], [104.29, 106.53, "You can only ask for them."], [109.07, 110.9, "One character."], [111.33, 113.64, "One Unicode number."], [113.89, 115.97, "A few bytes."], [116.19, 119.65, "And a glyph ID that belongs to the font."], [120.39, 121.77, "Keep those four apart,"], [121.77, 124.89, "and the rest of this lesson falls into place."]];
+  // One short video per lesson (Vox-style explainers). Captions are a real text track built from `cues`, so the
+  // player's CC button and the "c" key can switch them; the video itself has no burned-in text.
+  var LESSON_VIDEOS = [
+    { lesson: 8, slug: 'l08', title: 'One letter, six steps', len: '2:07', cues: CUES_L08 }
+  ];
+  function lessonVideosFor(lesson) { return LESSON_VIDEOS.filter(function (v) { return v.lesson === lesson; }); }
+  function lessonVideoHtml(v) {
+    return '<figure class="ep lv"><div class="video"><div class="vbox"><video controls preload="none" playsinline data-cues="' + v.slug + '" poster="' + VIDEO_BASE + '/' + v.slug + '.jpg">' +
+      '<source src="' + VIDEO_BASE + '/' + v.slug + '.mp4" type="video/mp4"></video><button type="button" class="vmini-x" aria-label="Close the mini player">Close ×</button></div></div>' +
+      '<figcaption><b>Lesson ' + String(v.lesson).padStart(2, '0') + ' video</b> · ' + v.title + ' <span class="muted">· ' + v.len + '</span>' +
+      '<button type="button" class="vcc" aria-pressed="true" title="Captions (c)">CC</button></figcaption></figure>';
+  }
+  function ccOn() { return uiRec().cc !== false; }
+  function applyCC() {
+    var on = ccOn();
+    document.querySelectorAll('video[data-cues]').forEach(function (vid) {
+      if (!vid._cc) {
+        var v = LESSON_VIDEOS.filter(function (x) { return x.slug === vid.dataset.cues; })[0]; if (!v || !window.VTTCue) return;
+        vid._cc = vid.addTextTrack('captions', 'English', 'en');
+        v.cues.forEach(function (c) { vid._cc.addCue(new VTTCue(c[0], c[1], c[2])); });
+      }
+      vid._cc.mode = on ? 'showing' : 'hidden';
+    });
+    document.querySelectorAll('.vcc').forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function toggleCC() { setUi('cc', !ccOn()); applyCC(); }
+  function initCC() {
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.vcc')) toggleCC(); });
+    applyCC();
+  }
   function episodesFor(lesson) { return EPISODES.filter(function (e) { return e.lessons.indexOf(lesson) !== -1; }); }
   // v: bump when a video is re-uploaded to the same Blob path, so cached copies are skipped.
   function videoUrl(e, ext) { return VIDEO_BASE + '/ep' + e.n + '.' + ext + (e.v ? '?v=' + e.v : ''); }
@@ -215,14 +246,16 @@
   }
   function initLessonVideos() {
     document.querySelectorAll('article.lsn').forEach(function (art) {
-      var eps = episodesFor(Number(art.dataset.lesson)), meta = art.querySelector('.meta');
-      if (!eps.length || !meta) return;
+      var n = Number(art.dataset.lesson), eps = episodesFor(n), own = lessonVideosFor(n), meta = art.querySelector('.meta');
+      if ((!eps.length && !own.length) || !meta) return;
       var blk = document.createElement('div'); blk.className = 'blk watch';
-      blk.innerHTML = '<p class="lbl">Watch</p><div class="bd">' + eps.map(videoHtml).join('') + '</div>';
+      blk.innerHTML = '<p class="lbl">Watch</p><div class="bd">' + own.map(lessonVideoHtml).join('') + eps.map(videoHtml).join('') + '</div>';
       meta.insertAdjacentElement('afterend', blk);
     });
   }
   function renderSeries() {
+    var lv = document.getElementById('lessonVids');
+    if (lv) lv.innerHTML = LESSON_VIDEOS.map(function (v) { return '<div class="series-card">' + lessonVideoHtml(v) + '<p class="small muted">Goes with ' + lessonLinks([v.lesson]) + '</p></div>'; }).join('');
     var box = document.getElementById('series'); if (!box) return;
     box.innerHTML = EPISODES.map(function (e) { return '<div class="series-card">' + videoHtml(e) + '<p class="small muted">Goes with ' + lessonLinks(e.lessons) + '</p></div>'; }).join('');
   }
@@ -2224,6 +2257,7 @@
       var v = lastVideo && document.contains(lastVideo) ? lastVideo : null;
       if (!v || v.closest('[hidden]') || (v.paused && !onScreen(v))) return;
       if (e.key === ' ' || e.key === 'k') { e.preventDefault(); if (v.paused) v.play(); else v.pause(); }
+      else if (e.key === 'c' && v.dataset.cues) { e.preventDefault(); toggleCC(); }
       else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         var d = e.key === 'ArrowRight' ? 15 : -15;
@@ -2594,7 +2628,7 @@
     saveEl = document.getElementById('saveState');
     initBackup();
     initSync();
-    initLessonVideos(); renderSeries(); initVideoKeys(); initMiniPlayer(); initSearch();
+    initLessonVideos(); renderSeries(); initCC(); initVideoKeys(); initMiniPlayer(); initSearch();
     ['termFilter', 'mustOnly'].forEach(function (id) { document.getElementById(id).addEventListener('input', renderGathered); });
     window.addEventListener('hashchange', show);
     if (!location.hash) history.replaceState(null, '', '#dashboard');
